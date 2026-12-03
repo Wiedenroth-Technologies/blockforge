@@ -1,11 +1,11 @@
 <?php
 /**
- * Shared admin UI helper. Copy into product plugins together with wt-admin.css.
+ * Admin-UI-Helfer des Wiedenroth Admin Kits.
+ * Kopie pro Plugin. Platzhalter: __SLUG__, Wt_Admin_Ui, WtAdminUi, wiedenroth-technologies-blockforge.
  *
- * CSS classes: {slug}-wt-{part}
- * CSS source uses the placeholder __SLUG__.
+ * CSS-Klassen: {slug}-wt-{part}
  *
- * @package BlockForge
+ * @package WiedenrothAdminKit
  */
 
 declare(strict_types=1);
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( class_exists( 'Wt_Admin_Ui' ) ) {
+if ( class_exists( 'Wt_Admin_Ui', false ) ) {
 	return;
 }
 
@@ -66,7 +66,14 @@ class Wt_Admin_Ui {
 	private string $captured_notices = '';
 
 	/**
-	 * @param string $slug     Plugin slug, e.g. pluginbase.
+	 * Hook suffixes returned by add_*_page() for this plugin's screens.
+	 *
+	 * @var array<string, true>
+	 */
+	private static array $page_hooks = array();
+
+	/**
+	 * @param string $slug     Plugin-Slug, z. B. mein-plugin.
 	 * @param string $css_path Absolute path to wt-admin.css.
 	 * @param string $js_url   URL to wt-admin.js.
 	 * @param string $version  Asset version.
@@ -76,6 +83,26 @@ class Wt_Admin_Ui {
 		$this->css_path = $css_path;
 		$this->js_url   = $js_url;
 		$this->version  = $version;
+	}
+
+	/**
+	 * Remember a hook suffix from add_menu_page() / add_*_page().
+	 *
+	 * @param string|false $hook Hook suffix, or false when the current user cannot access the page.
+	 */
+	public static function register_page_hook( string|false $hook ): void {
+		if ( is_string( $hook ) && '' !== $hook ) {
+			self::$page_hooks[ $hook ] = true;
+		}
+	}
+
+	/**
+	 * Whether $hook is one of this plugin's registered admin pages.
+	 *
+	 * @param string $hook Hook suffix from admin_enqueue_scripts / screen id.
+	 */
+	public static function is_registered_page_hook( string $hook ): bool {
+		return isset( self::$page_hooks[ $hook ] );
 	}
 
 	/**
@@ -121,26 +148,47 @@ class Wt_Admin_Ui {
 	 */
 	public function register_admin_hooks(): void {
 		add_action( 'admin_notices', array( $this, 'start_notice_capture' ), -1000 );
+		add_action( 'admin_notices', array( $this, 'suppress_core_settings_saved_notice' ), -999 );
 		add_action( 'all_admin_notices', array( $this, 'finish_notice_capture' ), PHP_INT_MAX );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+	}
+
+	/**
+	 * Drop WordPress core “Settings saved.” so only the styled wt-notice remains.
+	 */
+	public function suppress_core_settings_saved_notice(): void {
+		if ( ! $this->is_own_screen() ) {
+			return;
+		}
+
+		// Ensure the settings_errors transient is loaded into $wp_settings_errors.
+		get_settings_errors();
+
+		global $wp_settings_errors;
+		if ( empty( $wp_settings_errors ) || ! is_array( $wp_settings_errors ) ) {
+			return;
+		}
+
+		$wp_settings_errors = array_values(
+			array_filter(
+				$wp_settings_errors,
+				static function ( $error ): bool {
+					return ! ( is_array( $error ) && isset( $error['code'] ) && 'settings_updated' === $error['code'] );
+				}
+			)
+		);
 	}
 
 	/**
 	 * Whether the current request is this plugin's admin screen.
 	 */
 	public function is_own_screen(): bool {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
-		if ( $this->slug === $page || str_starts_with( $page, $this->slug . '-' ) ) {
-			return true;
-		}
-
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;
 		}
 
 		$screen = get_current_screen();
-		return $screen && str_contains( (string) $screen->id, $this->slug );
+		return $screen && self::is_registered_page_hook( (string) $screen->id );
 	}
 
 	/**
@@ -175,9 +223,30 @@ class Wt_Admin_Ui {
 			return;
 		}
 
-		$html                      = ob_get_clean();
-		$this->capturing_notices   = false;
-		$this->captured_notices    = is_string( $html ) ? trim( $html ) : '';
+		$html                    = ob_get_clean();
+		$this->capturing_notices = false;
+		$html                    = is_string( $html ) ? $html : '';
+		$html                    = $this->strip_core_settings_saved_notice_html( $html );
+		$this->captured_notices  = trim( $html );
+	}
+
+	/**
+	 * Remove the core settings_updated notice from captured admin HTML.
+	 *
+	 * @param string $html Captured admin_notices buffer.
+	 */
+	private function strip_core_settings_saved_notice_html( string $html ): string {
+		if ( '' === $html ) {
+			return $html;
+		}
+
+		$stripped = preg_replace(
+			'/<div\b[^>]*\bid=(["\'])setting-error-settings_updated\1[^>]*>.*?<\/div>/is',
+			'',
+			$html
+		);
+
+		return is_string( $stripped ) ? $stripped : $html;
 	}
 
 	/**
@@ -189,7 +258,7 @@ class Wt_Admin_Ui {
 		echo '<button type="button" class="' . esc_attr( $this->cls( 'inbox__toggle' ) ) . '" data-wt-inbox-toggle hidden aria-expanded="false" aria-haspopup="true">';
 		echo '<span data-wt-inbox-label></span>';
 		echo '</button>';
-		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress-Nachrichten', 'wiedenroth-technologies-blockforge' ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress messages', 'wiedenroth-technologies-blockforge' ) . '">';
 		if ( '' !== $this->captured_notices ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin notice HTML from WP / other plugins.
 			echo $this->captured_notices;
@@ -200,10 +269,10 @@ class Wt_Admin_Ui {
 	/**
 	 * Build a prefixed class name.
 	 *
-	 * cls( 'card' )                → pluginbase-wt-card
-	 * cls( 'card__title' )         → pluginbase-wt-card__title
-	 * cls( 'btn', 'primary' )      → pluginbase-wt-btn pluginbase-wt-btn--primary
-	 * cls( 'notice', 'warning' )   → pluginbase-wt-notice pluginbase-wt-notice--warning
+	 * cls( 'card' )                → {slug}-wt-card
+	 * cls( 'card__title' )         → {slug}-wt-card__title
+	 * cls( 'btn', 'primary' )      → {slug}-wt-btn {slug}-wt-btn--primary
+	 * cls( 'notice', 'warning' )   → {slug}-wt-notice {slug}-wt-notice--warning
 	 *
 	 * @param string $part      Block or element, without prefix.
 	 * @param string $modifiers Space-separated modifiers without leading --.
@@ -257,10 +326,15 @@ class Wt_Admin_Ui {
 				array(
 					'slug' => $this->slug,
 					'i18n' => array(
-						'copied'    => __( 'Klassenname kopiert.', 'wiedenroth-technologies-blockforge' ),
-						'noticeOne' => __( '1 Nachricht', 'wiedenroth-technologies-blockforge' ),
+						'copied'     => __( 'Class name copied.', 'wiedenroth-technologies-blockforge' ),
+						'noticeOne'  => __( '1 message', 'wiedenroth-technologies-blockforge' ),
 						/* translators: %d: number of admin notices */
-						'noticeMany' => __( '%d Nachrichten', 'wiedenroth-technologies-blockforge' ),
+						'noticeMany' => __( '%d messages', 'wiedenroth-technologies-blockforge' ),
+						'save'       => __( 'Save', 'wiedenroth-technologies-blockforge' ),
+						'saving'     => __( 'Saving…', 'wiedenroth-technologies-blockforge' ),
+						'saved'      => __( 'Saved', 'wiedenroth-technologies-blockforge' ),
+						'saveError'  => __( 'Could not save.', 'wiedenroth-technologies-blockforge' ),
+						'saveNoForm' => __( 'No form found.', 'wiedenroth-technologies-blockforge' ),
 					),
 				)
 			);
@@ -309,7 +383,7 @@ class Wt_Admin_Ui {
 			echo '<p class="' . esc_attr( $this->cls( 'card__text' ) ) . '">' . esc_html( $text ) . '</p>';
 		}
 		if ( '' !== $tip ) {
-			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tipp:', 'wiedenroth-technologies-blockforge' ) . '</span> ' . esc_html( $tip ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tip:', 'wiedenroth-technologies-blockforge' ) . '</span> ' . esc_html( $tip ) . '</p>';
 		}
 		echo '</div>';
 	}
@@ -326,24 +400,102 @@ class Wt_Admin_Ui {
 	}
 
 	/**
-	 * Inline notice.
+	 * Inline-Hinweis (neutral; nur error ist dezent rötlich).
 	 *
-	 * @param string $type    info|success|warning|error.
-	 * @param string $title   Optional title.
-	 * @param string $message Message.
+	 * Markup: notice > icon? + main (title/text) + actions?
+	 * Aktionen als Buttons rechts, keine Textlinks mitten im Satz.
+	 *
+	 * @param string               $type    info|success|warning|error (optisch nur error hervorgehoben).
+	 * @param string               $message Nachricht.
+	 * @param string               $title   Optionaler Titel.
+	 * @param array<int, array{label:string, href?:string, attrs?:array<string,string>, variant?:string}> $actions Optionale Aktionen rechts.
+	 * @param string               $icon    Optional: info|radar|none.
 	 */
-	public function notice( string $type, string $message, string $title = '' ): void {
+	public function notice( string $type, string $message, string $title = '', array $actions = array(), string $icon = 'info' ): void {
 		$allowed = array( 'info', 'success', 'warning', 'error' );
 		if ( ! in_array( $type, $allowed, true ) ) {
 			$type = 'info';
 		}
 
 		echo '<div class="' . esc_attr( $this->cls( 'notice', $type ) ) . '" role="status">';
+
+		if ( 'none' !== $icon && '' !== $icon ) {
+			echo '<span class="' . esc_attr( $this->cls( 'notice__icon' ) ) . '" aria-hidden="true">';
+			echo $this->notice_icon_svg( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			echo '</span>';
+		}
+
+		echo '<div class="' . esc_attr( $this->cls( 'notice__main' ) ) . '">';
 		if ( '' !== $title ) {
 			echo '<p class="' . esc_attr( $this->cls( 'notice__title' ) ) . '">' . esc_html( $title ) . '</p>';
 		}
 		echo '<p class="' . esc_attr( $this->cls( 'notice__text' ) ) . '">' . esc_html( $message ) . '</p>';
 		echo '</div>';
+
+		if ( $actions ) {
+			echo '<div class="' . esc_attr( $this->cls( 'notice__actions' ) ) . '">';
+			foreach ( $actions as $action ) {
+				if ( ! is_array( $action ) || empty( $action['label'] ) ) {
+					continue;
+				}
+				$label   = (string) $action['label'];
+				$href    = isset( $action['href'] ) ? (string) $action['href'] : '';
+				$variant = isset( $action['variant'] ) ? (string) $action['variant'] : 'secondary';
+				$attrs   = isset( $action['attrs'] ) && is_array( $action['attrs'] ) ? $action['attrs'] : array();
+				$this->action_control( $label, $variant, $href, $attrs );
+			}
+			echo '</div>';
+		}
+
+		echo '</div>';
+	}
+
+	/**
+	 * Kleines Hinweis-Icon (SVG).
+	 *
+	 * @param string $icon info|radar.
+	 */
+	private function notice_icon_svg( string $icon ): string {
+		if ( 'radar' === $icon ) {
+			return '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L15.2 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+		}
+		return '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.25" r="1" fill="currentColor"/></svg>';
+	}
+
+	/**
+	 * Button oder Link für Notice-/Promo-Aktionen.
+	 *
+	 * @param string               $label   Beschriftung.
+	 * @param string               $variant primary|secondary|ghost|danger.
+	 * @param string               $href    Optional URL.
+	 * @param array<string,string> $attrs   Zusätzliche Attribute.
+	 */
+	private function action_control( string $label, string $variant, string $href = '', array $attrs = array() ): void {
+		$allowed = array( 'primary', 'secondary', 'ghost', 'danger' );
+		if ( ! in_array( $variant, $allowed, true ) ) {
+			$variant = 'secondary';
+		}
+		$class = $this->cls( 'btn', $variant );
+		$extra = '';
+		foreach ( $attrs as $name => $value ) {
+			$extra .= ' ' . sanitize_key( (string) $name ) . '="' . esc_attr( (string) $value ) . '"';
+		}
+		if ( '' !== $href ) {
+			printf(
+				'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+				esc_attr( $class ),
+				esc_url( $href ),
+				$extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+				esc_html( $label )
+			);
+			return;
+		}
+		printf(
+			'<button type="button" class="%1$s"%2$s>%3$s</button>',
+			esc_attr( $class ),
+			$extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+			esc_html( $label )
+		);
 	}
 
 	/**
@@ -436,6 +588,42 @@ class Wt_Admin_Ui {
 	}
 
 	/**
+	 * Suchfeld für wt-toolbar (Lupe, Placeholder, Label nur für Screenreader).
+	 *
+	 * @param string $name        Input name.
+	 * @param string $value       Current value.
+	 * @param string $placeholder Placeholder text.
+	 * @param string $label       Accessible label (visually hidden).
+	 * @param string $id          Optional input id.
+	 */
+	public function search_field( string $name, string $value = '', string $placeholder = '', string $label = '', string $id = '' ): void {
+		if ( '' === $id ) {
+			$id = $this->slug . '-search-' . sanitize_key( $name );
+		}
+		if ( '' === $label ) {
+			$label = __( 'Search', 'wiedenroth-technologies-blockforge' );
+		}
+		if ( '' === $placeholder ) {
+			$placeholder = __( 'Search…', 'wiedenroth-technologies-blockforge' );
+		}
+
+		echo '<div class="' . esc_attr( $this->cls( 'search' ) ) . '">';
+		echo '<label class="' . esc_attr( $this->cls( 'sr-only' ) ) . '" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+		echo '<span class="' . esc_attr( $this->cls( 'search__icon' ) ) . '" aria-hidden="true">';
+		echo '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+		echo '</span>';
+		printf(
+			'<input type="search" class="%1$s" name="%2$s" id="%3$s" value="%4$s" placeholder="%5$s" />',
+			esc_attr( $this->cls( 'search__input' ) ),
+			esc_attr( $name ),
+			esc_attr( $id ),
+			esc_attr( $value ),
+			esc_attr( $placeholder )
+		);
+		echo '</div>';
+	}
+
+	/**
 	 * Table pagination bar with range summary and page controls.
 	 *
 	 * @param int                  $current     Current page (1-based).
@@ -457,20 +645,20 @@ class Wt_Admin_Ui {
 
 		$summary = sprintf(
 			/* translators: 1: first item on page, 2: last item on page, 3: total items */
-			__( '%1$s–%2$s von %3$s Einträgen', 'wiedenroth-technologies-blockforge' ),
+			__( '%1$s–%2$s of %3$s items', 'wiedenroth-technologies-blockforge' ),
 			number_format_i18n( $from ),
 			number_format_i18n( $to ),
 			number_format_i18n( $total_items )
 		);
 
-		echo '<nav class="' . esc_attr( $this->cls( 'pagination' ) ) . '" aria-label="' . esc_attr__( 'Seiten', 'wiedenroth-technologies-blockforge' ) . '">';
+		echo '<nav class="' . esc_attr( $this->cls( 'pagination' ) ) . '" aria-label="' . esc_attr__( 'Pages', 'wiedenroth-technologies-blockforge' ) . '">';
 		echo '<p class="' . esc_attr( $this->cls( 'pagination__summary' ) ) . '">';
 		echo '<span class="' . esc_attr( $this->cls( 'pagination__range' ) ) . '">' . esc_html( $summary ) . '</span>';
 		echo '<span class="' . esc_attr( $this->cls( 'pagination__hint' ) ) . '">';
 		echo esc_html(
 			sprintf(
 				/* translators: %d: total number of pages */
-				_n( '%d Seite', '%d Seiten', $total_pages, 'wiedenroth-technologies-blockforge' ),
+				_n( '%d page', '%d pages', $total_pages, 'wiedenroth-technologies-blockforge' ),
 				$total_pages
 			)
 		);
@@ -483,8 +671,8 @@ class Wt_Admin_Ui {
 				'current'   => $current,
 				'total'     => $total_pages,
 				'type'      => 'array',
-				'prev_text' => __( 'Zurück', 'wiedenroth-technologies-blockforge' ),
-				'next_text' => __( 'Weiter', 'wiedenroth-technologies-blockforge' ),
+				'prev_text' => __( 'Previous', 'wiedenroth-technologies-blockforge' ),
+				'next_text' => __( 'Next', 'wiedenroth-technologies-blockforge' ),
 				'mid_size'  => 1,
 				'end_size'  => 1,
 			);
@@ -513,6 +701,121 @@ class Wt_Admin_Ui {
 		echo '</nav>';
 	}
 
+
+
+
+	/**
+	 * Leerzustand für Tabellen und Listen.
+	 *
+	 * @param string $title   Short title.
+	 * @param string $text    Optional description.
+	 * @param string $icon    Optional decorative label for the icon tile (plain text only). Empty skips the tile.
+	 */
+	public function empty_state( string $title, string $text = '', string $icon = '' ): void {
+		echo '<div class="' . esc_attr( $this->cls( 'empty' ) ) . '">';
+		if ( '' !== $icon ) {
+			echo '<div class="' . esc_attr( $this->cls( 'empty__icon' ) ) . '" aria-hidden="true">' . esc_html( $icon ) . '</div>';
+		}
+		echo '<p class="' . esc_attr( $this->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		if ( '' !== $text ) {
+			echo '<p class="' . esc_attr( $this->cls( 'empty__text' ) ) . '">' . esc_html( $text ) . '</p>';
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Markiert ein Einstellungsformular für die Speichern-Leiste.
+	 * Mehrere Formulare pro Tab: eine Leiste speichert alle data-wt-save-Formulare nacheinander.
+	 *
+	 * @param string $form_id           Formular-ID (ohne #).
+	 * @param bool   $reload_on_save    Nach Erfolg neu laden (z. B. Modul-Schalter).
+	 */
+	public function mark_save_form( string $form_id, bool $reload_on_save = false ): void {
+		echo ' id="' . esc_attr( $form_id ) . '" data-wt-save="1"';
+		if ( $reload_on_save ) {
+			echo ' data-wt-reload-on-save="1"';
+		}
+	}
+
+	/**
+	 * Fixierte Speichern-Leiste (mittig unten). Nur auf Tabs mit speicherbaren Einstellungen ausgeben.
+	 * Entscheidung: eine Leiste speichert alle form[data-wt-save] im App-Root nacheinander.
+	 *
+	 * Einbindung:
+	 *   <form method="post" action="..." <?php $ui->mark_save_form( 'mein-formular' ); ?>>
+	 *   <?php $ui->render_save_bar( 'mein-formular', __( 'Save', '…' ) ); ?>
+	 *
+	 * @param string $form_id Primäres Formular (Dokumentation / Fallback-Bezug).
+	 * @param string $label   Button-Text.
+	 */
+	public function render_save_bar( string $form_id, string $label = '' ): void {
+		if ( '' === $label ) {
+			$label = __( 'Save', 'wiedenroth-technologies-blockforge' );
+		}
+
+		echo '<div class="' . esc_attr( $this->cls( 'savebar' ) ) . '" data-wt-savebar data-wt-save-form="' . esc_attr( $form_id ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'savebar__panel' ) ) . '">';
+		echo '<p class="' . esc_attr( $this->cls( 'savebar__status' ) ) . '" data-wt-savebar-status role="status" aria-live="polite"></p>';
+		echo '<button type="button" class="' . esc_attr( $this->cls( 'btn', 'primary' ) . ' ' . $this->cls( 'savebar__btn' ) ) . '" data-wt-savebar-submit disabled>';
+		echo '<span data-wt-savebar-label>' . esc_html( $label ) . '</span>';
+		echo '<span class="' . esc_attr( $this->cls( 'savebar__spinner' ) ) . '" aria-hidden="true"></span>';
+		echo '</button>';
+		echo '</div></div>';
+	}
+
+	/**
+	 * Tool-Promo (Scanner/externe Tools): kompakte CTA-Zeile, getrennt von Notice.
+	 * Höhe ca. 56 bis 64px, Akzentfläche und Icon in Markenorange, Button rechts.
+	 * Kein linker Farbbalken, kein Warngelb.
+	 *
+	 * @param string               $message Hinweistext (eine bis zwei Zeilen).
+	 * @param string               $url     Optionaler Link als Aktion rechts.
+	 * @param string               $label   Button-Beschriftung (z. B. Seite prüfen).
+	 * @param array<int, array{label:string, href?:string, attrs?:array<string,string>, variant?:string}> $actions Weitere Aktionen.
+	 * @param string               $title   Optionaler kurzer Titel über dem Text.
+	 */
+	public function promo( string $message, string $url = '', string $label = '', array $actions = array(), string $title = '' ): void {
+		echo '<aside class="' . esc_attr( $this->cls( 'promo' ) ) . '">';
+		echo '<span class="' . esc_attr( $this->cls( 'promo__icon' ) ) . '" aria-hidden="true">';
+		echo $this->notice_icon_svg( 'radar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		echo '</span>';
+		echo '<div class="' . esc_attr( $this->cls( 'promo__main' ) ) . '">';
+		if ( '' !== $title ) {
+			echo '<p class="' . esc_attr( $this->cls( 'promo__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		}
+		echo '<p class="' . esc_attr( $this->cls( 'promo__text' ) ) . '">' . esc_html( $message ) . '</p>';
+		echo '</div>';
+
+		if ( '' !== $url ) {
+			$actions[] = array(
+				'label'   => '' !== $label ? $label : __( 'Review page', 'wiedenroth-technologies-blockforge' ),
+				'href'    => $url,
+				'variant' => 'secondary',
+				'attrs'   => array(
+					'target' => '_blank',
+					'rel'    => 'noopener noreferrer',
+				),
+			);
+		}
+
+		if ( $actions ) {
+			echo '<div class="' . esc_attr( $this->cls( 'promo__actions' ) ) . '">';
+			foreach ( $actions as $action ) {
+				if ( ! is_array( $action ) || empty( $action['label'] ) ) {
+					continue;
+				}
+				$action_label = (string) $action['label'];
+				$href         = isset( $action['href'] ) ? (string) $action['href'] : '';
+				$attrs        = isset( $action['attrs'] ) && is_array( $action['attrs'] ) ? $action['attrs'] : array();
+				// Promo-Aktionen immer secondary (orange), Reihenfolge Icon → main → actions.
+				$this->action_control( $action_label, 'secondary', $href, $attrs );
+			}
+			echo '</div>';
+		}
+
+		echo '</aside>';
+	}
+
 	/**
 	 * Legal + brand footer.
 	 *
@@ -523,7 +826,7 @@ class Wt_Admin_Ui {
 	 */
 	public function footer( array $links, string $brand_url, string $brand_img = '', string $brand_name = 'Wiedenroth Technologies' ): void {
 		echo '<footer class="' . esc_attr( $this->cls( 'footer' ) ) . '">';
-		echo '<nav class="' . esc_attr( $this->cls( 'footer__links' ) ) . '" aria-label="' . esc_attr__( 'Rechtliches', 'wiedenroth-technologies-blockforge' ) . '">';
+		echo '<nav class="' . esc_attr( $this->cls( 'footer__links' ) ) . '" aria-label="' . esc_attr__( 'Legal', 'wiedenroth-technologies-blockforge' ) . '">';
 
 		$first = true;
 		foreach ( $links as $label => $url ) {
@@ -542,7 +845,7 @@ class Wt_Admin_Ui {
 
 		if ( '' !== $brand_url ) {
 			echo '<div class="' . esc_attr( $this->cls( 'brand' ) ) . '">';
-			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'Ein Produkt von', 'wiedenroth-technologies-blockforge' ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'A product by', 'wiedenroth-technologies-blockforge' ) . '</p>';
 			echo '<a class="' . esc_attr( $this->cls( 'brand__link' ) ) . '" href="' . esc_url( $brand_url ) . '" target="_blank" rel="noopener noreferrer">';
 
 			if ( '' !== $brand_img ) {

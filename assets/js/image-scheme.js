@@ -78,7 +78,7 @@
 		}
 		if (attrs.rowCrop === 'ratio') {
 			var guests =
-				attrs.className && String(attrs.className).indexOf('ecg-photos-guests') !== -1;
+				attrs.className && String(attrs.className).indexOf('wtbf-photos-guests') !== -1 || String(attrs.className).indexOf('ecg-photos-guests') !== -1;
 			return guests ? '3 / 4' : '4 / 3';
 		}
 		return '';
@@ -95,21 +95,21 @@
 			return;
 		}
 		var gallery = root.querySelector('.wp-block-gallery') || root;
-		gallery.removeAttribute('data-ecg-row-crop');
+		gallery.removeAttribute('data-wtbf-row-crop');
 		if (fixed) {
-			gallery.setAttribute('data-ecg-aspect', fixed);
+			gallery.setAttribute('data-wtbf-aspect', fixed);
 		} else {
-			gallery.removeAttribute('data-ecg-aspect');
+			gallery.removeAttribute('data-wtbf-aspect');
 		}
 		var imgs = gallery.querySelectorAll('.wp-block-image img');
 		var i;
 		for (i = 0; i < imgs.length; i++) {
 			if (fixed) {
-				imgs[i].style.setProperty('--ecg-row-aspect', fixed);
+				imgs[i].style.setProperty('--wtbf-row-aspect', fixed);
 				imgs[i].style.aspectRatio = fixed;
 				continue;
 			}
-			imgs[i].style.removeProperty('--ecg-row-aspect');
+			imgs[i].style.removeProperty('--wtbf-row-aspect');
 			var w = parseFloat(imgs[i].getAttribute('width')) || 0;
 			var h = parseFloat(imgs[i].getAttribute('height')) || 0;
 			imgs[i].style.aspectRatio = w > 0 && h > 0 ? w + ' / ' + h : '';
@@ -255,13 +255,13 @@
 									el(
 										PanelBody,
 										{
-											title: __('Vergrößerung', 'wiedenroth-technologies-blockforge'),
+											title: __('Enlarge', 'wiedenroth-technologies-blockforge'),
 											initialOpen: false,
 										},
 										el(ToggleControl, {
-											label: __('Beim Klick vergrößern', 'wiedenroth-technologies-blockforge'),
+											label: __('Enlarge on click', 'wiedenroth-technologies-blockforge'),
 											help: __(
-												'Foto in Originalgröße, maximal so groß wie der Bildschirm. Standard: an.',
+												'Show the full-size photo, limited to the screen size. Default: on.',
 												'wiedenroth-technologies-blockforge'
 											),
 											checked: galleryOn,
@@ -304,9 +304,9 @@
 				var cropAnchor = cropAnchorValue(attrs);
 				var showCrop = !!(hasImage && fixedAspect);
 				var cropOptions = [
-					{ value: 'top', label: __('Oben', 'wiedenroth-technologies-blockforge') },
-					{ value: 'center', label: __('Mitte', 'wiedenroth-technologies-blockforge') },
-					{ value: 'bottom', label: __('Unten', 'wiedenroth-technologies-blockforge') },
+					{ value: 'top', label: __('Top', 'wiedenroth-technologies-blockforge') },
+					{ value: 'center', label: __('Center', 'wiedenroth-technologies-blockforge') },
+					{ value: 'bottom', label: __('Bottom', 'wiedenroth-technologies-blockforge') },
 				];
 
 				function setCropAnchor(next) {
@@ -329,7 +329,7 @@
 									? el(
 											PanelBody,
 											{
-												title: __('Bildausschnitt', 'wiedenroth-technologies-blockforge'),
+												title: __('Image crop', 'wiedenroth-technologies-blockforge'),
 												initialOpen: true,
 											},
 											ToggleGroupControl
@@ -337,11 +337,11 @@
 														ToggleGroupControl,
 														{
 															label: __(
-																'Sichtbarer Bereich',
+																'Visible area',
 																'wiedenroth-technologies-blockforge'
 															),
 															help: __(
-																'Welcher Teil des Fotos sichtbar bleibt, wenn die Galerie ein festes Seitenverhältnis hat.',
+																'Which part of the photo remains visible if the gallery has a fixed aspect ratio.',
 																'wiedenroth-technologies-blockforge'
 															),
 															value: cropAnchor,
@@ -362,11 +362,11 @@
 														BaseControl,
 														{
 															label: __(
-																'Sichtbarer Bereich',
+																'Visible area',
 																'wiedenroth-technologies-blockforge'
 															),
 															help: __(
-																'Welcher Teil des Fotos sichtbar bleibt, wenn die Galerie ein festes Seitenverhältnis hat.',
+																'Which part of the photo remains visible if the gallery has a fixed aspect ratio.',
 																'wiedenroth-technologies-blockforge'
 															),
 														},
@@ -402,15 +402,15 @@
 								el(
 									PanelBody,
 									{
-										title: __('Beschriftung', 'wiedenroth-technologies-blockforge'),
+										title: __('Label', 'wiedenroth-technologies-blockforge'),
 										initialOpen: false,
 									},
 									el(
 										BaseControl,
 										{
-											label: __('Ausrichtung', 'wiedenroth-technologies-blockforge'),
+											label: __('Alignment', 'wiedenroth-technologies-blockforge'),
 											help: __(
-												'Text unter dem Bild. Standard: links.',
+												'Text below the image. Default: left.',
 												'wiedenroth-technologies-blockforge'
 											),
 											className: 'wtbf-caption-align',
@@ -430,14 +430,14 @@
 								el(
 									PanelBody,
 									{
-										title: __('Dunkles Design', 'wiedenroth-technologies-blockforge'),
+										title: __('Dark theme', 'wiedenroth-technologies-blockforge'),
 										initialOpen: !!darkUrl,
 									},
 									el(
 										'p',
 										{ className: 'components-base-control__help' },
 										__(
-											'Zweites Bild aus der Mediathek für die dunkle Darstellung — analog zu den Footer-Logos. Ohne Auswahl bleibt das Hauptbild in beiden Designs.',
+											'A second image from the Media Library for the dark theme, similar to the footer logos. Without a selection, the main image is used in both themes.',
 											'wiedenroth-technologies-blockforge'
 										)
 									),
@@ -471,8 +471,8 @@
 															onClick: obj.open,
 														},
 														darkUrl
-															? __('Bild ersetzen', 'wiedenroth-technologies-blockforge')
-															: __('Bild wählen', 'wiedenroth-technologies-blockforge')
+															? __('Replace image', 'wiedenroth-technologies-blockforge')
+															: __('Select image', 'wiedenroth-technologies-blockforge')
 													);
 												},
 											})
@@ -490,7 +490,7 @@
 															});
 														},
 													},
-													__('Entfernen', 'wiedenroth-technologies-blockforge')
+													__('Remove', 'wiedenroth-technologies-blockforge')
 											  )
 											: null
 									)
@@ -511,7 +511,7 @@
 					var fixed = galleryAspectForPreview(props.attributes);
 					var wrapperProps = Object.assign({}, props.wrapperProps);
 					if (fixed) {
-						wrapperProps['data-ecg-aspect'] = fixed;
+						wrapperProps['data-wtbf-aspect'] = fixed;
 					}
 					return el(
 						BlockListBlock,

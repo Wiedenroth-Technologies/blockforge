@@ -135,7 +135,7 @@ class BlockForge_Content {
 			return $content;
 		}
 
-		$label = esc_attr__( 'Tabelle', 'wiedenroth-technologies-blockforge' );
+		$label = esc_attr__( 'Table', 'wiedenroth-technologies-blockforge' );
 
 		return '<div class="wtbf-table-scroll" role="region" aria-label="' . $label . '" tabindex="0">' . $content . '</div>';
 	}
@@ -207,13 +207,13 @@ class BlockForge_Content {
 		if ( BlockForge_Options::content_enabled( 'external_links' ) ) {
 			$target = strtolower( $this->attr_value( $attrs, 'target' ) );
 			if ( in_array( $target, array( '_blank', '_new' ), true ) ) {
-				$notes    .= $this->sr_span( __( 'öffnet in neuem Tab', 'wiedenroth-technologies-blockforge' ) );
+				$notes    .= $this->sr_span( __( 'opens in a new tab', 'wiedenroth-technologies-blockforge' ) );
 				$rel_add[] = 'noopener';
 				$rel_add[] = 'noreferrer';
 			}
 
 			if ( $this->is_external( $href ) ) {
-				$notes    .= $this->sr_span( __( 'externe Website', 'wiedenroth-technologies-blockforge' ) );
+				$notes    .= $this->sr_span( __( 'External website', 'wiedenroth-technologies-blockforge' ) );
 				$classes[] = 'wtbf-link--external';
 			}
 		}

@@ -6,8 +6,8 @@ import { useState } from '@wordpress/element';
 import ServerSideRender from '@wordpress/server-side-render';
 
 const PARENT_OPTIONS = [
-	{ label: __( 'Automatisch (aktuelle Seite oder Überseite)', 'wiedenroth-technologies-blockforge' ), value: 'auto' },
-	{ label: __( 'Eine bestimmte Seite', 'wiedenroth-technologies-blockforge' ), value: 'page' },
+	{ label: __( 'Automatic (current or parent page)', 'wiedenroth-technologies-blockforge' ), value: 'auto' },
+	{ label: __( 'A specific page', 'wiedenroth-technologies-blockforge' ), value: 'page' },
 ];
 
 function decodeTitle( raw ) {
@@ -61,17 +61,17 @@ export default function Edit( { attributes, setAttributes, context } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Seiten', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Pages', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Bereich', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Section', 'wiedenroth-technologies-blockforge' ) }
 						value={ parentMode || 'auto' }
 						options={ PARENT_OPTIONS }
 						onChange={ ( value ) => setAttributes( { parentMode: value } ) }
-						help={ __( 'Automatisch: Unterseiten der aktuellen Seite, sonst der Überseite.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Automatic: child pages of the current page, or otherwise its parent page.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					{ 'page' === parentMode ? (
 						<ComboboxControl
-							label={ __( 'Hauptseite', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Main page', 'wiedenroth-technologies-blockforge' ) }
 							value={ parentId ? String( parentId ) : '' }
 							options={ pageOptions }
 							onFilterValueChange={ setPageSearch }
@@ -79,16 +79,16 @@ export default function Edit( { attributes, setAttributes, context } ) {
 						/>
 					) : null }
 					<ToggleControl
-						label={ __( 'Hauptseite anzeigen', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Show main page', 'wiedenroth-technologies-blockforge' ) }
 						checked={ false !== includeParent }
 						onChange={ ( value ) => setAttributes( { includeParent: value } ) }
 					/>
 					{ false !== includeParent ? (
 						<TextControl
-							label={ __( 'Beschriftung der Hauptseite', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Main page label', 'wiedenroth-technologies-blockforge' ) }
 							value={ parentLabel }
 							onChange={ ( value ) => setAttributes( { parentLabel: value } ) }
-							help={ __( 'Leer: Seitentitel, zum Beispiel Regionaltreffen.', 'wiedenroth-technologies-blockforge' ) }
+							help={ __( 'Blank uses the page title, such as Regional meetings.', 'wiedenroth-technologies-blockforge' ) }
 						/>
 					) : null }
 				</PanelBody>

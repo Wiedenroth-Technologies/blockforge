@@ -36,7 +36,7 @@ function DownloadsAppender() {
 				} }
 				render={ ( { open } ) => (
 					<button type="button" className="wtbf-editor-add" onClick={ open }>
-						{ __( '+ Datei hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+						{ __( '+ Add file', 'wiedenroth-technologies-blockforge' ) }
 					</button>
 				) }
 			/>
@@ -62,15 +62,15 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { surface: value } ) }
 					/>
 					<RangeControl
-						label={ __( 'Spalten', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Columns', 'wiedenroth-technologies-blockforge' ) }
 						value={ cols }
 						onChange={ ( value ) => setAttributes( { columns: value } ) }
 						min={ 1 }

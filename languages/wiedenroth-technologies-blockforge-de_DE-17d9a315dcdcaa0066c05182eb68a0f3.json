@@ -1,0 +1,40 @@
+{
+    "translation-revision-date": "2026-04-03T00:00:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "assets\/js\/content-editor.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "BlockForge": [
+                "BlockForge"
+            ],
+            "No alt text. Leave blank only if the image is purely decorative.": [
+                "Kein Alternativtext. Nur leer lassen, wenn das Bild rein dekorativ ist."
+            ],
+            "All selected images have alt text or are blank because they are decorative.": [
+                "Alle gesetzten Bilder haben einen Alternativtext \u2013 oder sind als Schmuck leer."
+            ],
+            "%d image without alt text. Leave blank only for purely decorative images.": [
+                "%d Bild ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern.",
+                "%d Bilder ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern."
+            ],
+            "Last reviewed": [
+                "Zuletzt gepr\u00fcft"
+            ],
+            "Appears at the end of the page as \u201cLast updated.\u201d Leave blank to hide it.": [
+                "Erscheint am Ende der Seite als \u201eStand\u201c. Leer = nicht anzeigen."
+            ],
+            "Valid until": [
+                "G\u00fcltig bis"
+            ],
+            "Optional. After this date, a notice indicates that the content may be outdated.": [
+                "Optional. Nach diesem Tag erscheint ein Hinweis, dass der Inhalt veraltet sein kann."
+            ]
+        }
+    }
+}

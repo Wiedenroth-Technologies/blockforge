@@ -1,101 +1,105 @@
-=== Wiedenroth Technologies BlockForge ===
-Contributors: wiedenroth
-Tags: blocks, gutenberg, accessibility, accordion, downloads
+=== BlockForge – Blocks, Forms and Image Optimization ===
+Contributors: wiedenrothtechnologies
+Tags: blocks, forms, image-optimization, smtp, performance
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.2
+Stable tag: 1.16.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author: Wiedenroth Technologies GmbH
 Author URI: https://wiedenroth.tech
+Plugin URI: https://wiedenroth.tech/software/blockforge
 
-Institutionstaugliche Gutenberg-Blöcke als Ergänzung zum WordPress-Core.
+Focused block editor blocks, forms with an admin inbox, image optimization and SMTP — on your own server, without an account.
 
 == Description ==
 
-BlockForge ersetzt keine Core-Blöcke. Absatz, Überschrift, Spalten, Bild, Buttons, Gruppe und Galerie bleiben vollständig nutzbar.
+BlockForge adds a focused set of blocks for the WordPress block editor and improves how your site handles images, file links, tables and email. It does not replace core blocks: paragraph, heading, columns, image and the rest keep working. Everything runs on your own server, with no account and no third-party service required by the plugin itself. Optional SMTP uses only the mail server you configure.
 
-Das Plugin ergänzt wiederkehrende Komponenten für institutionelle Websites:
+= Blocks (each one can be switched off) =
 
-* CTA-Banner
-* Ansprechpartner
-* Barrierefreies Akkordeon
-* Downloads-Liste
-* Kennzahlen
+* Hero banner with slides, notice banner, accordion
+* Link cards, menu cards and page navigation
+* File cards and downloads list with file type and size
+* Key figures, contact person and latest posts (card, compact or article layout)
+* Form builder with free field combinations, spam-resistant submission and an inbox in the admin
 
-Die Plugin-Seite zeigt unter **Bausteine**, **WordPress-Bausteine**, **Inhalte** und **Bilder** die Einstellungen. Administratoren können Blöcke ein- und ausschalten, inhaltliche Qualität (Dateilinks, Alternativtexte, Strukturdaten, Stand/Gültigkeit, Tabellen) steuern und mitgelieferte WordPress-Bausteine ausblenden.
+= Beyond blocks =
 
-Für Kundenprojekte kann in der `wp-config.php` die Light-Ansicht aktiviert werden:
+* Image optimization: uploads are resized and compressed, the front end serves the right width as WebP or AVIF where the browser supports it. SVG and animated GIFs stay untouched.
+* Content helpers for the whole site: file links with type and size, announced external links and new tabs, alt text hints in the editor, structured data (JSON-LD), review and "valid until" dates, tables that scroll sideways on phones.
+* WordPress blocks: choose which core, theme and embed blocks appear in the editor. Hidden blocks keep working in existing pages.
+* Email: use WordPress defaults or send through your own SMTP server, with a test email.
+* Comments: one central switch and optional member-only posting for selected public post types.
+* Locally hosted fonts (Inter, SIL Open Font License) and a clearer pages list.
 
-`define( 'BLOCKFORGE_LIGHT', true );`
-
-Dann bleiben nur Infokarten sichtbar, ohne Schalter. Ist das BlockForge-Akkordeon aktiv, wird der Baustein „Details“ automatisch ausgeblendet. Deaktivierte Bausteine erscheinen nicht im Editor; vorhandene Inhalte bleiben erhalten.
-
-Bilder werden automatisch optimiert: Uploads werden auf eine maximale Kantenlänge verkleinert und komprimiert. Im Frontend liefert BlockForge sie in der passenden Breite und – sofern der Browser es unterstützt – als AVIF oder WebP aus (vergleichbar mit der Image-Optimierung in Next.js). SVG und animierte GIFs bleiben unverändert.
-
-Zusätzlich verbessert BlockForge Inhalte auf der ganzen Website: Dateilinks mit Typ und Größe, Ansage externer Links und neuer Tabs, Hinweise auf fehlende Alternativtexte im Editor, strukturierte Daten für Organisation/FAQ/Personen, Prüfdatum und „gültig bis“ sowie seitlich scrollbar Tabellen auf dem Handy.
-
-Das Theme muss keine Templates oder Skripte liefern. Die BlockForge-Blöcke sind wie Core-Blöcke registriert (`block.json`, native Supports). Gestaltet wird über `theme.json` (`styles.blocks.wt/cta-banner`) oder die globalen Styles im Editor — derselbe Weg wie bei Absatz, Button oder Gruppe.
+Styling follows WordPress: blocks are registered like core blocks, so your theme controls their look through theme.json or the global styles.
 
 == Installation ==
 
-1. Ordner `BlockForge` nach `wp-content/plugins/` kopieren.
-2. Im Plugin-Ordner `npm install` und `npm run build` ausführen.
-3. Plugin unter „Plugins“ aktivieren.
-4. Unter „BlockForge“ die Bausteine, WordPress-Bausteine, Inhalte und Bilder konfigurieren.
-5. Optional in `wp-config.php`: `define( 'BLOCKFORGE_LIGHT', true );` für die reine Infoseite.
+1. Upload the `wiedenroth-technologies-blockforge` folder to `/wp-content/plugins/` (or install the ZIP from WordPress.org).
+2. Activate the plugin under Plugins.
+3. Open BlockForge in the admin menu. Built assets are included; you do not need npm on the server.
 
 == Frequently Asked Questions ==
 
-= Verschwinden Inhalte, wenn ich einen Block ausschalte? =
+= What is light mode (BLOCKFORGE_LIGHT)? =
 
-Nein. Der Block bleibt im Frontend erhalten, solange das Markup im Beitrag steht. Im Editor wird er als nicht verfügbar angezeigt, bis der Block wieder aktiviert wird.
+Define `BLOCKFORGE_LIGHT` as `true` in `wp-config.php` to show a read-only BlockForge admin (no saving). Useful for locked-down environments.
 
-= Ist das ein Ersatz für den Details-Block? =
+= Do contents disappear when I turn a block off? =
 
-Solange das BlockForge-Akkordeon aktiv ist, wird der Core-Block „Details“ automatisch ausgeblendet.
+No. Disabled BlockForge blocks stay in existing pages and still render. They only stop appearing in the inserter for new placements. The same applies to hidden core/theme/embed blocks.
 
-= Wie gestaltet das Theme die Blöcke? =
+= Are original image files kept? =
 
-Wie Core-Blöcke: in der `theme.json` unter `styles.blocks` den Namen setzen, zum Beispiel `wt/cta-banner` oder `core/button`. Farbe, Abstand, Typografie und Rahmen erscheinen auch in der Seitenleiste. Eine Kopiervorlage liegt unter `assets/css/theme-overrides.example.css`.
+Yes. Optimization creates derived sizes/formats for delivery. Originals in the Media Library remain available.
 
-= Werden Originaldateien überschrieben? =
+= Does BlockForge set cookies or track users? =
 
-Beim Upload wird die gespeicherte Datei verkleinert und komprimiert, wenn sie größer als die eingestellte Kantenlänge ist oder sich ohne Qualitätsverlust verkleinern lässt. Die Auslieferung erzeugt zusätzlich zwischengespeicherte Varianten (WebP/AVIF), das Original in der Mediathek bleibt als JPEG/PNG/WebP-Quelle erhalten.
+No. The plugin does not set tracking cookies and does not phone home. Form anti-spam uses a honeypot field, a timing check and a short-lived rate-limit transient on your server. Document form storage in your privacy policy as needed.
+
+= What do forms store, and for how long? =
+
+Submitted field values are stored as form entries in the admin inbox (custom post type) and can also be emailed. Entries are deleted automatically after one year unless marked as permanent. You can delete entries manually at any time.
+
+= Does it work with a default theme such as Twenty Twenty-Five? =
+
+Yes. Blocks use standard block registration and theme.json-friendly markup. Visual polish still depends on your theme styles; BlockForge does not ship a full front-end design system.
+
+= SMTP and privacy =
+
+SMTP credentials stay in your WordPress options and are sent only to the mail host you enter. That host is chosen by you, not by Wiedenroth Technologies.
+
+== External services ==
+
+BlockForge does not require any Wiedenroth or other vendor cloud API.
+
+= Optional SMTP (your mail server) =
+
+* When: only if you enable SMTP under BlockForge → Mail and save host credentials.
+* Where: the hostname and port you configure (for example your provider’s SMTP server).
+* What is sent: email messages from forms or the test email, using the credentials you stored.
+* Purpose: deliver mail through your server instead of the default WordPress mailer.
+* Terms / privacy: follow your mail provider’s policy. Leave SMTP off to keep using WordPress defaults with no extra network calls from this plugin.
+
+Optional integrations with other plugins installed on the same site (for example a login/membership plugin or a form challenge from a security plugin) stay on your server and are not remote services of BlockForge.
 
 == Changelog ==
 
-= 1.6.2 =
-* Platzierungen: klickbare Spalten-Sortierung, Standard in der Seitenleiste, kein Fokusrahmen beim Anklicken.
+= 1.16.3 =
+* First public release.
 
-= 1.6.1 =
-* Platzierungen: Flagge per durchsuchbarer Länderliste, Eintragsspalte linksbündig.
+== Source code and build ==
 
-= 1.6.0 =
-* Neuer Block „Platzierungen“ für ESC-Ratings und andere Ranglisten.
+Source: https://github.com/Wiedenroth-Technologies/blockforge
 
-= 1.5.0 =
-* Akkordeon nutzt die WordPress-Interactivity-API und Script Modules.
-* Getestet mit WordPress 7.1.
+The plugin ZIP includes compiled assets under `build/` and the editable sources under `src/`. To rebuild assets locally:
 
-= 1.4.1 =
-* WordPress-Bausteine listen Gutenberg-Variationen wie Zeile/Stapel/Raster, Datums- und Titel-Varianten.
+1. `npm ci`
+2. `npm run build`
 
-= 1.4.0 =
-* WordPress-Bausteine listen Theme-Blöcke und alle Gutenberg-Einbettungen.
-* Bausteine ohne Design in der theme.json sind standardmäßig ausgeblendet.
+Release ZIP (excludes tooling via `.distignore`):
 
-= 1.3.0 =
-* Inhaltliche Infrastruktur: Dateilinks, externe Links, Alt-Text-Hinweise, Strukturdaten, Stand/Gültigkeit, mobile Tabellen.
-
-= 1.2.0 =
-* Admin immer mit Tabs: Bausteine, WordPress-Bausteine, Bilder.
-* Light-Ansicht nur noch über `BLOCKFORGE_LIGHT` in der wp-config.php.
-
-= 1.1.0 =
-* Bildoptimierung: Uploads komprimieren und im Frontend in passender Größe plus WebP/AVIF ausliefern.
-
-= 1.0.0 =
-* Erste Version mit fünf Blöcken und PluginBase-Admin.
-* Gutenberg-native Registrierung: block.json, theme.json, globale Styles.
+`npm run build:zip`

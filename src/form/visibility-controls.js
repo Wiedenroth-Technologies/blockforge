@@ -8,7 +8,7 @@ export default function VisibilityControls( {
 	showWhenValue,
 	siblings,
 	onChange,
-	emptyLabel = __( 'Immer sichtbar', 'wiedenroth-technologies-blockforge' ),
+	emptyLabel = __( 'Always visible', 'wiedenroth-technologies-blockforge' ),
 } ) {
 	const selectedValues = useMemo( () => parseShowValues( showWhenValue ), [ showWhenValue ] );
 	const controllerOptions = useMemo(
@@ -37,7 +37,7 @@ export default function VisibilityControls( {
 	return (
 		<>
 			<SelectControl
-				label={ __( 'Anzeigen, wenn dieses Feld …', 'wiedenroth-technologies-blockforge' ) }
+				label={ __( 'Show when this field…', 'wiedenroth-technologies-blockforge' ) }
 				value={ showWhenField || '' }
 				options={ fieldChoices }
 				onChange={ ( value ) =>
@@ -48,13 +48,13 @@ export default function VisibilityControls( {
 				}
 				help={
 					siblings.length
-						? __( 'Wähle ein anderes Feld in diesem Formular.', 'wiedenroth-technologies-blockforge' )
-						: __( 'Noch keine steuernden Felder vorhanden.', 'wiedenroth-technologies-blockforge' )
+						? __( 'Select another field in this form.', 'wiedenroth-technologies-blockforge' )
+						: __( 'No controlling fields yet.', 'wiedenroth-technologies-blockforge' )
 				}
 			/>
 			{ showWhenField && controllerOptions.length ? (
 				<fieldset className="wtbf-form-field__visibility-values">
-					<legend>{ __( '… einen dieser Werte hat', 'wiedenroth-technologies-blockforge' ) }</legend>
+					<legend>{ __( '…has one of these values', 'wiedenroth-technologies-blockforge' ) }</legend>
 					{ controllerOptions.map( ( option ) => (
 						<CheckboxControl
 							key={ option.value }
@@ -67,7 +67,7 @@ export default function VisibilityControls( {
 			) : null }
 			{ showWhenField && ! controllerOptions.length ? (
 				<TextControl
-					label={ __( '… diesen Wert hat', 'wiedenroth-technologies-blockforge' ) }
+					label={ __( '…has this value', 'wiedenroth-technologies-blockforge' ) }
 					value={ selectedValues[ 0 ] || '' }
 					onChange={ ( value ) => onChange( { showWhenField, showWhenValue: value } ) }
 				/>

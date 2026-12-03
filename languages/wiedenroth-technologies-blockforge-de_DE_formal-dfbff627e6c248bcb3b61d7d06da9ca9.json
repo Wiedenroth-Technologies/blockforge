@@ -1,0 +1,693 @@
+{
+    "translation-revision-date": "2026-04-03T00:00:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Content": [
+                "Inhalt"
+            ],
+            "Comments": [
+                "Kommentare"
+            ],
+            "Email": [
+                "E-Mail"
+            ],
+            "Type": [
+                "Typ"
+            ],
+            "Function": [
+                "Funktion"
+            ],
+            "Recipient": [
+                "Empf\u00e4nger"
+            ],
+            "Field": [
+                "Feld"
+            ],
+            "Open": [
+                "\u00d6ffnen"
+            ],
+            "None": [
+                "Keine"
+            ],
+            "Notice": [
+                "Hinweis"
+            ],
+            "Warning": [
+                "Warnung"
+            ],
+            "Success": [
+                "Erfolg"
+            ],
+            "Highlight": [
+                "Highlight"
+            ],
+            "Profile": [
+                "Profil"
+            ],
+            "Download": [
+                "Herunterladen"
+            ],
+            "\u2014 Select \u2014": [
+                "\u2014 Ausw\u00e4hlen \u2014"
+            ],
+            "Close": [
+                "Schlie\u00dfen"
+            ],
+            "File": [
+                "Datei"
+            ],
+            "Latest posts": [
+                "Letzte Beitr\u00e4ge"
+            ],
+            "Form": [
+                "Formular"
+            ],
+            "Alt text": [
+                "Alternativtexte"
+            ],
+            "Text": [
+                "Texte"
+            ],
+            "Design": [
+                "Gestaltung"
+            ],
+            "Cancel": [
+                "Abbrechen"
+            ],
+            "Send": [
+                "Senden"
+            ],
+            "Thank you. We received your message.": [
+                "Danke, Ihre Nachricht ist bei uns angekommen."
+            ],
+            "The message could not be sent. Please try again later.": [
+                "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es sp\u00e4ter erneut."
+            ],
+            "Select": [
+                "Bitte w\u00e4hlen"
+            ],
+            "Message from the website": [
+                "Nachricht \u00fcber die Website"
+            ],
+            "All": [
+                "Alle"
+            ],
+            "Pages": [
+                "Seiten"
+            ],
+            "Label": [
+                "Beschriftung"
+            ],
+            "Replace image": [
+                "Bild ersetzen"
+            ],
+            "Select image": [
+                "Bild w\u00e4hlen"
+            ],
+            "Remove": [
+                "Entfernen"
+            ],
+            "+ Add block": [
+                "+ Block hinzuf\u00fcgen"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Background": [
+                "Hintergrund"
+            ],
+            "Question or title": [
+                "Frage oder Titel"
+            ],
+            "+ Add item": [
+                "+ Eintrag hinzuf\u00fcgen"
+            ],
+            "Megaphone": [
+                "Megafon"
+            ],
+            "Info": [
+                "Info"
+            ],
+            "Calendar": [
+                "Kalender"
+            ],
+            "Flag": [
+                "Flagge"
+            ],
+            "Star": [
+                "Stern"
+            ],
+            "Variant": [
+                "Variante"
+            ],
+            "Icon": [
+                "Icon"
+            ],
+            "Show button": [
+                "Button anzeigen"
+            ],
+            "Button link": [
+                "Button-Link"
+            ],
+            "Heading": [
+                "\u00dcberschrift"
+            ],
+            "Short notice": [
+                "Kurzer Hinweistext"
+            ],
+            "Button text": [
+                "Button-Text"
+            ],
+            "Replace file": [
+                "Datei ersetzen"
+            ],
+            "Select file": [
+                "Datei w\u00e4hlen"
+            ],
+            "Description": [
+                "Erkl\u00e4rung"
+            ],
+            "Description (optional)": [
+                "Erkl\u00e4rung (optional)"
+            ],
+            "+ Add file": [
+                "+ Datei hinzuf\u00fcgen"
+            ],
+            "Columns": [
+                "Spalten"
+            ],
+            "Cover": [
+                "Cover"
+            ],
+            "Replace cover": [
+                "Cover ersetzen"
+            ],
+            "Select cover": [
+                "Cover w\u00e4hlen"
+            ],
+            "Remove cover": [
+                "Cover entfernen"
+            ],
+            "Title": [
+                "Titel"
+            ],
+            "Open and download": [
+                "\u00d6ffnen und Download"
+            ],
+            "Off: cover only, without preview.": [
+                "Aus: nur Cover, ohne Vorschau."
+            ],
+            "Phone": [
+                "Telefon"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Number": [
+                "Zahl"
+            ],
+            "Long text": [
+                "Langer Text"
+            ],
+            "Selection": [
+                "Auswahl"
+            ],
+            "Checkbox": [
+                "Checkbox"
+            ],
+            "Section heading": [
+                "Abschnitts\u00fcberschrift"
+            ],
+            "Full width": [
+                "Volle Breite"
+            ],
+            "Half width": [
+                "Halbe Breite"
+            ],
+            "Placeholder": [
+                "Platzhalter"
+            ],
+            "Required field": [
+                "Pflichtfeld"
+            ],
+            "Width": [
+                "Breite"
+            ],
+            "Visibility": [
+                "Sichtbarkeit"
+            ],
+            "Optional. Use a form group for multiple fields.": [
+                "Optional. F\u00fcr mehrere Felder lieber eine Formulargruppe nutzen."
+            ],
+            "Visible when": [
+                "Sichtbar bei"
+            ],
+            "Section": [
+                "Bereich"
+            ],
+            "+ Add field": [
+                "+ Feld hinzuf\u00fcgen"
+            ],
+            "Group": [
+                "Gruppe"
+            ],
+            "Group name": [
+                "Gruppenname"
+            ],
+            "e.g., partner details": [
+                "z. B. Partnerangaben"
+            ],
+            "Controls all fields in this group together.": [
+                "Steuert alle Felder in dieser Gruppe gemeinsam."
+            ],
+            "Always show group": [
+                "Gruppe immer sichtbar"
+            ],
+            "Conditionally visible": [
+                "bedingt sichtbar"
+            ],
+            "+ Field": [
+                "+ Feld"
+            ],
+            "New group": [
+                "Neue Gruppe"
+            ],
+            "+ Group": [
+                "+ Gruppe"
+            ],
+            "Delivery": [
+                "Versand"
+            ],
+            "Blank uses the website administrator email. The address is not displayed on the website.": [
+                "Leer = Admin-E-Mail der Website. Die Adresse erscheint nicht auf der Website."
+            ],
+            "Email subject": [
+                "Betreff der E-Mail"
+            ],
+            "Email content": [
+                "Inhalt der E-Mail"
+            ],
+            "Full form": [
+                "Ganzes Formular"
+            ],
+            "Notification only": [
+                "Nur Benachrichtigung"
+            ],
+            "Email is usually unencrypted. With \u201cNotification only,\u201d the data remains in the dashboard and the email contains only a notice and a link.": [
+                "E-Mails sind meist unverschl\u00fcsselt. Bei \u201eNur Benachrichtigung\u201c bleiben die Angaben im Backend; die Mail enth\u00e4lt nur einen Hinweis und einen Link."
+            ],
+            "Keep submissions permanently": [
+                "Eing\u00e4nge dauerhaft behalten"
+            ],
+            "When active, entries are not automatically deleted after one year (e.g., membership applications).": [
+                "Wenn aktiv, werden Eintr\u00e4ge nicht nach einem Jahr automatisch gel\u00f6scht (z. B. Mitgliedsantr\u00e4ge)."
+            ],
+            "Button": [
+                "Button"
+            ],
+            "Error": [
+                "Fehler"
+            ],
+            "An optional security challenge is shown on the website when a compatible security plugin is active.": [
+                "Eine optionale Sicherheitspr\u00fcfung erscheint auf der Website, wenn ein kompatibles Sicherheits-Plugin aktiv ist."
+            ],
+            "Groups": [
+                "Gruppen"
+            ],
+            "Assign fields to a group, then specify when the entire group is visible.": [
+                "Felder einer Gruppe zuordnen, dann hier festlegen, wann die ganze Gruppe sichtbar ist."
+            ],
+            "Remove group": [
+                "Gruppe entfernen"
+            ],
+            "Create group": [
+                "Gruppe anlegen"
+            ],
+            "Edit options": [
+                "Optionen bearbeiten"
+            ],
+            "Add options": [
+                "Optionen hinzuf\u00fcgen"
+            ],
+            "No options yet.": [
+                "Noch keine Optionen."
+            ],
+            "Selection options": [
+                "Auswahl-Optionen"
+            ],
+            "The label is visible to visitors. The internal value is set automatically.": [
+                "Beschriftung ist das, was Besucher sehen. Der interne Wert wird automatisch gesetzt."
+            ],
+            "Value (technical)": [
+                "Wert (technisch)"
+            ],
+            "Change only if you intentionally need to control the stored value.": [
+                "Nur \u00e4ndern, wenn Sie den gespeicherten Wert bewusst steuern m\u00f6chten."
+            ],
+            "Up": [
+                "Hoch"
+            ],
+            "Down": [
+                "Runter"
+            ],
+            "+ Option": [
+                "+ Option"
+            ],
+            "Apply": [
+                "\u00dcbernehmen"
+            ],
+            "Enabled (checked)": [
+                "Aktiviert (angekreuzt)"
+            ],
+            "Always visible": [
+                "Immer sichtbar"
+            ],
+            "Show when this field\u2026": [
+                "Anzeigen, wenn dieses Feld \u2026"
+            ],
+            "Select another field in this form.": [
+                "W\u00e4hlen Sie ein anderes Feld in diesem Formular."
+            ],
+            "No controlling fields yet.": [
+                "Noch keine steuernden Felder vorhanden."
+            ],
+            "\u2026has one of these values": [
+                "\u2026 einen dieser Werte hat"
+            ],
+            "\u2026has this value": [
+                "\u2026 diesen Wert hat"
+            ],
+            "+ Add slide": [
+                "+ Folie hinzuf\u00fcgen"
+            ],
+            "Banner": [
+                "Banner"
+            ],
+            "For screen readers, such as \u201cHighlight.\u201d": [
+                "F\u00fcr Screenreader, zum Beispiel \u201eHighlight\u201c."
+            ],
+            "Select a poster in the sidebar.": [
+                "Poster \u00fcber die Seitenleiste w\u00e4hlen."
+            ],
+            "Select a photo in the sidebar.": [
+                "Foto \u00fcber die Seitenleiste w\u00e4hlen."
+            ],
+            "Announcement \u2014 poster on gradient": [
+                "Ank\u00fcndigung \u2014 Poster im Verlauf"
+            ],
+            "Full width \u2014 photo": [
+                "Volle Breite \u2014 Foto"
+            ],
+            "The poster stays within the content width, while the gradient spans the full viewport width.": [
+                "Poster bleibt in der Inhaltsbreite, der Farbverlauf geht \u00fcber die volle Viewport-Breite."
+            ],
+            "The photo fills the banner height across the full viewport width.": [
+                "Das Foto f\u00fcllt die Bannerh\u00f6he \u00fcber die volle Viewport-Breite."
+            ],
+            "Remove image": [
+                "Bild entfernen"
+            ],
+            "Required when an image is set.": [
+                "Pflichtfeld, sobald ein Bild gesetzt ist."
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Tag": [
+                "Tag"
+            ],
+            "Eyebrow": [
+                "Kicker"
+            ],
+            "Please enter alt text for the image.": [
+                "Bitte einen Alternativtext f\u00fcr das Bild angeben."
+            ],
+            "Photo banner": [
+                "Fotobanner"
+            ],
+            "Announcement": [
+                "Ank\u00fcndigung"
+            ],
+            "Classic card": [
+                "Karte Classic"
+            ],
+            "Light card": [
+                "Karte Light"
+            ],
+            "Compact": [
+                "Kompakt"
+            ],
+            "Article card": [
+                "Karte Artikel"
+            ],
+            "1 column": [
+                "1 Spalte"
+            ],
+            "2 columns": [
+                "2 Spalten"
+            ],
+            "3 columns": [
+                "3 Spalten"
+            ],
+            "All posts of this type": [
+                "Alle Beitr\u00e4ge dieses Typs"
+            ],
+            "Child pages of the current page": [
+                "Unterseiten der aktuellen Seite"
+            ],
+            "Child pages of a specific page": [
+                "Unterseiten einer bestimmten Seite"
+            ],
+            "Posts": [
+                "Beitr\u00e4ge"
+            ],
+            "All categories": [
+                "Alle Kategorien"
+            ],
+            "Classic: upcoming events. Light: News. Compact: updates. Article: archive cards such as News and Blog.": [
+                "Classic: N\u00e4chste Events. Light: News. Kompakt: Neuigkeiten. Artikel: Archivkarten wie News und Blog."
+            ],
+            "Show excerpt": [
+                "Textauszug zeigen"
+            ],
+            "Show heading": [
+                "\u00dcberschrift zeigen"
+            ],
+            "Use current archive": [
+                "Aktuelles Archiv verwenden"
+            ],
+            "The list follows the open archive page, such as News or Blog for a given year.": [
+                "Die Liste folgt der ge\u00f6ffneten Archivseite, zum Beispiel News oder Blog eines Jahrgangs."
+            ],
+            "Content type": [
+                "Inhaltstyp"
+            ],
+            "Only preview in the editor if no archive is loaded.": [
+                "Nur Vorschau im Editor, wenn kein Archiv geladen ist."
+            ],
+            "Category": [
+                "Kategorie"
+            ],
+            "Blank shows all posts. Otherwise, only the selected category is shown.": [
+                "Leer: alle Beitr\u00e4ge. Sonst nur diese Kategorie."
+            ],
+            "Restriction": [
+                "Einschr\u00e4nkung"
+            ],
+            "For example, only child pages of the current page.": [
+                "Zum Beispiel nur Kindseiten der aktuellen Seite."
+            ],
+            "Parent page": [
+                "Elternseite"
+            ],
+            "View all articles": [
+                "Alle Artikel anzeigen"
+            ],
+            "Maximum number": [
+                "Maximale Anzahl"
+            ],
+            "Link text": [
+                "Link-Text"
+            ],
+            "Appears at the top right when the list does not include all articles.": [
+                "Erscheint oben rechts, wenn nicht alle Artikel in der Liste stehen."
+            ],
+            "Link URL": [
+                "Link-Adresse"
+            ],
+            "Leave blank to use the WordPress archive for the content type or the parent page.": [
+                "Leer lassen: WordPress-Archiv des Inhaltstyps bzw. die Elternseite."
+            ],
+            "Pagination": [
+                "Seitenbl\u00e4tterung"
+            ],
+            "List number": [
+                "Listen-Nummer"
+            ],
+            "If two lists use pagination on the same page, choose different numbers.": [
+                "Wenn zwei Listen auf einer Seite bl\u00e4ttern, unterschiedliche Nummern w\u00e4hlen."
+            ],
+            "Card": [
+                "Karte"
+            ],
+            "Link card": [
+                "Link Card"
+            ],
+            "+ Add card": [
+                "+ Karte hinzuf\u00fcgen"
+            ],
+            "Cards per row": [
+                "Karten pro Zeile"
+            ],
+            "One column is used automatically on narrow screens.": [
+                "Auf schmalen Screens wird automatisch eine Spalte genutzt."
+            ],
+            "Show icons": [
+                "Icons anzeigen"
+            ],
+            "Off: titles and text only, like the year archives.": [
+                "Aus: nur Titel und Text, wie die Jahrgangsarchive."
+            ],
+            "News": [
+                "News"
+            ],
+            "Book": [
+                "Buch"
+            ],
+            "Archive": [
+                "Archiv"
+            ],
+            "Discount": [
+                "Rabatt"
+            ],
+            "Account": [
+                "Konto"
+            ],
+            "Start": [
+                "Start"
+            ],
+            "Search for a page or post\u2026": [
+                "Seite oder Beitrag suchen\u2026"
+            ],
+            "No link set": [
+                "Kein Link gesetzt"
+            ],
+            "Change": [
+                "\u00c4ndern"
+            ],
+            "Select link": [
+                "Link w\u00e4hlen"
+            ],
+            "Search for a page or post, or enter a URL.": [
+                "Suchen Sie nach einer Seite oder einem Beitrag, oder geben Sie eine URL ein."
+            ],
+            "Menu": [
+                "Men\u00fc"
+            ],
+            "Choose a theme menu location or an existing menu. Items come from Appearance \u2192 Menus. CSS classes wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user set the icon.": [
+                "W\u00e4hlen Sie eine Theme-Men\u00fcposition oder ein vorhandenes Men\u00fc. Eintr\u00e4ge kommen unter Design \u2192 Men\u00fcs. CSS-Klassen wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzen das Icon."
+            ],
+            "Exclude current page": [
+                "Aktuelle Seite auslassen"
+            ],
+            "Cards from the assigned menu. Edit the links under Appearance \u2192 Menus.": [
+                "Karten aus dem zugewiesenen Men\u00fc. \u00c4nderungen an den Links bitte unter Design \u2192 Men\u00fcs."
+            ],
+            "Automatic (current or parent page)": [
+                "Automatisch (aktuelle Seite oder \u00dcberseite)"
+            ],
+            "A specific page": [
+                "Eine bestimmte Seite"
+            ],
+            "Automatic: child pages of the current page, or otherwise its parent page.": [
+                "Automatisch: Unterseiten der aktuellen Seite, sonst der \u00dcberseite."
+            ],
+            "Main page": [
+                "Hauptseite"
+            ],
+            "Show main page": [
+                "Hauptseite anzeigen"
+            ],
+            "Main page label": [
+                "Beschriftung der Hauptseite"
+            ],
+            "Blank uses the page title, such as Regional meetings.": [
+                "Leer: Seitentitel, zum Beispiel Regionaltreffen."
+            ],
+            "Location": [
+                "Ort"
+            ],
+            "Markup": [
+                "Auszeichnung"
+            ],
+            "Chart": [
+                "Diagramm"
+            ],
+            "500+": [
+                "500+"
+            ],
+            "Members": [
+                "Mitglieder"
+            ],
+            "+ Add statistic": [
+                "+ Kennzahl hinzuf\u00fcgen"
+            ],
+            "Maximum per row": [
+                "Maximal pro Zeile"
+            ],
+            "Fewer columns are used automatically on narrow screens.": [
+                "Auf schmalen Screens werden automatisch weniger Spalten genutzt."
+            ],
+            "Blue": [
+                "Blau"
+            ],
+            "Glass": [
+                "Glas"
+            ],
+            "Image size": [
+                "Bildgr\u00f6\u00dfe"
+            ],
+            "Square size in pixels. Default: 70. Oversized or mismatched photos are cropped.": [
+                "Quadrat in Pixel. Standard: 70. Zu gro\u00dfe oder unpassende Fotos werden zugeschnitten."
+            ],
+            "Photos": [
+                "Fotos"
+            ],
+            "Up to 3 photos per contact.": [
+                "Maximal 3 Fotos pro Ansprechpartner."
+            ],
+            "Replace": [
+                "Ersetzen"
+            ],
+            "Add photo": [
+                "Foto hinzuf\u00fcgen"
+            ],
+            "Select photo": [
+                "Foto w\u00e4hlen"
+            ],
+            "Contact": [
+                "Kontakt"
+            ],
+            "Separate multiple addresses with commas.": [
+                "Mehrere Adressen durch Komma trennen."
+            ],
+            "Profile link": [
+                "Profil-Link"
+            ],
+            "Please enter alt text for each image.": [
+                "Bitte einen Alternativtext f\u00fcr jedes Bild angeben."
+            ],
+            "Name": [
+                "Name"
+            ]
+        }
+    }
+}

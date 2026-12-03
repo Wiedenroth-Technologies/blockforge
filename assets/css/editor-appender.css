@@ -108,7 +108,7 @@
 
 .is-layout-grid > .block-list-appender,
 .block-editor-block-list__layout.is-layout-grid > .block-list-appender,
-.is-style-ecg-card-grid > .block-editor-block-list__layout > .block-list-appender,
-.wp-block-group.is-style-ecg-card-grid > .block-editor-block-list__layout > .block-list-appender {
+.is-style-wtbf-card-grid > .block-editor-block-list__layout > .block-list-appender,
+.wp-block-group.is-style-wtbf-card-grid > .block-editor-block-list__layout > .block-list-appender {
 	grid-column: 1 / -1;
 }

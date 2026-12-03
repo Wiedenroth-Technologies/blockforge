@@ -86,11 +86,11 @@ class BlockForge_Image_Optimizer {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$src = isset( $_GET['src'] ) ? wp_unslash( (string) $_GET['src'] ) : '';
+		$src = isset( $_GET['src'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['src'] ) ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$width = isset( $_GET['w'] ) ? (int) $_GET['w'] : 0;
+		$width = isset( $_GET['w'] ) ? absint( $_GET['w'] ) : 0;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$quality = isset( $_GET['q'] ) ? (int) $_GET['q'] : $this->quality();
+		$quality = isset( $_GET['q'] ) ? absint( $_GET['q'] ) : $this->quality();
 
 		$src     = $this->normalize_src( $src );
 		$width   = $this->snap_width( $width );
@@ -496,7 +496,7 @@ class BlockForge_Image_Optimizer {
 			return true;
 		}
 
-		$path = strtolower( (string) parse_url( $src, PHP_URL_PATH ) );
+		$path = strtolower( (string) wp_parse_url( $src, PHP_URL_PATH ) );
 
 		return str_ends_with( $path, '.svg' ) || str_ends_with( $path, '.ico' );
 	}
@@ -864,7 +864,9 @@ class BlockForge_Image_Optimizer {
 			return $original;
 		}
 
-		$accept = strtolower( (string) ( $_SERVER['HTTP_ACCEPT'] ?? '' ) );
+		$accept = isset( $_SERVER['HTTP_ACCEPT'] )
+			? strtolower( sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_ACCEPT'] ) ) )
+			: '';
 
 		if ( str_contains( $accept, 'image/avif' ) && wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) ) ) {
 			return 'image/avif';
@@ -889,7 +891,7 @@ class BlockForge_Image_Optimizer {
 
 		$mtime = (int) filemtime( $path );
 		$etag  = '"' . md5( $path . $mtime . filesize( $path ) ) . '"';
-		$ims   = isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) ? trim( (string) wp_unslash( $_SERVER['HTTP_IF_NONE_MATCH'] ) ) : '';
+		$ims   = isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) ? trim( sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_IF_NONE_MATCH'] ) ) ) : '';
 
 		header( 'Content-Type: ' . $mime );
 		header( 'Cache-Control: public, max-age=31536000, immutable' );
@@ -919,8 +921,8 @@ class BlockForge_Image_Optimizer {
 			return true;
 		}
 
-		$uri  = $_SERVER['REQUEST_URI'] ?? '';
-		$path = wp_parse_url( is_string( $uri ) ? $uri : '', PHP_URL_PATH );
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
+		$path = wp_parse_url( $uri, PHP_URL_PATH );
 		if ( ! is_string( $path ) ) {
 			return false;
 		}
@@ -1038,56 +1040,88 @@ class BlockForge_Image_Optimizer {
 	}
 
 	/**
+	 * Read file bytes via WP_Filesystem (no fread/fopen).
+	 *
+	 * @param string   $path   Absolute path under uploads.
+	 * @param int|null $max    Optional max bytes to keep (from start).
+	 */
+	private function fs_read_bytes( string $path, ?int $max = null ): string {
+		if ( '' === $path || ! is_readable( $path ) ) {
+			return '';
+		}
+
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+
+		global $wp_filesystem;
+		if ( ! $wp_filesystem instanceof \WP_Filesystem_Base ) {
+			WP_Filesystem();
+		}
+
+		$data = '';
+		if ( $wp_filesystem instanceof \WP_Filesystem_Base ) {
+			$raw = $wp_filesystem->get_contents( $path );
+			if ( is_string( $raw ) ) {
+				$data = $raw;
+			}
+		}
+
+		// Local uploads only: keep alpha detection working if FS API is unavailable.
+		if ( '' === $data ) {
+			$raw = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local path under uploads.
+			$data = is_string( $raw ) ? $raw : '';
+		}
+
+		if ( '' === $data ) {
+			return '';
+		}
+
+		if ( null !== $max && $max >= 0 && strlen( $data ) > $max ) {
+			return substr( $data, 0, $max );
+		}
+
+		return $data;
+	}
+
+	/**
 	 * PNG IHDR color type 4/6 or a tRNS chunk.
 	 */
 	private function png_has_alpha( string $path ): bool {
-		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		if ( false === $handle ) {
+		$data = $this->fs_read_bytes( $path );
+		if ( strlen( $data ) < 26 ) {
 			return false;
 		}
 
-		$header = fread( $handle, 26 );
-		if ( ! is_string( $header ) || strlen( $header ) < 26 ) {
-			fclose( $handle );
-			return false;
-		}
-
-		$color = ord( $header[25] );
+		$color = ord( $data[25] );
 		if ( 4 === $color || 6 === $color ) {
-			fclose( $handle );
 			return true;
 		}
 
 		if ( 3 !== $color ) {
-			fclose( $handle );
 			return false;
 		}
 
-		fseek( $handle, 8 );
-		while ( ! feof( $handle ) ) {
-			$len_bytes = fread( $handle, 4 );
-			$type      = fread( $handle, 4 );
-			if ( ! is_string( $len_bytes ) || 4 !== strlen( $len_bytes ) || ! is_string( $type ) || 4 !== strlen( $type ) ) {
-				break;
-			}
-			$un  = unpack( 'Nlen', $len_bytes );
-			$len = is_array( $un ) ? (int) $un['len'] : 0;
-			if ( $len < 0 || $len > 16 * 1024 * 1024 ) {
+		$offset = 8;
+		$length = strlen( $data );
+		while ( $offset + 8 <= $length ) {
+			$len_bytes = substr( $data, $offset, 4 );
+			$type      = substr( $data, $offset + 4, 4 );
+			$offset   += 8;
+			$un        = unpack( 'Nlen', $len_bytes );
+			$len       = is_array( $un ) ? (int) $un['len'] : 0;
+			if ( $len < 0 || $len > 16 * 1024 * 1024 || $offset + $len + 4 > $length ) {
 				break;
 			}
 			if ( 'tRNS' === $type ) {
-				fclose( $handle );
 				return true;
 			}
 			if ( 'IEND' === $type || 'IDAT' === $type ) {
 				break;
 			}
-			if ( 0 !== fseek( $handle, $len + 4, SEEK_CUR ) ) {
-				break;
-			}
+			$offset += $len + 4;
 		}
 
-		fclose( $handle );
 		return false;
 	}
 
@@ -1095,14 +1129,8 @@ class BlockForge_Image_Optimizer {
 	 * WebP VP8X alpha flag.
 	 */
 	private function webp_has_alpha( string $path ): bool {
-		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		if ( false === $handle ) {
-			return false;
-		}
-
-		$header = fread( $handle, 21 );
-		fclose( $handle );
-		if ( ! is_string( $header ) || strlen( $header ) < 21 ) {
+		$header = $this->fs_read_bytes( $path, 21 );
+		if ( strlen( $header ) < 21 ) {
 			return false;
 		}
 
@@ -1132,13 +1160,7 @@ class BlockForge_Image_Optimizer {
 			return false;
 		}
 
-		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		if ( false === $handle ) {
-			return false;
-		}
-
-		$blob  = (string) fread( $handle, 1024 * 1024 );
-		fclose( $handle );
+		$blob = $this->fs_read_bytes( $path, 1024 * 1024 );
 
 		return substr_count( $blob, "\x00\x21\xF9\x04" ) > 1;
 	}

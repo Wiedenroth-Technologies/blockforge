@@ -1,6 +1,16 @@
 /**
- * Extra dashboard rules for info cards (not links).
+ * Extra dashboard rules for the BlockForge admin shell.
  */
+
+/*
+ * Fixed save bar overlays the viewport bottom. The kit has-savebar padding
+ * sets #wpbody-content padding-bottom to 110px (below the base 130px), which
+ * leaves the last tiles/cards (e.g. Statistics on tab=blocks) partially hidden
+ * on desktop and narrow widths. Keep clearance above the bar on every tab.
+ */
+body.__SLUG__-wt-screen.__SLUG__-wt-has-savebar #wpbody-content {
+	padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+}
 
 .__SLUG__-wt-header__titles {
 	display: flex;
@@ -14,18 +24,6 @@
 
 .__SLUG__-wt-app .__SLUG__-wt-title {
 	padding: 0;
-}
-
-.__SLUG__-wt-header__logo {
-	display: block;
-	box-sizing: border-box;
-	width: 50px;
-	height: 50px;
-	max-width: 50px;
-	max-height: 50px;
-	object-fit: contain;
-	border-radius: 10px;
-	flex: 0 0 50px;
 }
 
 .__SLUG__-wt-tile {
@@ -54,18 +52,13 @@
 	margin-top: 6px;
 }
 
-.__SLUG__-wt-card .__SLUG__-wt-actions {
-	margin-top: 20px;
+/* Unterer Karten-Innenabstand, wenn Aktionszeile letztes Kind ist. */
+.__SLUG__-wt-card--flush > .__SLUG__-wt-actions:last-child {
+	padding-bottom: 24px;
 }
 
-.__SLUG__-wt-card .__SLUG__-wt-card__section {
-	margin-top: 20px;
-	padding-top: 16px;
-	border-top: 1px solid var(--wt-border);
-}
-
-.__SLUG__-wt-card .__SLUG__-wt-card__head + .__SLUG__-wt-card__section {
-	margin-top: 16px;
-	padding-top: 0;
-	border-top: 0;
+.__SLUG__-wt-empty__icon svg {
+	display: block;
+	width: 22px;
+	height: 22px;
 }

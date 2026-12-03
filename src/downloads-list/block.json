@@ -1,41 +1,52 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "wt/downloads-list",
-	"title": "Downloads",
-	"category": "wiedenroth-technologies-blockforge",
-	"icon": "download",
-	"description": "Dateien zum Herunterladen, mit Typ und Größe im Text. Jede Datei ist ein eigener Block und lässt sich per Drag-and-Drop sortieren.",
-	"keywords": [ "PDF", "Datei" ],
-	"textdomain": "wiedenroth-technologies-blockforge",
-	"supports": {
-		"html": false,
-		"align": [ "wide" ],
-		"color": {
-			"background": false,
-			"text": true,
-			"link": true
-		},
-		"spacing": {
-			"margin": true,
-			"padding": true
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true
-		},
-		"interactivity": {
-			"clientNavigation": true
-		}
-	},
-	"attributes": {
-		"items": {
-			"type": "array",
-			"default": []
-		},
-		"columns": { "type": "number", "default": 1 },
-		"surface": { "type": "string", "default": "navy" }
-	},
-	"editorScript": "wt-blockforge-editor",
-	"editorStyle": "wt-blockforge-editor-style"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/downloads-list",
+  "title": "Downloads",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "download",
+  "description": "Downloadable files with the type and size in the text. Each file is a separate block that can be sorted using drag and drop.",
+  "keywords": [
+    "PDF",
+    "File"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "color": {
+      "background": false,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": []
+    },
+    "columns": {
+      "type": "number",
+      "default": 1
+    },
+    "surface": {
+      "type": "string",
+      "default": "navy"
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
 }

@@ -12,7 +12,7 @@ export default function Edit( { attributes, setAttributes, context = {} } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Karte', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Card', 'wiedenroth-technologies-blockforge' ) }>
 					{ showIcons ? (
 						<SelectControl
 							label={ __( 'Icon', 'wiedenroth-technologies-blockforge' ) }
@@ -40,7 +40,7 @@ export default function Edit( { attributes, setAttributes, context = {} } ) {
 						className="wtbf-link-card__title"
 						value={ headline }
 						onChange={ ( value ) => setAttributes( { headline: value } ) }
-						placeholder={ __( 'Überschrift', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Heading', 'wiedenroth-technologies-blockforge' ) }
 						allowedFormats={ [] }
 					/>
 					<RichText

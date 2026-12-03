@@ -1,0 +1,112 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/latest-posts",
+  "title": "Latest posts",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "list-view",
+  "description": "Latest posts as Classic cards, Light cards, compact items, or articles in one to three columns.",
+  "keywords": [
+    "Posts",
+    "List",
+    "Cards",
+    "Events",
+    "News",
+    "Archive",
+    "Articles"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "design": {
+      "type": "string",
+      "default": "classic"
+    },
+    "columns": {
+      "type": "number",
+      "default": 1
+    },
+    "postType": {
+      "type": "string",
+      "default": "post"
+    },
+    "categorySlug": {
+      "type": "string",
+      "default": ""
+    },
+    "yearSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "rubricSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "queryMode": {
+      "type": "string",
+      "default": "custom"
+    },
+    "parentMode": {
+      "type": "string",
+      "default": "none"
+    },
+    "parentId": {
+      "type": "number",
+      "default": 0
+    },
+    "showAll": {
+      "type": "boolean",
+      "default": false
+    },
+    "perPage": {
+      "type": "number",
+      "default": 4
+    },
+    "paginate": {
+      "type": "boolean",
+      "default": false
+    },
+    "queryId": {
+      "type": "number",
+      "default": 1
+    },
+    "showHeader": {
+      "type": "boolean",
+      "default": true
+    },
+    "showExcerpt": {
+      "type": "boolean",
+      "default": true
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "moreLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "moreUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
+}

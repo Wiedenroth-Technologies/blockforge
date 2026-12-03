@@ -128,26 +128,26 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { surface: value } ) }
 					/>
 					<RangeControl
-						label={ __( 'Bildgröße', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Image size', 'wiedenroth-technologies-blockforge' ) }
 						value={ photoSize }
 						onChange={ ( value ) => setAttributes( { photoSize: photoSizeValue( value ) } ) }
 						min={ 40 }
 						max={ 240 }
 						step={ 2 }
-						help={ __( 'Quadrat in Pixel. Standard: 70. Zu große oder unpassende Fotos werden zugeschnitten.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Square size in pixels. Default: 70. Oversized or mismatched photos are cropped.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Fotos', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Photos', 'wiedenroth-technologies-blockforge' ) }>
 					<p className="components-base-control__help">
-						{ __( 'Maximal 3 Fotos pro Ansprechpartner.', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'Up to 3 photos per contact.', 'wiedenroth-technologies-blockforge' ) }
 					</p>
 					{ images.map( ( image, index ) => (
 						<div key={ `${ image.id || 'img' }-${ index }` } className="wtbf-team-editor__photo">
@@ -167,19 +167,19 @@ export default function Edit( { attributes, setAttributes } ) {
 									value={ image.id || undefined }
 									render={ ( { open } ) => (
 										<Button variant="secondary" onClick={ open }>
-											{ __( 'Ersetzen', 'wiedenroth-technologies-blockforge' ) }
+											{ __( 'Replace', 'wiedenroth-technologies-blockforge' ) }
 										</Button>
 									) }
 								/>
 							</MediaUploadCheck>
 							<Button variant="tertiary" isDestructive onClick={ () => removeImage( index ) }>
-								{ __( 'Entfernen', 'wiedenroth-technologies-blockforge' ) }
+								{ __( 'Remove', 'wiedenroth-technologies-blockforge' ) }
 							</Button>
 							<TextControl
-								label={ __( 'Alternativtext', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Alt text', 'wiedenroth-technologies-blockforge' ) }
 								value={ image.alt || '' }
 								onChange={ ( value ) => updateImage( index, { alt: value } ) }
-								help={ __( 'Pflichtfeld, sobald ein Bild gesetzt ist.', 'wiedenroth-technologies-blockforge' ) }
+								help={ __( 'Required when an image is set.', 'wiedenroth-technologies-blockforge' ) }
 							/>
 						</div>
 					) ) }
@@ -192,29 +192,29 @@ export default function Edit( { attributes, setAttributes } ) {
 								render={ ( { open } ) => (
 									<Button variant="secondary" onClick={ open }>
 										{ images.length
-											? __( 'Foto hinzufügen', 'wiedenroth-technologies-blockforge' )
-											: __( 'Foto wählen', 'wiedenroth-technologies-blockforge' ) }
+											? __( 'Add photo', 'wiedenroth-technologies-blockforge' )
+											: __( 'Select photo', 'wiedenroth-technologies-blockforge' ) }
 									</Button>
 								) }
 							/>
 						</MediaUploadCheck>
 					) : null }
 				</PanelBody>
-				<PanelBody title={ __( 'Kontakt', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Contact', 'wiedenroth-technologies-blockforge' ) }>
 					<TextControl
-						label={ __( 'E-Mail', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Email', 'wiedenroth-technologies-blockforge' ) }
 						value={ email }
 						onChange={ ( value ) => setAttributes( { email: value } ) }
-						help={ __( 'Mehrere Adressen durch Komma trennen.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Separate multiple addresses with commas.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<TextControl
-						label={ __( 'Telefon', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Phone', 'wiedenroth-technologies-blockforge' ) }
 						type="tel"
 						value={ phone }
 						onChange={ ( value ) => setAttributes( { phone: value } ) }
 					/>
 					<LinkField
-						label={ __( 'Profil-Link', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Profile link', 'wiedenroth-technologies-blockforge' ) }
 						value={ profileUrl }
 						onChange={ ( value ) => setAttributes( { profileUrl: value } ) }
 					/>
@@ -245,7 +245,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 				</div>
 				{ missingAlt ? (
-					<p className="wtbf-editor-warning">{ __( 'Bitte einen Alternativtext für jedes Bild angeben.', 'wiedenroth-technologies-blockforge' ) }</p>
+					<p className="wtbf-editor-warning">{ __( 'Please enter alt text for each image.', 'wiedenroth-technologies-blockforge' ) }</p>
 				) : null }
 				<RichText
 					tagName="h3"
@@ -259,7 +259,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					className="wtbf-team__role"
 					value={ role }
 					onChange={ ( value ) => setAttributes( { role: value } ) }
-					placeholder={ __( 'Funktion', 'wiedenroth-technologies-blockforge' ) }
+					placeholder={ __( 'Function', 'wiedenroth-technologies-blockforge' ) }
 				/>
 				<address className="wtbf-team__contact">
 					{ emailList( email ).map( ( addr ) => (
@@ -268,7 +268,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						</a>
 					) ) }
 					{ phone ? <a href={ tel( phone ) }>{ phone.replace( /^tel:/, '' ) }</a> : null }
-					{ profileUrl ? <a href={ profileUrl }>{ __( 'Profil', 'wiedenroth-technologies-blockforge' ) }</a> : null }
+					{ profileUrl ? <a href={ profileUrl }>{ __( 'Profile', 'wiedenroth-technologies-blockforge' ) }</a> : null }
 				</address>
 			</article>
 		</>

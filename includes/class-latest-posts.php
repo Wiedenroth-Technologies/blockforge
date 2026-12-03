@@ -42,7 +42,7 @@ class BlockForge_Latest_Posts {
 		$use_h1       = false;
 
 		if ( '' === $more_label ) {
-			$more_label = __( 'Alle', 'wiedenroth-technologies-blockforge' );
+			$more_label = __( 'All', 'wiedenroth-technologies-blockforge' );
 		}
 		if ( '' !== $page_title ) {
 			$show_header = true;
@@ -72,8 +72,8 @@ class BlockForge_Latest_Posts {
 		);
 
 		$empty = self::is_archive_mode( $attributes )
-			? __( 'Keine Beiträge in dieser Rubrik.', 'wiedenroth-technologies-blockforge' )
-			: __( 'Keine Beiträge.', 'wiedenroth-technologies-blockforge' );
+			? __( 'No posts in this category.', 'wiedenroth-technologies-blockforge' )
+			: __( 'No posts.', 'wiedenroth-technologies-blockforge' );
 
 		ob_start();
 		?>
@@ -121,7 +121,7 @@ class BlockForge_Latest_Posts {
 					<?php endforeach; ?>
 				</ul>
 			<?php else : ?>
-				<ul class="esc-list">
+				<ul class="wtbf-latest__list">
 					<?php foreach ( $posts as $index => $post ) : ?>
 						<?php if ( $post instanceof WP_Post ) : ?>
 							<li><?php echo self::item_compact( $post, (int) $index, $show_excerpt ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
@@ -519,17 +519,17 @@ class BlockForge_Latest_Posts {
 		$excerpt = $show_excerpt ? self::excerpt( $post ) : '';
 		ob_start();
 		?>
-		<a class="esc-item" href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>">
+		<a class="wtbf-latest__item" href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>">
 			<?php echo self::thumb( $post, $index ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span class="media-body">
 				<?php if ( '' !== $source ) : ?>
-					<p class="esc-source"><?php echo esc_html( $source ); ?></p>
+					<p class="wtbf-latest__source"><?php echo esc_html( $source ); ?></p>
 				<?php endif; ?>
-				<p class="esc-title"><?php echo esc_html( get_the_title( $post ) ); ?></p>
+				<p class="wtbf-latest__title"><?php echo esc_html( get_the_title( $post ) ); ?></p>
 				<?php if ( '' !== $excerpt ) : ?>
 					<p class="news-card-text"><?php echo esc_html( $excerpt ); ?></p>
 				<?php endif; ?>
-				<p class="esc-date"><?php echo esc_html( self::card_date( $post ) ); ?></p>
+				<p class="wtbf-latest__date"><?php echo esc_html( self::card_date( $post ) ); ?></p>
 			</span>
 		</a>
 		<?php
@@ -589,7 +589,7 @@ class BlockForge_Latest_Posts {
 	}
 
 	private static function city( WP_Post $post ): string {
-		foreach ( array( '_ecg_city', '_wtbf_city', 'city' ) as $key ) {
+		foreach ( array( '_wtbf_city', '_ecg_city', 'city' ) as $key ) {
 			$value = trim( wp_strip_all_tags( (string) get_post_meta( $post->ID, $key, true ) ) );
 			if ( '' !== $value ) {
 				return $value;
@@ -609,7 +609,7 @@ class BlockForge_Latest_Posts {
 			return (string) $object->labels->name;
 		}
 
-		return __( 'Letzte Beiträge', 'wiedenroth-technologies-blockforge' );
+		return __( 'Latest posts', 'wiedenroth-technologies-blockforge' );
 	}
 
 	/**
@@ -709,8 +709,8 @@ class BlockForge_Latest_Posts {
 				'total'     => (int) $query->max_num_pages,
 				'type'      => 'array',
 				'mid_size'  => 1,
-				'prev_text' => __( 'Zurück', 'wiedenroth-technologies-blockforge' ),
-				'next_text' => __( 'Weiter', 'wiedenroth-technologies-blockforge' ),
+				'prev_text' => __( 'Back', 'wiedenroth-technologies-blockforge' ),
+				'next_text' => __( 'Next', 'wiedenroth-technologies-blockforge' ),
 			)
 		);
 		if ( ! is_array( $links ) || array() === $links ) {
@@ -735,7 +735,7 @@ class BlockForge_Latest_Posts {
 			$nums[] = $link;
 		}
 
-		$html  = '<nav class="wp-block-query-pagination wtbf-latest__pagination" aria-label="' . esc_attr__( 'Seiten', 'wiedenroth-technologies-blockforge' ) . '">';
+		$html  = '<nav class="wp-block-query-pagination wtbf-latest__pagination" aria-label="' . esc_attr__( 'Pages', 'wiedenroth-technologies-blockforge' ) . '">';
 		$html .= $prev;
 		if ( array() !== $nums ) {
 			$html .= '<div class="wp-block-query-pagination-numbers">' . implode( '', $nums ) . '</div>';

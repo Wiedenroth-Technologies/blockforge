@@ -15,7 +15,7 @@ export const settings = {
 			return attributes.imageAlt;
 		}
 		return attributes.layout === 'full'
-			? __( 'Fotobanner', 'wiedenroth-technologies-blockforge' )
-			: __( 'Ankündigung', 'wiedenroth-technologies-blockforge' );
+			? __( 'Photo banner', 'wiedenroth-technologies-blockforge' )
+			: __( 'Announcement', 'wiedenroth-technologies-blockforge' );
 	},
 };

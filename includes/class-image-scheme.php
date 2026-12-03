@@ -210,9 +210,9 @@ class BlockForge_Image_Scheme {
 		$processor = new WP_HTML_Tag_Processor( $content );
 		if ( $processor->next_tag( 'figure' ) ) {
 			if ( '' === $fixed ) {
-				$processor->remove_attribute( 'data-ecg-aspect' );
+				$processor->remove_attribute( 'data-wtbf-aspect' );
 			} else {
-				$processor->set_attribute( 'data-ecg-aspect', str_replace( ' ', '', $fixed ) );
+				$processor->set_attribute( 'data-wtbf-aspect', str_replace( ' ', '', $fixed ) );
 			}
 		}
 		$content = $processor->get_updated_html();
@@ -224,7 +224,7 @@ class BlockForge_Image_Scheme {
 		$processor = new WP_HTML_Tag_Processor( $content );
 		while ( $processor->next_tag( 'img' ) ) {
 			$style = trim( (string) $processor->get_attribute( 'style' ) );
-			$extra = '--ecg-row-aspect:' . $fixed . ';aspect-ratio:' . $fixed . ';';
+			$extra = '--wtbf-row-aspect:' . $fixed . ';aspect-ratio:' . $fixed . ';';
 			$processor->set_attribute( 'style', '' === $style ? $extra : rtrim( $style, ';' ) . ';' . $extra );
 		}
 
@@ -251,7 +251,7 @@ class BlockForge_Image_Scheme {
 		}
 
 		$class = (string) ( $attrs['className'] ?? '' );
-		if ( str_contains( $class, 'ecg-photos-guests' ) || str_contains( $content, 'ecg-photos-guests' ) ) {
+		if ( str_contains( $class, 'wtbf-photos-guests' ) || str_contains( $class, 'ecg-photos-guests' ) || str_contains( $content, 'wtbf-photos-guests' ) || str_contains( $content, 'ecg-photos-guests' ) ) {
 			return '3 / 4';
 		}
 

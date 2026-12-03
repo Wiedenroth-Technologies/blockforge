@@ -113,14 +113,14 @@ export default function GroupsPanel( { clientId, fieldGroups, setAttributes } ) 
 	};
 
 	return (
-		<PanelBody title={ __( 'Gruppen', 'wiedenroth-technologies-blockforge' ) } initialOpen={ groups.length > 0 }>
+		<PanelBody title={ __( 'Groups', 'wiedenroth-technologies-blockforge' ) } initialOpen={ groups.length > 0 }>
 			<p className="wtbf-groups-help">
-				{ __( 'Felder einer Gruppe zuordnen, dann hier festlegen, wann die ganze Gruppe sichtbar ist.', 'wiedenroth-technologies-blockforge' ) }
+				{ __( 'Assign fields to a group, then specify when the entire group is visible.', 'wiedenroth-technologies-blockforge' ) }
 			</p>
 			{ groups.map( ( group ) => (
 				<div className="wtbf-group-card" key={ group.id }>
 					<TextControl
-						label={ __( 'Gruppenname', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Group name', 'wiedenroth-technologies-blockforge' ) }
 						value={ group.label }
 						onChange={ ( value ) => updateGroup( group.id, { label: value } ) }
 					/>
@@ -129,22 +129,22 @@ export default function GroupsPanel( { clientId, fieldGroups, setAttributes } ) 
 						showWhenValue={ group.showWhenValue }
 						siblings={ siblings }
 						onChange={ ( patch ) => updateGroup( group.id, patch ) }
-						emptyLabel={ __( 'Gruppe immer sichtbar', 'wiedenroth-technologies-blockforge' ) }
+						emptyLabel={ __( 'Always show group', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<Button isDestructive variant="tertiary" onClick={ () => removeGroup( group.id ) }>
-						{ __( 'Gruppe entfernen', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'Remove group', 'wiedenroth-technologies-blockforge' ) }
 					</Button>
 				</div>
 			) ) }
 			<div className="wtbf-group-add">
 				<TextControl
-					label={ __( 'Neue Gruppe', 'wiedenroth-technologies-blockforge' ) }
+					label={ __( 'New group', 'wiedenroth-technologies-blockforge' ) }
 					value={ draftLabel }
 					onChange={ setDraftLabel }
-					placeholder={ __( 'z. B. Partnerangaben', 'wiedenroth-technologies-blockforge' ) }
+					placeholder={ __( 'e.g., partner details', 'wiedenroth-technologies-blockforge' ) }
 				/>
 				<Button variant="secondary" onClick={ addGroup } disabled={ ! draftLabel.trim() }>
-					{ __( 'Gruppe anlegen', 'wiedenroth-technologies-blockforge' ) }
+					{ __( 'Create group', 'wiedenroth-technologies-blockforge' ) }
 				</Button>
 			</div>
 		</PanelBody>

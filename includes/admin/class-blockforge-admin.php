@@ -46,12 +46,62 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Add top-level menu.
+	 * Admin tabs in sidebar and page order (slug => label).
+	 *
+	 * @param bool|null $light_mode Light dashboard; null uses current mode.
+	 * @return array<string, string>
+	 */
+	public function get_tabs( ?bool $light_mode = null ): array {
+		if ( null === $light_mode ) {
+			$light_mode = self::is_light_mode();
+		}
+
+		$tabs = array(
+			'blocks' => __( 'Blocks', 'wiedenroth-technologies-blockforge' ),
+		);
+
+		if ( ! $light_mode ) {
+			$tabs['core'] = __( 'WordPress blocks', 'wiedenroth-technologies-blockforge' );
+		}
+
+		$tabs['content']  = __( 'Content', 'wiedenroth-technologies-blockforge' );
+		$tabs['comments'] = __( 'Comments', 'wiedenroth-technologies-blockforge' );
+		$tabs['images']   = __( 'Images', 'wiedenroth-technologies-blockforge' );
+		$tabs['mail']     = __( 'Email', 'wiedenroth-technologies-blockforge' );
+		$tabs['forms']    = __( 'Forms', 'wiedenroth-technologies-blockforge' );
+
+		/**
+		 * Extra or modified BlockForge admin tabs (slug => label).
+		 *
+		 * @param array<string, string> $tabs       Tabs.
+		 * @param bool                  $light_mode Light dashboard.
+		 */
+		$tabs = apply_filters( 'blockforge_admin_tabs', $tabs, $light_mode );
+		if ( ! is_array( $tabs ) ) {
+			return array();
+		}
+
+		$form_count = BlockForge_Form_Submissions::published_count();
+		/**
+		 * Adjust the generic forms-tab badge count (e.g. exclude membership).
+		 *
+		 * @param int $form_count Published count.
+		 */
+		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
+		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
+			$tabs['forms'] = __( 'Forms', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
+		}
+
+		return $tabs;
+	}
+
+	/**
+	 * Add top-level menu and one submenu per tab (same labels as the tab bar).
 	 */
 	public function add_menu(): void {
 		Wt_Admin_Ui::ensure_menu_separator();
 
-		add_menu_page(
+		$hook = add_menu_page(
 			'BlockForge',
 			'BlockForge',
 			'manage_options',
@@ -60,6 +110,110 @@ class BlockForge_Admin {
 			$this->menu_icon(),
 			Wt_Admin_Ui::MENU_POSITION
 		);
+		Wt_Admin_Ui::register_page_hook( $hook );
+
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return;
+		}
+
+		$first_slug  = (string) array_key_first( $tabs );
+		$first_label = (string) $tabs[ $first_slug ];
+
+		/*
+		 * Register the parent slug as the first submenu with the first tab label.
+		 * Otherwise the first add_submenu_page() with a different slug copies the
+		 * parent menu title ("BlockForge") into $submenu automatically.
+		 */
+		$first_hook = add_submenu_page(
+			BLOCKFORGE_SLUG,
+			$first_label,
+			$first_label,
+			'manage_options',
+			BLOCKFORGE_SLUG,
+			array( $this, 'render_page' )
+		);
+		Wt_Admin_Ui::register_page_hook( $first_hook );
+
+		foreach ( $tabs as $slug => $label ) {
+			if ( $slug === $first_slug ) {
+				continue;
+			}
+
+			$sub_hook = add_submenu_page(
+				BLOCKFORGE_SLUG,
+				$label,
+				$label,
+				'manage_options',
+				BLOCKFORGE_SLUG . '&tab=' . $slug,
+				array( $this, 'render_page' )
+			);
+			Wt_Admin_Ui::register_page_hook( $sub_hook );
+		}
+
+		$this->rename_parent_submenu_label();
+	}
+
+	/**
+	 * Ensure the parent-slug submenu uses the first tab label (e.g. Bausteine).
+	 * Matches by menu slug (index 2). Also hooked late on admin_menu (999).
+	 */
+	public function rename_parent_submenu_label(): void {
+		global $submenu;
+
+		if ( ! isset( $submenu[ BLOCKFORGE_SLUG ] ) || ! is_array( $submenu[ BLOCKFORGE_SLUG ] ) ) {
+			return;
+		}
+
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return;
+		}
+
+		$label = (string) reset( $tabs );
+
+		foreach ( $submenu[ BLOCKFORGE_SLUG ] as $index => $item ) {
+			if ( ! is_array( $item ) || ! isset( $item[2] ) ) {
+				continue;
+			}
+			if ( BLOCKFORGE_SLUG !== (string) $item[2] ) {
+				continue;
+			}
+			$submenu[ BLOCKFORGE_SLUG ][ $index ][0] = $label;
+			if ( isset( $submenu[ BLOCKFORGE_SLUG ][ $index ][3] ) ) {
+				$submenu[ BLOCKFORGE_SLUG ][ $index ][3] = $label;
+			}
+			break;
+		}
+	}
+
+	/**
+	 * Highlight the matching sidebar submenu for the active tab.
+	 *
+	 * @param string|null $submenu_file Current submenu file.
+	 * @return string|null
+	 */
+	public function filter_submenu_file( $submenu_file ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
+		if ( BLOCKFORGE_SLUG !== $page ) {
+			return $submenu_file;
+		}
+
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return $submenu_file;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab        = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : '';
+		$first_slug = (string) array_key_first( $tabs );
+
+		if ( '' === $tab || $tab === $first_slug || ! isset( $tabs[ $tab ] ) ) {
+			return BLOCKFORGE_SLUG;
+		}
+
+		return BLOCKFORGE_SLUG . '&tab=' . $tab;
 	}
 
 	/**
@@ -182,13 +336,13 @@ class BlockForge_Admin {
 		echo '<label class="' . esc_attr( $ui->cls( 'field__label' ) ) . '" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
 		printf(
-			'<input type="number" class="%1$s" id="%2$s" name="%3$s" value="%4$d" min="%5$d" max="%6$d" />',
+			'<input type="number" class="%1$s" id="%2$s" name="%3$s" value="%4$s" min="%5$s" max="%6$s" />',
 			esc_attr( $ui->cls( 'input', 'narrow' ) ),
 			esc_attr( $id ),
 			esc_attr( $name ),
-			$value,
-			$min,
-			$max
+			esc_attr( (string) $value ),
+			esc_attr( (string) $min ),
+			esc_attr( (string) $max )
 		);
 		if ( '' !== $help ) {
 			$ui->help( $help );
@@ -197,28 +351,12 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Submit row.
-	 *
-	 * @param Wt_Admin_Ui $ui    UI helper.
-	 * @param string      $label Button label.
-	 */
-	public static function save_actions( Wt_Admin_Ui $ui, string $label = '' ): void {
-		if ( '' === $label ) {
-			$label = __( 'Speichern', 'wiedenroth-technologies-blockforge' );
-		}
-
-		echo '<p class="' . esc_attr( $ui->cls( 'actions' ) ) . '">';
-		$ui->button( $label, 'primary', 'submit' );
-		echo '</p>';
-	}
-
-	/**
 	 * Enqueue assets only on this plugin screen.
 	 *
 	 * @param string $hook Hook suffix.
 	 */
 	public function enqueue_assets( string $hook ): void {
-		if ( ! str_contains( $hook, BLOCKFORGE_SLUG ) ) {
+		if ( ! Wt_Admin_Ui::is_registered_page_hook( $hook ) ) {
 			return;
 		}
 
@@ -237,7 +375,7 @@ class BlockForge_Admin {
 		$url = admin_url( 'admin.php?page=' . BLOCKFORGE_SLUG );
 		array_unshift(
 			$links,
-			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Einstellungen', 'wiedenroth-technologies-blockforge' ) . '</a>'
+			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wiedenroth-technologies-blockforge' ) . '</a>'
 		);
 		return $links;
 	}
@@ -266,8 +404,8 @@ class BlockForge_Admin {
 
 		$this->ui->footer(
 			array(
-				__( 'Impressum', 'wiedenroth-technologies-blockforge' )   => $impressum,
-				__( 'Datenschutz', 'wiedenroth-technologies-blockforge' ) => $datenschutz,
+				__( 'Legal notice', 'wiedenroth-technologies-blockforge' )   => $impressum,
+				__( 'Privacy', 'wiedenroth-technologies-blockforge' ) => $datenschutz,
 				'BlockForge'                         => $product_url,
 			),
 			$product_url,
@@ -289,44 +427,9 @@ class BlockForge_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'blocks';
 
-		$tabs = array(
-			'blocks' => __( 'Bausteine', 'wiedenroth-technologies-blockforge' ),
-		);
-
-		if ( ! $light_mode ) {
-			$tabs['core'] = __( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' );
-		}
-
-		$tabs['content']  = __( 'Inhalte', 'wiedenroth-technologies-blockforge' );
-		$tabs['comments'] = __( 'Kommentare', 'wiedenroth-technologies-blockforge' );
-		$tabs['images']   = __( 'Bilder', 'wiedenroth-technologies-blockforge' );
-		$tabs['mail']     = __( 'E-Mail', 'wiedenroth-technologies-blockforge' );
-		$tabs['forms']    = __( 'Formulare', 'wiedenroth-technologies-blockforge' );
-
-		/**
-		 * Extra or modified BlockForge admin tabs (slug => label).
-		 *
-		 * @param array<string, string> $tabs       Tabs.
-		 * @param bool                  $light_mode Light dashboard.
-		 */
-		$tabs = apply_filters( 'blockforge_admin_tabs', $tabs, $light_mode );
-		if ( ! is_array( $tabs ) ) {
-			$tabs = array();
-		}
-
-		$form_count = BlockForge_Form_Submissions::published_count();
-		/**
-		 * Adjust the generic forms-tab badge count (e.g. exclude membership).
-		 *
-		 * @param int $form_count Published count.
-		 */
-		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
-		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
-			$tabs['forms'] = __( 'Formulare', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
-		}
-
+		$tabs = $this->get_tabs( $light_mode );
 		if ( ! isset( $tabs[ $tab ] ) ) {
-			$tab = 'blocks';
+			$tab = (string) ( array_key_first( $tabs ) ?: 'blocks' );
 		}
 
 		$ui       = $this->ui;
@@ -347,6 +450,127 @@ class BlockForge_Admin {
 			$hidden_core  = BlockForge_Options::hidden_core_blocks();
 		}
 
-		include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
+		$blockforge_ctx = compact(
+			'ui',
+			'tab',
+			'tabs',
+			'light_mode',
+			'can_edit',
+			'catalog',
+			'enabled',
+			'images',
+			'content',
+			'comments',
+			'mail',
+			'core_catalog',
+			'core_labels',
+			'hidden_core'
+		);
+
+		$blockforge_render = include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
+		if ( is_callable( $blockforge_render ) ) {
+			$blockforge_render( $blockforge_ctx );
+		}
+	}
+
+	/**
+	 * Allowed HTML for empty-state stroke SVGs.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	private static function empty_svg_allowed_html(): array {
+		return array(
+			'svg'    => array(
+				'xmlns'          => true,
+				'width'          => true,
+				'height'         => true,
+				'viewbox'        => true,
+				'fill'           => true,
+				'stroke'         => true,
+				'stroke-width'   => true,
+				'stroke-linecap' => true,
+				'stroke-linejoin' => true,
+				'aria-hidden'    => true,
+				'focusable'      => true,
+			),
+			'path'   => array(
+				'd'               => true,
+				'fill'            => true,
+				'stroke'          => true,
+				'stroke-width'    => true,
+				'stroke-linecap'  => true,
+				'stroke-linejoin' => true,
+			),
+			'circle' => array(
+				'cx'     => true,
+				'cy'     => true,
+				'r'      => true,
+				'fill'   => true,
+				'stroke' => true,
+			),
+			'rect'   => array(
+				'x'      => true,
+				'y'      => true,
+				'width'  => true,
+				'height' => true,
+				'rx'     => true,
+				'ry'     => true,
+				'fill'   => true,
+				'stroke' => true,
+			),
+			'line'   => array(
+				'x1' => true,
+				'y1' => true,
+				'x2' => true,
+				'y2' => true,
+			),
+		);
+	}
+
+	/**
+	 * Stroke SVG markup for empty states (kit empty__icon tile).
+	 *
+	 * @param string $icon Icon key: inbox|list|mail.
+	 */
+	public static function empty_svg( string $icon ): string {
+		$paths = array(
+			'inbox' => '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+			'mail'  => '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+			'list'  => '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+		);
+
+		$inner = $paths[ $icon ] ?? $paths['inbox'];
+
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+	}
+
+	/**
+	 * Empty-state icon tile with kit class empty__icon.
+	 *
+	 * @param Wt_Admin_Ui $ui   UI helper.
+	 * @param string      $icon Icon key for empty_svg().
+	 */
+	public static function empty_icon( Wt_Admin_Ui $ui, string $icon ): void {
+		echo '<div class="' . esc_attr( $ui->cls( 'empty__icon' ) ) . '" aria-hidden="true">';
+		echo wp_kses( self::empty_svg( $icon ), self::empty_svg_allowed_html() );
+		echo '</div>';
+	}
+
+	/**
+	 * Leerzustand mit SVG-Icon (ersetzt den Kit-Text-Standard ∅ in BlockForge-Views).
+	 *
+	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param string      $title Kurztitel.
+	 * @param string      $text  Erklärung.
+	 * @param string      $icon  Icon key for empty_svg().
+	 */
+	public static function empty_state( Wt_Admin_Ui $ui, string $title, string $text = '', string $icon = 'inbox' ): void {
+		echo '<div class="' . esc_attr( $ui->cls( 'empty' ) ) . '">';
+		self::empty_icon( $ui, $icon );
+		echo '<p class="' . esc_attr( $ui->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		if ( '' !== $text ) {
+			echo '<p class="' . esc_attr( $ui->cls( 'empty__text' ) ) . '">' . esc_html( $text ) . '</p>';
+		}
+		echo '</div>';
 	}
 }

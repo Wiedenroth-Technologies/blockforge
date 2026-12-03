@@ -105,13 +105,13 @@ class BlockForge_Form {
 		$success = isset( $attributes['successMessage'] ) ? trim( wp_strip_all_tags( (string) $attributes['successMessage'] ) ) : '';
 		$error   = isset( $attributes['errorMessage'] ) ? trim( wp_strip_all_tags( (string) $attributes['errorMessage'] ) ) : '';
 		if ( '' === $submit ) {
-			$submit = __( 'Senden', 'wiedenroth-technologies-blockforge' );
+			$submit = __( 'Send', 'wiedenroth-technologies-blockforge' );
 		}
 		if ( '' === $success ) {
-			$success = __( 'Danke, deine Nachricht ist bei uns angekommen.', 'wiedenroth-technologies-blockforge' );
+			$success = __( 'Thank you. We received your message.', 'wiedenroth-technologies-blockforge' );
 		}
 		if ( '' === $error ) {
-			$error = __( 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.', 'wiedenroth-technologies-blockforge' );
+			$error = __( 'The message could not be sent. Please try again later.', 'wiedenroth-technologies-blockforge' );
 		}
 
 		$rendered = time();
@@ -305,7 +305,7 @@ class BlockForge_Form {
 						<?php echo $req . $aria . $desc . $need; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					>
 					<span>
-						<?php echo esc_html( '' !== $label ? $label : __( 'Einverstanden', 'wiedenroth-technologies-blockforge' ) ); ?>
+						<?php echo esc_html( '' !== $label ? $label : __( 'I agree', 'wiedenroth-technologies-blockforge' ) ); ?>
 						<?php if ( $required ) : ?>
 							<span class="wtbf-form-field__req" aria-hidden="true">*</span>
 						<?php endif; ?>
@@ -332,7 +332,7 @@ class BlockForge_Form {
 					);
 				} elseif ( 'select' === $type ) {
 					echo '<select class="wtbf-form-field__control" id="' . esc_attr( $input_id ) . '" name="' . esc_attr( $field_id ) . '"' . $req . $aria . $desc . $need . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo '<option value="">' . esc_html__( 'Bitte wählen', 'wiedenroth-technologies-blockforge' ) . '</option>';
+					echo '<option value="">' . esc_html__( 'Select', 'wiedenroth-technologies-blockforge' ) . '</option>';
 					foreach ( self::select_options( (string) ( $attributes['options'] ?? '' ) ) as $option ) {
 						printf(
 							'<option value="%1$s">%2$s</option>',
@@ -384,22 +384,22 @@ class BlockForge_Form {
 		}
 
 		if ( '' === $form_id || $post_id < 1 ) {
-			return self::error( 'wtbf_form_missing', __( 'Das Formular konnte nicht gefunden werden.', 'wiedenroth-technologies-blockforge' ), 400 );
+			return self::error( 'wtbf_form_missing', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 400 );
 		}
 
 		if ( ! wp_verify_nonce( $nonce, self::nonce_action( $form_id ) ) ) {
-			return self::error( 'wtbf_form_nonce', __( 'Die Sitzung ist abgelaufen. Bitte die Seite neu laden.', 'wiedenroth-technologies-blockforge' ), 403 );
+			return self::error( 'wtbf_form_nonce', __( 'Your session has expired. Please reload the page.', 'wiedenroth-technologies-blockforge' ), 403 );
 		}
 
 		$block = self::find_form( $post_id, $form_id );
 		if ( ! is_array( $block ) ) {
-			return self::error( 'wtbf_form_unknown', __( 'Das Formular konnte nicht gefunden werden.', 'wiedenroth-technologies-blockforge' ), 404 );
+			return self::error( 'wtbf_form_unknown', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 404 );
 		}
 
 		$attrs   = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
 		$success = isset( $attrs['successMessage'] ) ? trim( wp_strip_all_tags( (string) $attrs['successMessage'] ) ) : '';
 		if ( '' === $success ) {
-			$success = __( 'Danke, deine Nachricht ist bei uns angekommen.', 'wiedenroth-technologies-blockforge' );
+			$success = __( 'Thank you. We received your message.', 'wiedenroth-technologies-blockforge' );
 		}
 
 		if ( '' !== $hp ) {
@@ -414,7 +414,7 @@ class BlockForge_Form {
 		$min = (int) apply_filters( 'blockforge_form_min_seconds', 2, $form_id, $post_id );
 		$age = time() - $stamp;
 		if ( $stamp < 1 || $age < $min || $age > DAY_IN_SECONDS ) {
-			return self::error( 'wtbf_form_timing', __( 'Bitte warte einen Moment und sende das Formular erneut.', 'wiedenroth-technologies-blockforge' ), 400 );
+			return self::error( 'wtbf_form_timing', __( 'Please wait a moment, then submit the form again.', 'wiedenroth-technologies-blockforge' ), 400 );
 		}
 
 		if ( self::sentrygate_enabled() ) {
@@ -433,12 +433,12 @@ class BlockForge_Form {
 		}
 
 		if ( self::is_rate_limited( $form_id ) ) {
-			return self::error( 'wtbf_form_limit', __( 'Zu viele Nachrichten. Bitte später erneut versuchen.', 'wiedenroth-technologies-blockforge' ), 429 );
+			return self::error( 'wtbf_form_limit', __( 'Too many messages. Please try again later.', 'wiedenroth-technologies-blockforge' ), 429 );
 		}
 
 		$fields = self::fields_from_block( $block );
 		if ( array() === $fields ) {
-			return self::error( 'wtbf_form_empty', __( 'Das Formular hat keine Felder.', 'wiedenroth-technologies-blockforge' ), 400 );
+			return self::error( 'wtbf_form_empty', __( 'The form has no fields.', 'wiedenroth-technologies-blockforge' ), 400 );
 		}
 
 		$groups = self::form_groups( $attrs );
@@ -654,7 +654,7 @@ class BlockForge_Form {
 					'wtbf_form_required',
 					sprintf(
 						/* translators: %s: field label */
-						__( 'Bitte fülle das Feld „%s“ aus.', 'wiedenroth-technologies-blockforge' ),
+						__( 'Please fill in the field “%s”.', 'wiedenroth-technologies-blockforge' ),
 						$label
 					),
 					400
@@ -667,19 +667,19 @@ class BlockForge_Form {
 			}
 
 			if ( 'email' === $type && ! is_email( $value ) ) {
-				return self::error( 'wtbf_form_email', __( 'Bitte eine gültige E-Mail-Adresse angeben.', 'wiedenroth-technologies-blockforge' ), 400 );
+				return self::error( 'wtbf_form_email', __( 'Please enter a valid email address.', 'wiedenroth-technologies-blockforge' ), 400 );
 			}
 
 			if ( 'url' === $type ) {
 				$url = esc_url_raw( $value );
 				if ( '' === $url || ! wp_http_validate_url( $url ) ) {
-					return self::error( 'wtbf_form_url', __( 'Bitte eine gültige Adresse angeben.', 'wiedenroth-technologies-blockforge' ), 400 );
+					return self::error( 'wtbf_form_url', __( 'Please enter a valid address.', 'wiedenroth-technologies-blockforge' ), 400 );
 				}
 				$value = $url;
 			}
 
 			if ( 'number' === $type && ! is_numeric( $value ) ) {
-				return self::error( 'wtbf_form_number', __( 'Bitte eine Zahl angeben.', 'wiedenroth-technologies-blockforge' ), 400 );
+				return self::error( 'wtbf_form_number', __( 'Please enter a number.', 'wiedenroth-technologies-blockforge' ), 400 );
 			}
 
 			if ( 'select' === $type ) {
@@ -688,7 +688,7 @@ class BlockForge_Form {
 					$allowed[] = $option['value'];
 				}
 				if ( ! in_array( $value, $allowed, true ) ) {
-					return self::error( 'wtbf_form_option', __( 'Bitte eine gültige Option wählen.', 'wiedenroth-technologies-blockforge' ), 400 );
+					return self::error( 'wtbf_form_option', __( 'Please select a valid option.', 'wiedenroth-technologies-blockforge' ), 400 );
 				}
 			}
 
@@ -719,12 +719,12 @@ class BlockForge_Form {
 
 		$recipient = (string) apply_filters( 'blockforge_form_recipient', $recipient, $attrs, $post_id );
 		if ( ! is_email( $recipient ) ) {
-			return self::error( 'wtbf_form_recipient', __( 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.', 'wiedenroth-technologies-blockforge' ), 500 );
+			return self::error( 'wtbf_form_recipient', __( 'The message could not be sent. Please try again later.', 'wiedenroth-technologies-blockforge' ), 500 );
 		}
 
 		$subject = isset( $attrs['subject'] ) ? trim( wp_strip_all_tags( (string) $attrs['subject'] ) ) : '';
 		if ( '' === $subject ) {
-			$subject = __( 'Nachricht über die Website', 'wiedenroth-technologies-blockforge' );
+			$subject = __( 'Message from the website', 'wiedenroth-technologies-blockforge' );
 		}
 
 		$mail_content = self::mail_content( $attrs );
@@ -739,17 +739,17 @@ class BlockForge_Form {
 				? BlockForge_Form_Submissions::admin_url( $entry_id > 0 ? array( 'entry' => $entry_id ) : array() )
 				: admin_url( 'admin.php?page=' . BLOCKFORGE_SLUG . '&tab=forms' );
 
-			$inner_html  = self::mail_p( esc_html__( 'Es ist eine neue Formularnachricht eingegangen.', 'wiedenroth-technologies-blockforge' ) );
-			$inner_html .= self::mail_p( '<strong>' . esc_html__( 'Formular:', 'wiedenroth-technologies-blockforge' ) . '</strong> ' . esc_html( $subject ) );
+			$inner_html  = self::mail_p( esc_html__( 'A new form message has arrived.', 'wiedenroth-technologies-blockforge' ) );
+			$inner_html .= self::mail_p( '<strong>' . esc_html__( 'Form:', 'wiedenroth-technologies-blockforge' ) . '</strong> ' . esc_html( $subject ) );
 			if ( '' !== $page ) {
 				$inner_html .= self::mail_p(
-					'<strong>' . esc_html__( 'Seite:', 'wiedenroth-technologies-blockforge' ) . '</strong> '
+					'<strong>' . esc_html__( 'Page:', 'wiedenroth-technologies-blockforge' ) . '</strong> '
 					. '<a href="' . esc_url( $page ) . '" style="color:#1c2542;word-break:break-all;">' . esc_html( $page ) . '</a>'
 				);
 			}
-			$inner_html .= self::mail_button( $inbox, __( 'Eingang im Backend öffnen', 'wiedenroth-technologies-blockforge' ) );
+			$inner_html .= self::mail_button( $inbox, __( 'Open submission in the dashboard', 'wiedenroth-technologies-blockforge' ) );
 			$inner_html .= self::mail_p(
-				esc_html__( 'Aus Datenschutzgründen enthält diese E-Mail keine Formulardaten. E-Mails sind in der Regel unverschlüsselt.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'For privacy, this email does not contain form data. Email is generally unencrypted.', 'wiedenroth-technologies-blockforge' ),
 				'13px',
 				'#444444'
 			);
@@ -780,7 +780,7 @@ class BlockForge_Form {
 				$label = isset( $field['label'] ) ? trim( wp_strip_all_tags( (string) $field['label'] ) ) : $id;
 				$value = $clean[ $id ] ?? '';
 				if ( 'checkbox' === $type ) {
-					$value = '' !== $value ? __( 'Ja', 'wiedenroth-technologies-blockforge' ) : __( 'Nein', 'wiedenroth-technologies-blockforge' );
+					$value = '' !== $value ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' );
 				} elseif ( 'select' === $type && '' !== $value ) {
 					foreach ( self::select_options( (string) ( $field['options'] ?? '' ) ) as $option ) {
 						if ( $option['value'] === $value ) {
@@ -809,11 +809,11 @@ class BlockForge_Form {
 			}
 
 			$page = $post_id > 0 ? (string) get_permalink( $post_id ) : '';
-			$inner_html  = self::mail_p( esc_html__( 'Neue Nachricht über das Website-Formular:', 'wiedenroth-technologies-blockforge' ) );
+			$inner_html  = self::mail_p( esc_html__( 'New message from the website form:', 'wiedenroth-technologies-blockforge' ) );
 			$inner_html .= self::mail_p( '<strong>' . esc_html( $subject ) . '</strong>' );
 			if ( '' !== $page ) {
 				$inner_html .= self::mail_p(
-					'<strong>' . esc_html__( 'Seite:', 'wiedenroth-technologies-blockforge' ) . '</strong> '
+					'<strong>' . esc_html__( 'Page:', 'wiedenroth-technologies-blockforge' ) . '</strong> '
 					. '<a href="' . esc_url( $page ) . '" style="color:#1c2542;word-break:break-all;">' . esc_html( $page ) . '</a>',
 					'13px',
 					'#444444'
@@ -823,7 +823,7 @@ class BlockForge_Form {
 
 			if ( $entry_id > 0 && class_exists( 'BlockForge_Form_Submissions', false ) ) {
 				$inbox       = BlockForge_Form_Submissions::admin_url( array( 'entry' => $entry_id ) );
-				$inner_html .= self::mail_button( $inbox, __( 'Im Backend öffnen', 'wiedenroth-technologies-blockforge' ) );
+				$inner_html .= self::mail_button( $inbox, __( 'Open in the dashboard', 'wiedenroth-technologies-blockforge' ) );
 			}
 
 			if ( is_email( $reply ) ) {
@@ -845,14 +845,14 @@ class BlockForge_Form {
 
 		$sent = wp_mail( $recipient, $subject, $body, $headers );
 		if ( ! $sent ) {
-			return self::error( 'wtbf_form_mail', __( 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.', 'wiedenroth-technologies-blockforge' ), 500 );
+			return self::error( 'wtbf_form_mail', __( 'The message could not be sent. Please try again later.', 'wiedenroth-technologies-blockforge' ), 500 );
 		}
 
 		return true;
 	}
 
 	/**
-	 * Wrap mail body in ECG / MemberGate HTML shell when available.
+	 * Wrap mail body in an optional membership-plugin HTML shell when available.
 	 */
 	private static function mail_wrap( string $content ): string {
 		if ( class_exists( 'MemberGate_Mail', false ) && method_exists( 'MemberGate_Mail', 'wrap' ) ) {
@@ -1172,8 +1172,11 @@ class BlockForge_Form {
 	}
 
 	private static function client_ip(): string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : '';
-		return sanitize_text_field( $ip );
+		if ( ! isset( $_SERVER['REMOTE_ADDR'] ) ) {
+			return '';
+		}
+
+		return sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) );
 	}
 
 	private static function is_rate_limited( string $form_id ): bool {

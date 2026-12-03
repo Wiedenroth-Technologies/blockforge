@@ -5,6 +5,10 @@
  * @package BlockForge
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
 	'dependencies' => array(
 		array(

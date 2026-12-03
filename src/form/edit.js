@@ -46,7 +46,7 @@ function FormAppender() {
 					)
 				}
 			>
-				{ __( '+ Feld', 'wiedenroth-technologies-blockforge' ) }
+				{ __( '+ Field', 'wiedenroth-technologies-blockforge' ) }
 			</button>
 			<button
 				type="button"
@@ -54,14 +54,14 @@ function FormAppender() {
 				onClick={ () =>
 					insertBlock(
 						createBlock( 'wt/form-group', {
-							label: __( 'Neue Gruppe', 'wiedenroth-technologies-blockforge' ),
+							label: __( 'New group', 'wiedenroth-technologies-blockforge' ),
 						} ),
 						undefined,
 						clientId
 					)
 				}
 			>
-				{ __( '+ Gruppe', 'wiedenroth-technologies-blockforge' ) }
+				{ __( '+ Group', 'wiedenroth-technologies-blockforge' ) }
 			</button>
 		</div>
 	);
@@ -92,66 +92,66 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Versand', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Delivery', 'wiedenroth-technologies-blockforge' ) }>
 					<TextControl
-						label={ __( 'Empfänger', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Recipient', 'wiedenroth-technologies-blockforge' ) }
 						type="email"
 						value={ recipient || '' }
 						onChange={ ( value ) => setAttributes( { recipient: value } ) }
-						help={ __( 'Leer = Admin-E-Mail der Website. Die Adresse erscheint nicht auf der Website.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Blank uses the website administrator email. The address is not displayed on the website.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<TextControl
-						label={ __( 'Betreff der E-Mail', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Email subject', 'wiedenroth-technologies-blockforge' ) }
 						value={ subject || '' }
 						onChange={ ( value ) => setAttributes( { subject: value } ) }
-						placeholder={ __( 'Nachricht über die Website', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Message from the website', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<SelectControl
-						label={ __( 'Inhalt der E-Mail', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Email content', 'wiedenroth-technologies-blockforge' ) }
 						value={ mailContent || 'full' }
 						options={ [
 							{
-								label: __( 'Ganzes Formular', 'wiedenroth-technologies-blockforge' ),
+								label: __( 'Full form', 'wiedenroth-technologies-blockforge' ),
 								value: 'full',
 							},
 							{
-								label: __( 'Nur Benachrichtigung', 'wiedenroth-technologies-blockforge' ),
+								label: __( 'Notification only', 'wiedenroth-technologies-blockforge' ),
 								value: 'notice',
 							},
 						] }
 						onChange={ ( value ) => setAttributes( { mailContent: value } ) }
-						help={ __( 'E-Mails sind meist unverschlüsselt. Bei „Nur Benachrichtigung“ bleiben die Angaben im Backend; die Mail enthält nur einen Hinweis und einen Link.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Email is usually unencrypted. With “Notification only,” the data remains in the dashboard and the email contains only a notice and a link.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<ToggleControl
-						label={ __( 'Eingänge dauerhaft behalten', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Keep submissions permanently', 'wiedenroth-technologies-blockforge' ) }
 						checked={ !! retainEntries }
 						onChange={ ( value ) => setAttributes( { retainEntries: !! value } ) }
-						help={ __( 'Wenn aktiv, werden Einträge nicht nach einem Jahr automatisch gelöscht (z. B. Mitgliedsanträge).', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'When active, entries are not automatically deleted after one year (e.g., membership applications).', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Texte', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Text', 'wiedenroth-technologies-blockforge' ) }>
 					<TextControl
 						label={ __( 'Button', 'wiedenroth-technologies-blockforge' ) }
 						value={ submitLabel || '' }
 						onChange={ ( value ) => setAttributes( { submitLabel: value } ) }
-						placeholder={ __( 'Senden', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Send', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<TextareaControl
-						label={ __( 'Erfolg', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Success', 'wiedenroth-technologies-blockforge' ) }
 						value={ successMessage || '' }
 						onChange={ ( value ) => setAttributes( { successMessage: value } ) }
-						placeholder={ __( 'Danke, deine Nachricht ist bei uns angekommen.', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Thank you. We received your message.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<TextareaControl
-						label={ __( 'Fehler', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Error', 'wiedenroth-technologies-blockforge' ) }
 						value={ errorMessage || '' }
 						onChange={ ( value ) => setAttributes( { errorMessage: value } ) }
-						placeholder={ __( 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'The message could not be sent. Please try again later.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { surface: value } ) }
@@ -163,10 +163,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				<div className="wtbf-form__footer">
 					{ window.wtbfEditor?.sentrygateForms ? (
 						<p className="wtbf-form__captcha-note">
-							{ __( 'Symbolprüfung (SentryGate) erscheint auf der Website.', 'wiedenroth-technologies-blockforge' ) }
+							{ __( 'An optional security challenge is shown on the website when a compatible security plugin is active.', 'wiedenroth-technologies-blockforge' ) }
 						</p>
 					) : null }
-					<span className="wtbf-form__submit">{ submitLabel || __( 'Senden', 'wiedenroth-technologies-blockforge' ) }</span>
+					<span className="wtbf-form__submit">{ submitLabel || __( 'Send', 'wiedenroth-technologies-blockforge' ) }</span>
 				</div>
 			</div>
 		</>

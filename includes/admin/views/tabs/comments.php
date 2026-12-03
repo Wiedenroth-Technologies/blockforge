@@ -10,8 +10,7 @@
  *   enabled:bool,
  *   logged_in_only:bool,
  *   guest_visibility:string,
- *   post:bool,
- *   esc_article:bool,
+ *   post_types:array<int, string>,
  *   threading:bool,
  *   moderation:bool,
  *   close_after_days:int,
@@ -25,217 +24,341 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$opt = BlockForge_Comments::OPTION;
 
-if ( $can_edit ) {
-	echo '<form method="post" action="options.php">';
-	settings_fields( 'blockforge_comments_group' );
-}
-?>
+return static function ( array $blockforge_ctx ): void {
+	extract( $blockforge_ctx, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- admin view context from renderer.
 
-<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php
-	$ui->heading(
-		__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
-		__( 'Zentraler Schalter für Diskussionen unter Beiträgen. Seiten bleiben ohne Kommentare.', 'wiedenroth-technologies-blockforge' ),
-		__( 'Empfohlen: nur eingeloggte Mitglieder. Accounts kommen über MemberGate (zahlende Mitglieder).', 'wiedenroth-technologies-blockforge' )
-	);
+	$opt = BlockForge_Comments::OPTION;
 
 	if ( $can_edit ) {
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[enabled]',
-			! empty( $comments['enabled'] ),
-			__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
-			__( 'Kommentare auf der Website erlauben', 'wiedenroth-technologies-blockforge' ),
-			__( 'Aus: unter keinem Beitrag erscheinen Kommentare oder Formulare.', 'wiedenroth-technologies-blockforge' )
-		);
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[logged_in_only]',
-			! empty( $comments['logged_in_only'] ),
-			__( 'Nur Mitglieder', 'wiedenroth-technologies-blockforge' ),
-			__( 'Nur eingeloggte Nutzer dürfen schreiben', 'wiedenroth-technologies-blockforge' ),
-			__( 'Unabhängig davon, was Gäste unter dem Beitrag sehen dürfen.', 'wiedenroth-technologies-blockforge' )
-		);
-
-		$guest_visibility = (string) ( $comments['guest_visibility'] ?? 'comments_and_notice' );
-		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html__( 'Sichtbarkeit für Gäste', 'wiedenroth-technologies-blockforge' ) . '</span>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-		foreach ( BlockForge_Comments::guest_visibility_choices() as $value => $label ) {
-			echo '<label style="display:flex;gap:0.5rem;align-items:flex-start;margin:0.35rem 0;">';
-			printf(
-				'<input type="radio" name="%1$s[guest_visibility]" value="%2$s" %3$s />',
-				esc_attr( $opt ),
-				esc_attr( $value ),
-				checked( $guest_visibility, $value, false )
-			);
-			echo '<span>' . esc_html( $label ) . '</span>';
-			echo '</label>';
-		}
-		$ui->help(
-			__( 'Steuert, was nicht eingeloggte Besucher unter dem Beitrag sehen. Schreiben bleibt über „Nur Mitglieder“ geregelt.', 'wiedenroth-technologies-blockforge' )
-		);
-		echo '</div></div>';
-	} else {
-		foreach (
-			array(
-				'enabled'        => __( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
-				'logged_in_only' => __( 'Nur Mitglieder', 'wiedenroth-technologies-blockforge' ),
-			) as $key => $label
-		) {
-			echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-			echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $label ) . '</span>';
-			echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-			$ui->badge(
-				! empty( $comments[ $key ] ) ? 'ok' : 'off',
-				! empty( $comments[ $key ] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
-			);
-			echo '</div></div>';
-		}
-		$choices = BlockForge_Comments::guest_visibility_choices();
-		$current = (string) ( $comments['guest_visibility'] ?? 'comments_and_notice' );
-		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html__( 'Sichtbarkeit für Gäste', 'wiedenroth-technologies-blockforge' ) . '</span>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-		echo '<p>' . esc_html( $choices[ $current ] ?? $current ) . '</p>';
-		echo '</div></div>';
+		echo '<form method="post" action="options.php" ';
+		$ui->mark_save_form( 'blockforge-comments-form' );
+		echo '>';
+		settings_fields( 'blockforge_comments_group' );
 	}
 	?>
-</section>
 
-<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+		<?php
+		$ui->heading(
+			__( 'Comments', 'wiedenroth-technologies-blockforge' ),
+			__( 'Master toggle for discussions below posts. Pages remain comment-free.', 'wiedenroth-technologies-blockforge' ),
+			__( 'Recommended: logged-in members only. Pair with your membership or login plugin if accounts are required.', 'wiedenroth-technologies-blockforge' )
+		);
+		?>
+		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Setting', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<?php if ( $can_edit ) : ?>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Control', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<?php endif; ?>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Comments', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Off: comments and forms do not appear below any posts.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<?php
+							$ui->badge(
+								! empty( $comments['enabled'] ) ? 'ok' : 'off',
+								! empty( $comments['enabled'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
+							);
+							?>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[enabled]" value="0" />
+								<?php
+								$ui->toggle(
+									$opt . '[enabled]',
+									! empty( $comments['enabled'] ),
+									__( 'Allow comments on the website', 'wiedenroth-technologies-blockforge' ),
+									'blockforge-comments-enabled'
+								);
+								?>
+							</td>
+						<?php endif; ?>
+					</tr>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Members only', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'This applies regardless of what guests may see below the post.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<?php
+							$ui->badge(
+								! empty( $comments['logged_in_only'] ) ? 'ok' : 'off',
+								! empty( $comments['logged_in_only'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
+							);
+							?>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[logged_in_only]" value="0" />
+								<?php
+								$ui->toggle(
+									$opt . '[logged_in_only]',
+									! empty( $comments['logged_in_only'] ),
+									__( 'Only logged-in users can comment', 'wiedenroth-technologies-blockforge' ),
+									'blockforge-comments-logged-in'
+								);
+								?>
+							</td>
+						<?php endif; ?>
+					</tr>
+					<?php
+					$guest_visibility = (string) ( $comments['guest_visibility'] ?? 'comments_and_notice' );
+					$choices          = BlockForge_Comments::guest_visibility_choices();
+					?>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Guest visibility', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Controls what logged-out visitors see below the post.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php echo esc_html( $choices[ $guest_visibility ] ?? $guest_visibility ); ?></span>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<?php foreach ( $choices as $value => $label ) : ?>
+									<label style="display:flex;gap:0.5rem;align-items:flex-start;margin:0.35rem 0;">
+										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[guest_visibility]" value="<?php echo esc_attr( $value ); ?>" <?php checked( $guest_visibility, $value ); ?> />
+										<span><?php echo esc_html( $label ); ?></span>
+									</label>
+								<?php endforeach; ?>
+							</td>
+						<?php endif; ?>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+		<?php
+		$ui->heading(
+			__( 'Content types', 'wiedenroth-technologies-blockforge' ),
+			__( 'Specifies where comments are available. Saving enables comments on existing posts of these types.', 'wiedenroth-technologies-blockforge' )
+		);
+		?>
+		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Type', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<?php if ( $can_edit ) : ?>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Enable', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<?php endif; ?>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+					$enabled_types = array_map( 'strval', (array) ( $comments['post_types'] ?? array() ) );
+					$type_choices  = BlockForge_Comments::commentable_post_types();
+					// Keep orphan enabled types visible even if not currently registered as public.
+					foreach ( $enabled_types as $orphan ) {
+						if ( ! array_key_exists( $orphan, $type_choices ) && post_type_exists( $orphan ) ) {
+							$obj = get_post_type_object( $orphan );
+							$type_choices[ $orphan ] = ( $obj && isset( $obj->labels->singular_name ) ) ? (string) $obj->labels->singular_name : $orphan;
+						} elseif ( ! array_key_exists( $orphan, $type_choices ) ) {
+							$type_choices[ $orphan ] = $orphan;
+						}
+					}
+					foreach ( $type_choices as $key => $label ) :
+						$is_on = in_array( (string) $key, $enabled_types, true );
+						$desc  = sprintf(
+							/* translators: %s: post type slug */
+							__( 'Post type: %s', 'wiedenroth-technologies-blockforge' ),
+							(string) $key
+						);
+						?>
+						<tr>
+							<th scope="row">
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php echo esc_html( (string) $label ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php echo esc_html( $desc ); ?></span>
+							</th>
+							<td>
+								<?php
+								$ui->badge(
+									$is_on ? 'ok' : 'off',
+									$is_on ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
+								);
+								?>
+							</td>
+							<?php if ( $can_edit ) : ?>
+								<td>
+									<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[post_types][<?php echo esc_attr( (string) $key ); ?>]" value="0" />
+									<?php
+									$ui->toggle(
+										$opt . '[post_types][' . $key . ']',
+										$is_on,
+										$desc,
+										'blockforge-comments-' . $key
+									);
+									?>
+								</td>
+							<?php endif; ?>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+		<?php
+		$ui->heading(
+			__( 'Behavior', 'wiedenroth-technologies-blockforge' ),
+			__( 'Moderation, replies, and automatic closing.', 'wiedenroth-technologies-blockforge' )
+		);
+		?>
+		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Setting', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<?php if ( $can_edit ) : ?>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Control', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<?php endif; ?>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Replies', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Allow nested replies', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<?php
+							$ui->badge(
+								! empty( $comments['threading'] ) ? 'ok' : 'off',
+								! empty( $comments['threading'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
+							);
+							?>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[threading]" value="0" />
+								<?php
+								$ui->toggle(
+									$opt . '[threading]',
+									! empty( $comments['threading'] ),
+									__( 'Allow nested replies', 'wiedenroth-technologies-blockforge' ),
+									'blockforge-comments-threading'
+								);
+								?>
+							</td>
+						<?php endif; ?>
+					</tr>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Approval', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Every comment requires editorial approval.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<?php
+							$ui->badge(
+								! empty( $comments['moderation'] ) ? 'ok' : 'off',
+								! empty( $comments['moderation'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
+							);
+							?>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[moderation]" value="0" />
+								<?php
+								$ui->toggle(
+									$opt . '[moderation]',
+									! empty( $comments['moderation'] ),
+									__( 'Review new comments before publishing', 'wiedenroth-technologies-blockforge' ),
+									'blockforge-comments-moderation'
+								);
+								?>
+							</td>
+						<?php endif; ?>
+					</tr>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Close automatically', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Days after publication. 0 = never close.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+								<?php
+								echo esc_html(
+									(int) $comments['close_after_days'] > 0
+										? sprintf(
+											/* translators: %d: days */
+											__( '%d days', 'wiedenroth-technologies-blockforge' ),
+											(int) $comments['close_after_days']
+										)
+										: __( 'Never', 'wiedenroth-technologies-blockforge' )
+								);
+								?>
+							</span>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input
+									class="<?php echo esc_attr( $ui->cls( 'input', 'narrow' ) ); ?>"
+									type="number"
+									name="<?php echo esc_attr( $opt ); ?>[close_after_days]"
+									value="<?php echo esc_attr( (string) (int) $comments['close_after_days'] ); ?>"
+									min="0"
+									max="3650"
+								/>
+							</td>
+						<?php endif; ?>
+					</tr>
+					<tr>
+						<th scope="row">
+							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Delete your comment', 'wiedenroth-technologies-blockforge' ); ?></span>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Minutes for authors. 0 = off.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						</th>
+						<td>
+							<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+								<?php
+								echo esc_html(
+									(int) $comments['author_delete_minutes'] > 0
+										? sprintf(
+											/* translators: %d: minutes */
+											__( '%d minutes', 'wiedenroth-technologies-blockforge' ),
+											(int) $comments['author_delete_minutes']
+										)
+										: __( 'Off', 'wiedenroth-technologies-blockforge' )
+								);
+								?>
+							</span>
+						</td>
+						<?php if ( $can_edit ) : ?>
+							<td>
+								<input
+									class="<?php echo esc_attr( $ui->cls( 'input', 'narrow' ) ); ?>"
+									type="number"
+									name="<?php echo esc_attr( $opt ); ?>[author_delete_minutes]"
+									value="<?php echo esc_attr( (string) (int) $comments['author_delete_minutes'] ); ?>"
+									min="0"
+									max="10080"
+								/>
+							</td>
+						<?php endif; ?>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
 	<?php
-	$ui->heading(
-		__( 'Inhaltstypen', 'wiedenroth-technologies-blockforge' ),
-		__( 'Wo Kommentare möglich sind. Beim Speichern werden bestehende Beiträge dieser Typen freigeschaltet.', 'wiedenroth-technologies-blockforge' )
-	);
-
 	if ( $can_edit ) {
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[post]',
-			! empty( $comments['post'] ),
-			__( 'Beiträge', 'wiedenroth-technologies-blockforge' ),
-			__( 'Standard-Beiträge (post)', 'wiedenroth-technologies-blockforge' )
-		);
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[esc_article]',
-			! empty( $comments['esc_article'] ),
-			__( 'ESC-Beiträge', 'wiedenroth-technologies-blockforge' ),
-			__( 'ESC-Artikel (esc_article)', 'wiedenroth-technologies-blockforge' )
-		);
-	} else {
-		foreach (
-			array(
-				'post'        => __( 'Beiträge', 'wiedenroth-technologies-blockforge' ),
-				'esc_article' => __( 'ESC-Beiträge', 'wiedenroth-technologies-blockforge' ),
-			) as $key => $label
-		) {
-			echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-			echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $label ) . '</span>';
-			echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-			$ui->badge(
-				! empty( $comments[ $key ] ) ? 'ok' : 'off',
-				! empty( $comments[ $key ] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
-			);
-			echo '</div></div>';
-		}
+		echo '</form>';
+		$ui->render_save_bar( 'blockforge-comments-form', __( 'Save comment settings', 'wiedenroth-technologies-blockforge' ) );
 	}
-	?>
-</section>
-
-<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php
-	$ui->heading(
-		__( 'Verhalten', 'wiedenroth-technologies-blockforge' ),
-		__( 'Moderation, Antworten und automatisches Schließen.', 'wiedenroth-technologies-blockforge' )
-	);
-
-	if ( $can_edit ) {
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[threading]',
-			! empty( $comments['threading'] ),
-			__( 'Antworten', 'wiedenroth-technologies-blockforge' ),
-			__( 'Verschachtelte Antworten erlauben', 'wiedenroth-technologies-blockforge' )
-		);
-		BlockForge_Admin::field_toggle(
-			$ui,
-			$opt . '[moderation]',
-			! empty( $comments['moderation'] ),
-			__( 'Freigabe', 'wiedenroth-technologies-blockforge' ),
-			__( 'Neue Kommentare vor Veröffentlichung prüfen', 'wiedenroth-technologies-blockforge' ),
-			__( 'Jeder Kommentar wartet auf Freigabe durch die Redaktion.', 'wiedenroth-technologies-blockforge' )
-		);
-		BlockForge_Admin::field_number(
-			$ui,
-			$opt . '[close_after_days]',
-			(int) $comments['close_after_days'],
-			__( 'Automatisch schließen', 'wiedenroth-technologies-blockforge' ),
-			__( 'Tage nach Veröffentlichung, danach keine neuen Kommentare. 0 = nie schließen.', 'wiedenroth-technologies-blockforge' ),
-			0,
-			3650
-		);
-		BlockForge_Admin::field_number(
-			$ui,
-			$opt . '[author_delete_minutes]',
-			(int) $comments['author_delete_minutes'],
-			__( 'Selbst löschen', 'wiedenroth-technologies-blockforge' ),
-			__( 'Minuten, in denen Autoren den eigenen Kommentar löschen dürfen. Mit Antworten: Platzhalter statt hartem Löschen. 0 = aus.', 'wiedenroth-technologies-blockforge' ),
-			0,
-			10080
-		);
-	} else {
-		foreach (
-			array(
-				'threading'  => __( 'Antworten', 'wiedenroth-technologies-blockforge' ),
-				'moderation' => __( 'Freigabe', 'wiedenroth-technologies-blockforge' ),
-			) as $key => $label
-		) {
-			echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-			echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $label ) . '</span>';
-			echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-			$ui->badge(
-				! empty( $comments[ $key ] ) ? 'ok' : 'off',
-				! empty( $comments[ $key ] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
-			);
-			echo '</div></div>';
-		}
-		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html__( 'Automatisch schließen', 'wiedenroth-technologies-blockforge' ) . '</span>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-		echo '<p>' . esc_html(
-			(int) $comments['close_after_days'] > 0
-				? sprintf(
-					/* translators: %d: days */
-					__( '%d Tage', 'wiedenroth-technologies-blockforge' ),
-					(int) $comments['close_after_days']
-				)
-				: __( 'Nie', 'wiedenroth-technologies-blockforge' )
-		) . '</p>';
-		echo '</div></div>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html__( 'Selbst löschen', 'wiedenroth-technologies-blockforge' ) . '</span>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-		echo '<p>' . esc_html(
-			(int) $comments['author_delete_minutes'] > 0
-				? sprintf(
-					/* translators: %d: minutes */
-					__( '%d Minuten', 'wiedenroth-technologies-blockforge' ),
-					(int) $comments['author_delete_minutes']
-				)
-				: __( 'Aus', 'wiedenroth-technologies-blockforge' )
-		) . '</p>';
-		echo '</div></div>';
-	}
-	?>
-</section>
-
-<?php
-if ( $can_edit ) {
-	BlockForge_Admin::save_actions( $ui, __( 'Kommentar-Einstellungen speichern', 'wiedenroth-technologies-blockforge' ) );
-	echo '</form>';
-}
+};

@@ -10,7 +10,7 @@ function HeroAppender() {
 	return (
 		<ItemAppender
 			blockName="wt/hero-slide"
-			label={ __( '+ Folie hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+			label={ __( '+ Add slide', 'wiedenroth-technologies-blockforge' ) }
 			attributes={ { layout: 'full' } }
 		/>
 	);
@@ -42,10 +42,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Banner', 'wiedenroth-technologies-blockforge' ) }>
 					<TextControl
-						label={ __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 						value={ attributes.label }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
-						help={ __( 'Für Screenreader, zum Beispiel „Highlight“.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'For screen readers, such as “Highlight.”', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>

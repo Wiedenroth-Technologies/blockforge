@@ -59,74 +59,74 @@ class BlockForge_Options {
 			'cta-banner'     => array(
 				'name'        => 'wt/cta-banner',
 				'icon'        => 'megaphone',
-				'title'       => __( 'Hinweisbanner', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Wichtige Meldungen, Fristen oder Aufrufe deutlich hervorheben.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Notice banner', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Prominently highlight important notices, deadlines, or calls to action.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'hero-banner'    => array(
 				'name'        => 'wt/hero-banner',
 				'icon'        => 'format-image',
-				'title'       => __( 'Startbanner', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Vollflächiges Fotobanner oder Ankündigung mit Poster im Verlauf.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Hero banner', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Full-width photo banner or announcement with a poster over a gradient.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'team-member'    => array(
 				'name'        => 'wt/team-member',
 				'icon'        => 'id',
-				'title'       => __( 'Ansprechpartner', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Eine Person mit bis zu drei Fotos, Aufgabe und Kontaktdaten zeigen.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Contact person', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Show a person with up to three photos, their role, and contact details.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'accordion'      => array(
 				'name'        => 'wt/accordion',
 				'icon'        => 'editor-justify',
-				'title'       => __( 'Akkordeon', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Inhalte zum Aufklappen, zum Beispiel häufige Fragen.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Accordion', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Expandable content, such as frequently asked questions.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'downloads-list' => array(
 				'name'        => 'wt/downloads-list',
 				'icon'        => 'download',
 				'title'       => __( 'Downloads', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Dateien zum Herunterladen, mit Typ und Größe im Text. Jede Datei ist ein eigener Block und lässt sich sortieren.', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Downloadable files with the type and size in the text. Each file is a separate block that can be sorted.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'nav-cards'      => array(
 				'name'        => 'wt/nav-cards',
 				'icon'        => 'grid-view',
-				'title'       => __( 'Menükarten', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Links aus einem WordPress-Menü als Karten mit Icons. Das Menü bleibt unter Design → Menüs editierbar.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Menu cards', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Links from a WordPress menu displayed as cards with icons. The menu remains editable under Appearance → Menus.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'page-nav'       => array(
 				'name'        => 'wt/page-nav',
 				'icon'        => 'menu',
-				'title'       => __( 'Seiten-Navigation', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Hauptseite und Unterseiten als kompakte Navigation, zum Beispiel Regionaltreffen.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Page navigation', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Main page and child pages as compact navigation, such as regional meetings.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'link-cards'     => array(
 				'name'        => 'wt/link-cards',
 				'icon'        => 'screenoptions',
-				'title'       => __( 'Link Cards', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Karten mit Icon, Überschrift, Text und Link. Spaltenzahl im Block einstellbar.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Link cards', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Cards with an icon, heading, text, and link. The number of columns can be set in the block.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'file-cards'     => array(
 				'name'        => 'wt/file-cards',
 				'icon'        => 'format-gallery',
-				'title'       => __( 'Dateikarten', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Dateien als Karten mit Cover, Öffnen und Download. Jede Datei ist ein eigener Block.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'File cards', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Files displayed as cards with a cover, open link, and download. Each file is a separate block.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'latest-posts'   => array(
 				'name'        => 'wt/latest-posts',
 				'icon'        => 'list-view',
-				'title'       => __( 'Letzte Beiträge', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Neueste Beiträge als Karte Classic, Karte Light, kompakt oder Artikel.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Latest posts', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Latest posts as Classic cards, Light cards, compact items, or articles.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'stats'          => array(
 				'name'        => 'wt/stats',
 				'icon'        => 'chart-bar',
-				'title'       => __( 'Kennzahlen', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Wichtige Zahlen übersichtlich darstellen, zum Beispiel Mitgliederzahlen.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Statistics', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Clearly display key figures, such as member counts.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'form'           => array(
 				'name'        => 'wt/form',
 				'icon'        => 'email-alt',
-				'title'       => __( 'Formular', 'wiedenroth-technologies-blockforge' ),
-				'description' => __( 'Formulare mit eigenen Feldern bauen. Nachrichten gehen per E-Mail raus.', 'wiedenroth-technologies-blockforge' ),
+				'title'       => __( 'Form', 'wiedenroth-technologies-blockforge' ),
+				'description' => __( 'Build forms with custom fields. Messages are sent by email.', 'wiedenroth-technologies-blockforge' ),
 			),
 		);
 	}
@@ -193,34 +193,34 @@ class BlockForge_Options {
 	public static function content_feature_meta(): array {
 		return array(
 			'file_links'     => array(
-				'label'  => __( 'Dateilinks', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Typ und Größe im Linktext zeigen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'PDF-, Word- und andere Dateilinks erhalten überall einen sichtbaren Zusatz wie „PDF, 2,3 MB“ – nicht nur in der Downloads-Liste.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'File links', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Show type and size in link text', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'PDF, Word, and other file links include a visible label such as “PDF, 2.3 MB” everywhere, not only in the downloads list.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'external_links' => array(
-				'label'  => __( 'Externe Links', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Ziel und neuen Tab ansagen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'Links auf andere Websites und Links mit „neuer Tab“ bekommen einen Hinweis für alle, die den Link nicht sehen können. Es werden keine neuen Fenster erzwungen.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'External links', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Announce destination and new tab', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'Links to other websites and links that open in a new tab include a notice for people who cannot see the link. No new windows are forced.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'alt_warnings'   => array(
-				'label'  => __( 'Alternativtexte', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Im Editor auf leere Bildtexte hinweisen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'Bilder ohne Alternativtext werden in der Seitenleiste gemeldet. Leer lassen bleibt erlaubt, wenn ein Bild nur Schmuck ist.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'Alt text', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Warn about missing image alt text in the editor', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'Images without alt text are flagged in the sidebar. You can leave it blank for decorative images.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'schema'         => array(
-				'label'  => __( 'Strukturdaten', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Organisation, FAQ und Personen auszeichnen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'Suchmaschinen erhalten maschinenlesbare Angaben zur Website, zu Akkordeon-Fragen und zu Ansprechpartnern. Kein zusätzliches SEO-Plugin nötig.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'Structured data', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Add structured data for organizations, FAQs, and people', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'Search engines receive machine-readable information about the website, accordion questions, and contacts. No additional SEO plugin is required.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'validity'       => array(
-				'label'  => __( 'Stand und Gültigkeit', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Prüfdatum und „gültig bis“ anzeigen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'Im Editor können Seiten ein Prüfdatum und ein Ablaufdatum bekommen. Beides erscheint am Ende des Inhalts; abgelaufene Seiten werden gekennzeichnet.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'Review date and validity', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Show review and expiration dates', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'In the editor, pages can have a review date and an expiration date. Both appear at the end of the content, and expired pages are marked.', 'wiedenroth-technologies-blockforge' ),
 			),
 			'tables'         => array(
-				'label'  => __( 'Tabellen', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Auf dem Handy seitlich scrollbar machen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'WordPress-Tabellen werden in einen verschiebbaren Rahmen gelegt, damit Spalten auf schmalen Screens erreichbar bleiben.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'Tables', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Allow horizontal scrolling on mobile', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'WordPress tables are placed in a horizontally scrollable container so columns remain accessible on narrow screens.', 'wiedenroth-technologies-blockforge' ),
 			),
 		);
 	}
@@ -233,9 +233,9 @@ class BlockForge_Options {
 	public static function editorial_feature_meta(): array {
 		return array(
 			'pages_fold' => array(
-				'label'  => __( 'Seitenliste', 'wiedenroth-technologies-blockforge' ),
-				'toggle' => __( 'Unterseiten in der Tabelle einklappen', 'wiedenroth-technologies-blockforge' ),
-				'help'   => __( 'Unter Seiten bleibt die WordPress-Tabelle. Eingeklappte Unterseiten zählen nicht für die Blätterung — eine Seite zeigt so viele sichtbare Zeilen wie unter „Ansicht anpassen“. Auf- und Zuklappen lädt die Liste neu. Bei einer Suche oder anderer Sortierung bleibt die normale flache Liste.', 'wiedenroth-technologies-blockforge' ),
+				'label'  => __( 'Page list', 'wiedenroth-technologies-blockforge' ),
+				'toggle' => __( 'Collapse child pages in the table', 'wiedenroth-technologies-blockforge' ),
+				'help'   => __( 'The standard WordPress table remains under Pages. Collapsed child pages do not count toward pagination, so each page shows the number of visible rows set under Screen Options. Expanding or collapsing reloads the list. Searches and other sorting use the standard flat list.', 'wiedenroth-technologies-blockforge' ),
 			),
 		);
 	}
@@ -352,7 +352,7 @@ class BlockForge_Options {
 			return array(
 				'title'       => sprintf(
 					/* translators: %s: provider name, e.g. YouTube */
-					__( '%s-Einbettung', 'wiedenroth-technologies-blockforge' ),
+					__( '%s embed', 'wiedenroth-technologies-blockforge' ),
 					$provider
 				),
 				'description' => $description,
@@ -360,39 +360,39 @@ class BlockForge_Options {
 		};
 
 		return array(
-			'amazon-kindle' => $embed( 'Amazon Kindle', __( 'Amazon-Kindle-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'animoto'       => $embed( 'Animoto', __( 'Ein Animoto-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'bluesky'       => $embed( 'Bluesky', __( 'Einen Bluesky-Beitrag einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'cloudup'       => $embed( 'Cloudup', __( 'Cloudup-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'collegehumor'  => $embed( 'CollegeHumor', __( 'CollegeHumor-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'crowdsignal'   => $embed( 'Crowdsignal', __( 'Crowdsignal-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'dailymotion'   => $embed( 'Dailymotion', __( 'Ein Dailymotion-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'facebook'      => $embed( 'Facebook', __( 'Einen Facebook-Beitrag einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'flickr'        => $embed( 'Flickr', __( 'Flickr-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'imgur'         => $embed( 'Imgur', __( 'Imgur-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'instagram'     => $embed( 'Instagram', __( 'Einen Instagram-Beitrag einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'issuu'         => $embed( 'Issuu', __( 'Issuu-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'kickstarter'   => $embed( 'Kickstarter', __( 'Kickstarter-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'mixcloud'      => $embed( 'Mixcloud', __( 'Mixcloud-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'pinterest'     => $embed( 'Pinterest', __( 'Pinterest-Pins, -Boards und -Profile einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'pocket-casts'  => $embed( 'Pocket Casts', __( 'Einen Pocket-Casts-Player einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'reddit'        => $embed( 'Reddit', __( 'Einen Reddit-Thread einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'reverbnation'  => $embed( 'ReverbNation', __( 'ReverbNation-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'scribd'        => $embed( 'Scribd', __( 'Scribd-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'smugmug'       => $embed( 'SmugMug', __( 'SmugMug-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'soundcloud'    => $embed( 'SoundCloud', __( 'SoundCloud-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'speaker-deck'  => $embed( 'Speaker Deck', __( 'Speaker-Deck-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'spotify'       => $embed( 'Spotify', __( 'Spotify-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'ted'           => $embed( 'TED', __( 'Ein TED-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'tiktok'        => $embed( 'TikTok', __( 'Ein TikTok-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'tumblr'        => $embed( 'Tumblr', __( 'Einen Tumblr-Beitrag einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'twitter'       => $embed( 'X', __( 'Einen Beitrag von X einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'videopress'    => $embed( 'VideoPress', __( 'Ein VideoPress-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'vimeo'         => $embed( 'Vimeo', __( 'Ein Vimeo-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'wolfram-cloud' => $embed( 'Wolfram', __( 'Wolfram-Notebook-Inhalte einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'wordpress'     => $embed( 'WordPress', __( 'Einen WordPress-Beitrag einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'wordpress-tv'  => $embed( 'WordPress.tv', __( 'Ein WordPress.tv-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
-			'youtube'       => $embed( 'YouTube', __( 'Ein YouTube-Video einbetten.', 'wiedenroth-technologies-blockforge' ) ),
+			'amazon-kindle' => $embed( 'Amazon Kindle', __( 'Embed Amazon Kindle content.', 'wiedenroth-technologies-blockforge' ) ),
+			'animoto'       => $embed( 'Animoto', __( 'Embed an Animoto video.', 'wiedenroth-technologies-blockforge' ) ),
+			'bluesky'       => $embed( 'Bluesky', __( 'Embed a Bluesky post.', 'wiedenroth-technologies-blockforge' ) ),
+			'cloudup'       => $embed( 'Cloudup', __( 'Embed Cloudup content.', 'wiedenroth-technologies-blockforge' ) ),
+			'collegehumor'  => $embed( 'CollegeHumor', __( 'Embed CollegeHumor content.', 'wiedenroth-technologies-blockforge' ) ),
+			'crowdsignal'   => $embed( 'Crowdsignal', __( 'Embed Crowdsignal content.', 'wiedenroth-technologies-blockforge' ) ),
+			'dailymotion'   => $embed( 'Dailymotion', __( 'Embed a Dailymotion video.', 'wiedenroth-technologies-blockforge' ) ),
+			'facebook'      => $embed( 'Facebook', __( 'Embed a Facebook post.', 'wiedenroth-technologies-blockforge' ) ),
+			'flickr'        => $embed( 'Flickr', __( 'Embed Flickr content.', 'wiedenroth-technologies-blockforge' ) ),
+			'imgur'         => $embed( 'Imgur', __( 'Embed Imgur content.', 'wiedenroth-technologies-blockforge' ) ),
+			'instagram'     => $embed( 'Instagram', __( 'Embed an Instagram post.', 'wiedenroth-technologies-blockforge' ) ),
+			'issuu'         => $embed( 'Issuu', __( 'Embed Issuu content.', 'wiedenroth-technologies-blockforge' ) ),
+			'kickstarter'   => $embed( 'Kickstarter', __( 'Embed Kickstarter content.', 'wiedenroth-technologies-blockforge' ) ),
+			'mixcloud'      => $embed( 'Mixcloud', __( 'Embed Mixcloud content.', 'wiedenroth-technologies-blockforge' ) ),
+			'pinterest'     => $embed( 'Pinterest', __( 'Embed Pinterest pins, boards, and profiles.', 'wiedenroth-technologies-blockforge' ) ),
+			'pocket-casts'  => $embed( 'Pocket Casts', __( 'Embed a Pocket Casts player.', 'wiedenroth-technologies-blockforge' ) ),
+			'reddit'        => $embed( 'Reddit', __( 'Embed a Reddit thread.', 'wiedenroth-technologies-blockforge' ) ),
+			'reverbnation'  => $embed( 'ReverbNation', __( 'Embed ReverbNation content.', 'wiedenroth-technologies-blockforge' ) ),
+			'scribd'        => $embed( 'Scribd', __( 'Embed Scribd content.', 'wiedenroth-technologies-blockforge' ) ),
+			'smugmug'       => $embed( 'SmugMug', __( 'Embed SmugMug content.', 'wiedenroth-technologies-blockforge' ) ),
+			'soundcloud'    => $embed( 'SoundCloud', __( 'Embed SoundCloud content.', 'wiedenroth-technologies-blockforge' ) ),
+			'speaker-deck'  => $embed( 'Speaker Deck', __( 'Embed Speaker Deck content.', 'wiedenroth-technologies-blockforge' ) ),
+			'spotify'       => $embed( 'Spotify', __( 'Embed Spotify content.', 'wiedenroth-technologies-blockforge' ) ),
+			'ted'           => $embed( 'TED', __( 'Embed a TED video.', 'wiedenroth-technologies-blockforge' ) ),
+			'tiktok'        => $embed( 'TikTok', __( 'Embed a TikTok video.', 'wiedenroth-technologies-blockforge' ) ),
+			'tumblr'        => $embed( 'Tumblr', __( 'Embed a Tumblr post.', 'wiedenroth-technologies-blockforge' ) ),
+			'twitter'       => $embed( 'X', __( 'Embed a post from X.', 'wiedenroth-technologies-blockforge' ) ),
+			'videopress'    => $embed( 'VideoPress', __( 'Embed a VideoPress video.', 'wiedenroth-technologies-blockforge' ) ),
+			'vimeo'         => $embed( 'Vimeo', __( 'Embed a Vimeo video.', 'wiedenroth-technologies-blockforge' ) ),
+			'wolfram-cloud' => $embed( 'Wolfram', __( 'Embed Wolfram Notebook content.', 'wiedenroth-technologies-blockforge' ) ),
+			'wordpress'     => $embed( 'WordPress', __( 'Embed a WordPress post.', 'wiedenroth-technologies-blockforge' ) ),
+			'wordpress-tv'  => $embed( 'WordPress.tv', __( 'Embed a WordPress.tv video.', 'wiedenroth-technologies-blockforge' ) ),
+			'youtube'       => $embed( 'YouTube', __( 'Embed a YouTube video.', 'wiedenroth-technologies-blockforge' ) ),
 		);
 	}
 
@@ -455,13 +455,13 @@ class BlockForge_Options {
 		if ( array() === $post_terms ) {
 			$post_terms = array(
 				'category' => array(
-					'title'       => __( 'Kategorien', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Zugewiesene Kategorien des Beitrags anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Categories', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the post’s assigned categories.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 				'post_tag' => array(
-					'title'       => __( 'Schlagwörter', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Zugewiesene Schlagwörter des Beitrags anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Tags', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the post’s assigned tags.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 			);
@@ -470,59 +470,59 @@ class BlockForge_Options {
 		return array(
 			'core/group'       => array(
 				'group-row'   => array(
-					'title'       => __( 'Zeile', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Blöcke nebeneinander anordnen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Row', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Arrange blocks next to each other.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'design',
 				),
 				'group-stack' => array(
-					'title'       => __( 'Stapel', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Blöcke untereinander anordnen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Stack', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Arrange blocks vertically.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'design',
 				),
 				'group-grid'  => array(
-					'title'       => __( 'Raster', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Blöcke in einem Raster anordnen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Grid', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Arrange blocks in a grid.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'design',
 				),
 			),
 			'core/post-date'   => array(
 				'post-date'          => array(
-					'title'       => __( 'Veröffentlichungsdatum', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Das Veröffentlichungsdatum des Beitrags anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Publication date', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the publication date of the post.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 				'post-date-modified' => array(
-					'title'       => __( 'Änderungsdatum', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Das Datum der letzten Änderung anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Modified date', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the last modified date.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 			),
 			'core/query-title' => array(
 				'archive-title'   => array(
-					'title'       => __( 'Archivtitel', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Den Titel des aktuellen Archivs anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Archive title', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the title of the current archive.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 				'search-title'    => array(
-					'title'       => __( 'Titel der Suchergebnisse', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Den Titel der Suchergebnisse anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Search results title', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the title of the search results.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 				'post-type-label' => array(
-					'title'       => __( 'Inhaltstyp-Beschriftung', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Die Bezeichnung des Inhaltstyps anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Content type label', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show the content type name.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'theme',
 				),
 			),
 			'core/categories'  => array(
 				'terms'      => array(
-					'title'       => __( 'Begriffsliste', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Eine Liste von Begriffen einer Taxonomie anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Term list', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show a list of terms from a taxonomy.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'widgets',
 				),
 				'categories' => array(
-					'title'       => __( 'Kategorien-Liste', 'wiedenroth-technologies-blockforge' ),
-					'description' => __( 'Eine Liste aller Kategorien anzeigen.', 'wiedenroth-technologies-blockforge' ),
+					'title'       => __( 'Category list', 'wiedenroth-technologies-blockforge' ),
+					'description' => __( 'Show a list of all categories.', 'wiedenroth-technologies-blockforge' ),
 					'category'    => 'widgets',
 				),
 			),
@@ -832,12 +832,12 @@ class BlockForge_Options {
 	public static function core_category_labels(): array {
 		return array(
 			'text'      => __( 'Text', 'wiedenroth-technologies-blockforge' ),
-			'media'     => __( 'Medien', 'wiedenroth-technologies-blockforge' ),
-			'design'    => __( 'Gestaltung', 'wiedenroth-technologies-blockforge' ),
+			'media'     => __( 'Media', 'wiedenroth-technologies-blockforge' ),
+			'design'    => __( 'Design', 'wiedenroth-technologies-blockforge' ),
 			'widgets'   => __( 'Widgets', 'wiedenroth-technologies-blockforge' ),
 			'theme'     => __( 'Theme', 'wiedenroth-technologies-blockforge' ),
-			'reusable'  => __( 'Vorlagen', 'wiedenroth-technologies-blockforge' ),
-			'embed'     => __( 'Einbettungen', 'wiedenroth-technologies-blockforge' ),
+			'reusable'  => __( 'Templates', 'wiedenroth-technologies-blockforge' ),
+			'embed'     => __( 'Embeds', 'wiedenroth-technologies-blockforge' ),
 		);
 	}
 

@@ -69,23 +69,31 @@ class BlockForge_Comments {
 			$deps[] = 'comment-reply';
 		}
 
-		$script = <<<'JS'
+		$i18n = array(
+			'confirmDelete' => __( 'Really delete this comment?', 'wiedenroth-technologies-blockforge' ),
+			/* translators: %s: comment author name */
+			'replyTo'       => __( 'Reply to %s', 'wiedenroth-technologies-blockforge' ),
+			'replyWrite'    => __( 'Write a reply', 'wiedenroth-technologies-blockforge' ),
+		);
+
+		$script = 'window.wtbfComments = ' . wp_json_encode( $i18n ) . ";\n" . <<<'JS'
 (function () {
+	var i18n = window.wtbfComments || {};
 	document.addEventListener("click", function (event) {
 		var del = event.target.closest("[data-wtbf-delete-comment]");
 		if (!del) return;
-		if (!window.confirm("Kommentar wirklich löschen?")) {
+		if (!window.confirm(i18n.confirmDelete || "Really delete this comment?")) {
 			event.preventDefault();
 		}
 	});
 	function composer() {
-		return document.querySelector(".ecg-comment-composer");
+		return document.querySelector(".wtbf-comment-composer");
 	}
 	function setReplyState(active, name) {
 		var el = composer();
 		if (!el) return;
-		var label = el.querySelector(".ecg-comment-composer__label");
-		var hint = el.querySelector(".ecg-comment-composer__hint");
+		var label = el.querySelector(".wtbf-comment-composer__label");
+		var hint = el.querySelector(".wtbf-comment-composer__hint");
 		if (!label) return;
 		if (!label.dataset.default) {
 			label.dataset.default = label.textContent || "";
@@ -95,8 +103,8 @@ class BlockForge_Comments {
 		}
 		if (active) {
 			label.textContent = name
-				? "Antwort an " + name
-				: "Antwort schreiben";
+				? (i18n.replyTo || "Reply to %s").replace("%s", name)
+				: (i18n.replyWrite || "Write a reply");
 			if (hint) {
 				hint.hidden = true;
 			}
@@ -124,7 +132,7 @@ class BlockForge_Comments {
 			var name = "";
 			var row = reply.closest(".comment, .wp-block-comment");
 			if (row) {
-				var author = row.querySelector(".wp-block-comment-author-name, .ecg-comment__author");
+				var author = row.querySelector(".wp-block-comment-author-name, .wtbf-comment__author");
 				if (author) {
 					name = (author.textContent || "").trim();
 				}
@@ -138,7 +146,7 @@ class BlockForge_Comments {
 	});
 	document.addEventListener("toggle", function (event) {
 		var el = event.target;
-		if (!(el instanceof HTMLDetailsElement) || !el.classList.contains("ecg-comment-composer") || !el.open) {
+		if (!(el instanceof HTMLDetailsElement) || !el.classList.contains("wtbf-comment-composer") || !el.open) {
 			return;
 		}
 		var field = el.querySelector("#comment");
@@ -159,8 +167,7 @@ JS;
 	 *   enabled:bool,
 	 *   logged_in_only:bool,
 	 *   guest_visibility:string,
-	 *   post:bool,
-	 *   esc_article:bool,
+	 *   post_types:array<int, string>,
 	 *   threading:bool,
 	 *   moderation:bool,
 	 *   close_after_days:int,
@@ -172,13 +179,71 @@ JS;
 			'enabled'               => true,
 			'logged_in_only'        => true,
 			'guest_visibility'      => 'comments_and_notice',
-			'post'                  => true,
-			'esc_article'           => true,
+			'post_types'            => array( 'post' ),
 			'threading'             => true,
 			'moderation'            => false,
 			'close_after_days'      => 0,
 			'author_delete_minutes' => 30,
 		);
+	}
+
+	/**
+	 * Public post types that can support comments (for admin toggles).
+	 *
+	 * @return array<string, string> slug => label
+	 */
+	public static function commentable_post_types(): array {
+		$types  = get_post_types(
+			array(
+				'public' => true,
+			),
+			'objects'
+		);
+		$result = array();
+		foreach ( $types as $slug => $obj ) {
+			if ( 'attachment' === $slug ) {
+				continue;
+			}
+			// Pages stay comment-free by product design unless already stored as enabled.
+			if ( 'page' === $slug ) {
+				continue;
+			}
+			$label = isset( $obj->labels->singular_name ) ? (string) $obj->labels->singular_name : (string) $slug;
+			$result[ sanitize_key( (string) $slug ) ] = $label;
+		}
+
+		/**
+		 * Filter post types listed in the BlockForge comments settings UI.
+		 *
+		 * @param array<string, string> $result slug => label
+		 */
+		$filtered = apply_filters( 'blockforge_commentable_post_types', $result );
+
+		return is_array( $filtered ) ? $filtered : $result;
+	}
+
+	/**
+	 * Migrate legacy post/esc_article booleans into post_types list.
+	 *
+	 * @param array<string, mixed> $stored Raw option.
+	 * @return array<int, string>
+	 */
+	private static function migrate_post_types( array $stored ): array {
+		if ( isset( $stored['post_types'] ) && is_array( $stored['post_types'] ) ) {
+			$types = array_values( array_filter( array_map( 'sanitize_key', $stored['post_types'] ) ) );
+			return array_values( array_unique( $types ) );
+		}
+
+		$types = array();
+		if ( ! array_key_exists( 'post', $stored ) || ! empty( $stored['post'] ) ) {
+			$types[] = 'post';
+		}
+		// Preserve previously enabled custom types from older installs.
+		if ( ! empty( $stored['esc_article'] ) ) {
+			$types[] = 'esc_article';
+		}
+
+		return array_values( array_unique( $types ) );
 	}
 
 	/**
@@ -188,9 +253,9 @@ JS;
 	 */
 	public static function guest_visibility_choices(): array {
 		return array(
-			'members'             => __( 'Komplett nur für Eingeloggte sichtbar', 'wiedenroth-technologies-blockforge' ),
-			'comments_and_notice' => __( 'Kommentare sichtbar plus Hinweis und Login-Link', 'wiedenroth-technologies-blockforge' ),
-			'notice_only'         => __( 'Nur Hinweis und Login-Link (ohne Kommentarliste)', 'wiedenroth-technologies-blockforge' ),
+			'members'             => __( 'Visible only to logged-in users', 'wiedenroth-technologies-blockforge' ),
+			'comments_and_notice' => __( 'Show comments, notice, and login link', 'wiedenroth-technologies-blockforge' ),
+			'notice_only'         => __( 'Notice and login link only (without comment list)', 'wiedenroth-technologies-blockforge' ),
 		);
 	}
 
@@ -199,8 +264,7 @@ JS;
 	 *   enabled:bool,
 	 *   logged_in_only:bool,
 	 *   guest_visibility:string,
-	 *   post:bool,
-	 *   esc_article:bool,
+	 *   post_types:array<int, string>,
 	 *   threading:bool,
 	 *   moderation:bool,
 	 *   close_after_days:int,
@@ -214,8 +278,7 @@ JS;
 
 		$merged['enabled']               = ! empty( $merged['enabled'] );
 		$merged['logged_in_only']        = ! empty( $merged['logged_in_only'] );
-		$merged['post']                  = ! empty( $merged['post'] );
-		$merged['esc_article']           = ! empty( $merged['esc_article'] );
+		$merged['post_types']            = self::migrate_post_types( $stored );
 		$merged['threading']             = ! empty( $merged['threading'] );
 		$merged['moderation']            = ! empty( $merged['moderation'] );
 		$merged['close_after_days']      = max( 0, min( 3650, (int) $merged['close_after_days'] ) );
@@ -226,6 +289,8 @@ JS;
 			$visibility = 'comments_and_notice';
 		}
 		$merged['guest_visibility'] = $visibility;
+
+		unset( $merged['post'], $merged['esc_article'] );
 
 		return $merged;
 	}
@@ -283,11 +348,11 @@ JS;
 		$settings = self::settings();
 		$types    = array();
 
-		if ( ! empty( $settings['post'] ) ) {
-			$types[] = 'post';
-		}
-		if ( ! empty( $settings['esc_article'] ) && post_type_exists( 'esc_article' ) ) {
-			$types[] = 'esc_article';
+		foreach ( (array) ( $settings['post_types'] ?? array() ) as $slug ) {
+			$slug = sanitize_key( (string) $slug );
+			if ( '' !== $slug && post_type_exists( $slug ) ) {
+				$types[] = $slug;
+			}
 		}
 
 		/**
@@ -324,8 +389,7 @@ JS;
 	 *   enabled:bool,
 	 *   logged_in_only:bool,
 	 *   guest_visibility:string,
-	 *   post:bool,
-	 *   esc_article:bool,
+	 *   post_types:array<int, string>,
 	 *   threading:bool,
 	 *   moderation:bool,
 	 *   close_after_days:int,
@@ -344,12 +408,37 @@ JS;
 			$visibility = $defaults['guest_visibility'];
 		}
 
+		$allowed = array_keys( self::commentable_post_types() );
+		// Keep previously enabled types even if not currently registered (e.g. deactivated CPT).
+		$current = self::settings()['post_types'];
+		$allowed = array_values( array_unique( array_merge( $allowed, $current ) ) );
+
+		$types = array();
+		if ( isset( $data['post_types'] ) && is_array( $data['post_types'] ) ) {
+			foreach ( $data['post_types'] as $slug => $on ) {
+				$slug = sanitize_key( (string) $slug );
+				if ( '' === $slug || ! in_array( $slug, $allowed, true ) ) {
+					continue;
+				}
+				if ( ! empty( $on ) ) {
+					$types[] = $slug;
+				}
+			}
+		} else {
+			// Legacy flat keys from older forms.
+			foreach ( $allowed as $slug ) {
+				if ( ! empty( $data[ $slug ] ) ) {
+					$types[] = $slug;
+				}
+			}
+		}
+		$types = array_values( array_unique( $types ) );
+
 		$out = array(
 			'enabled'               => ! empty( $data['enabled'] ),
 			'logged_in_only'        => ! empty( $data['logged_in_only'] ),
 			'guest_visibility'      => $visibility,
-			'post'                  => ! empty( $data['post'] ),
-			'esc_article'           => ! empty( $data['esc_article'] ),
+			'post_types'            => $types,
 			'threading'             => ! empty( $data['threading'] ),
 			'moderation'            => ! empty( $data['moderation'] ),
 			'close_after_days'      => max( 0, min( 3650, isset( $data['close_after_days'] ) ? (int) $data['close_after_days'] : $defaults['close_after_days'] ) ),
@@ -402,21 +491,26 @@ JS;
 		global $wpdb;
 
 		$types = array();
-		if ( ! empty( $settings['post'] ) ) {
-			$types[] = 'post';
-		}
-		if ( ! empty( $settings['esc_article'] ) ) {
-			$types[] = 'esc_article';
+		if ( isset( $settings['post_types'] ) && is_array( $settings['post_types'] ) ) {
+			$types = array_values( array_filter( array_map( 'sanitize_key', $settings['post_types'] ) ) );
+		} else {
+			// Legacy shape during migration.
+			if ( ! empty( $settings['post'] ) ) {
+				$types[] = 'post';
+			}
+			if ( ! empty( $settings['esc_article'] ) ) {
+				$types[] = 'esc_article';
+			}
 		}
 		if ( array() === $types ) {
 			return;
 		}
 
 		$placeholders = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		$wpdb->query(
 			$wpdb->prepare(
-				"UPDATE {$wpdb->posts} SET comment_status = 'open' WHERE post_type IN ($placeholders) AND post_status IN ('publish','future','draft','pending','private') AND comment_status <> 'open'",
+				"UPDATE {$wpdb->posts} SET comment_status = 'open' WHERE post_type IN ($placeholders) AND post_status IN ('publish','future','draft','pending','private') AND comment_status <> 'open'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				...$types
 			)
 		);
@@ -541,7 +635,7 @@ JS;
 	}
 
 	/**
-	 * Compact form copy; MemberGate login when available.
+	 * Compact form copy; membership-plugin login when available.
 	 *
 	 * @param array<string, mixed> $defaults Form defaults.
 	 * @return array<string, mixed>
@@ -557,37 +651,38 @@ JS;
 		$login    = self::login_url( get_permalink() ?: '' );
 
 		$defaults['title_reply']          = '';
-		$defaults['title_reply_to']       = __( 'Antwort an %s', 'wiedenroth-technologies-blockforge' );
-		$defaults['title_reply_before']   = '<h3 id="reply-title" class="comment-reply-title ecg-comment-composer__reply-title">';
+		/* translators: %s: comment author name */
+		$defaults['title_reply_to']       = __( 'Reply to %s', 'wiedenroth-technologies-blockforge' );
+		$defaults['title_reply_before']   = '<h3 id="reply-title" class="comment-reply-title wtbf-comment-composer__reply-title">';
 		$defaults['title_reply_after']    = '</h3>';
-		$defaults['cancel_reply_before']  = ' <small class="ecg-comment-composer__cancel">';
+		$defaults['cancel_reply_before']  = ' <small class="wtbf-comment-composer__cancel">';
 		$defaults['cancel_reply_after']   = '</small>';
-		$defaults['cancel_reply_link']    = __( 'Abbrechen', 'wiedenroth-technologies-blockforge' );
-		$defaults['label_submit']         = __( 'Senden', 'wiedenroth-technologies-blockforge' );
+		$defaults['cancel_reply_link']    = __( 'Cancel', 'wiedenroth-technologies-blockforge' );
+		$defaults['label_submit']         = __( 'Send', 'wiedenroth-technologies-blockforge' );
 		$defaults['comment_notes_before'] = '';
 		$defaults['comment_notes_after']  = '';
 		$defaults['submit_button']        = '<input name="%1$s" type="submit" id="%2$s" class="%3$s" value="%4$s" />';
-		$defaults['submit_field']         = '<p class="form-submit ecg-comment-composer__submit">%1$s %2$s</p>';
+		$defaults['submit_field']         = '<p class="form-submit wtbf-comment-composer__submit">%1$s %2$s</p>';
 		$defaults['comment_field']        = sprintf(
-			'<p class="comment-form-comment ecg-comment-composer__field"><label class="screen-reader-text" for="comment">%1$s</label><textarea id="comment" name="comment" cols="45" rows="3" maxlength="65525" required placeholder="%2$s"></textarea></p>',
-			esc_html__( 'Kommentar', 'wiedenroth-technologies-blockforge' ),
-			esc_attr__( 'Dein Kommentar …', 'wiedenroth-technologies-blockforge' )
+			'<p class="comment-form-comment wtbf-comment-composer__field"><label class="screen-reader-text" for="comment">%1$s</label><textarea id="comment" name="comment" cols="45" rows="3" maxlength="65525" required placeholder="%2$s"></textarea></p>',
+			esc_html__( 'Comment', 'wiedenroth-technologies-blockforge' ),
+			esc_attr__( 'Your comment…', 'wiedenroth-technologies-blockforge' )
 		);
 
 		if ( $user instanceof WP_User && $user->ID > 0 ) {
 			$defaults['logged_in_as'] = sprintf(
-				'<p class="logged-in-as ecg-comment-composer__meta">%s <a href="%s">%s</a> · <a href="%s">%s</a></p>',
+				'<p class="logged-in-as wtbf-comment-composer__meta">%s <a href="%s">%s</a> · <a href="%s">%s</a></p>',
 				esc_html(
 					sprintf(
 						/* translators: %s: display name */
-						__( 'Als %s', 'wiedenroth-technologies-blockforge' ),
+						__( 'As %s', 'wiedenroth-technologies-blockforge' ),
 						$user->display_name
 					)
 				),
 				esc_url( $account ),
-				esc_html__( 'Profil', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Profile', 'wiedenroth-technologies-blockforge' ),
 				esc_url( $logout ),
-				esc_html__( 'Abmelden', 'wiedenroth-technologies-blockforge' )
+				esc_html__( 'Log out', 'wiedenroth-technologies-blockforge' )
 			);
 		}
 
@@ -669,16 +764,16 @@ JS;
 	 */
 	public static function guest_notice_card_html(): string {
 		$login = self::login_url( get_permalink() ?: '' );
-		$icon = '<svg class="ecg-comment-guest-notice__glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+		$icon = '<svg class="wtbf-comment-guest-notice__glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 
-		return '<div class="ecg-comment-guest-notice">' .
-			'<span class="ecg-comment-guest-notice__icon" aria-hidden="true">' . $icon . '</span>' .
-			'<div class="ecg-comment-guest-notice__text">' .
-			'<p class="ecg-comment-guest-notice__title"><strong>' . esc_html__( 'Mitdiskutieren', 'wiedenroth-technologies-blockforge' ) . '</strong></p>' .
-			'<p class="ecg-comment-guest-notice__copy">' . esc_html__( 'Kommentieren können nur Mitglieder.', 'wiedenroth-technologies-blockforge' ) . '</p>' .
+		return '<div class="wtbf-comment-guest-notice">' .
+			'<span class="wtbf-comment-guest-notice__icon" aria-hidden="true">' . $icon . '</span>' .
+			'<div class="wtbf-comment-guest-notice__text">' .
+			'<p class="wtbf-comment-guest-notice__title"><strong>' . esc_html__( 'Join the discussion', 'wiedenroth-technologies-blockforge' ) . '</strong></p>' .
+			'<p class="wtbf-comment-guest-notice__copy">' . esc_html__( 'Only members can comment.', 'wiedenroth-technologies-blockforge' ) . '</p>' .
 			'</div>' .
-			'<a class="ecg-comment-guest-notice__cta wp-element-button" href="' . esc_url( $login ) . '">' .
-			esc_html__( 'Anmelden', 'wiedenroth-technologies-blockforge' ) .
+			'<a class="wtbf-comment-guest-notice__cta wp-element-button" href="' . esc_url( $login ) . '">' .
+			esc_html__( 'Log in', 'wiedenroth-technologies-blockforge' ) .
 			'</a>' .
 			'</div>';
 	}
@@ -687,8 +782,8 @@ JS;
 	 * Full comments shell with only the guest notice (no list).
 	 */
 	public static function guest_notice_section_html(): string {
-		return '<div class="wp-block-comments ecg-comments">' .
-			'<h2 class="wp-block-heading ecg-comments__title">' . esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ) . '</h2>' .
+		return '<div class="wp-block-comments wtbf-comments">' .
+			'<h2 class="wp-block-heading wtbf-comments__title">' . esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ) . '</h2>' .
 			self::guest_notice_card_html() .
 			'</div>';
 	}
@@ -719,26 +814,26 @@ JS;
 		if ( $user instanceof WP_User && $user->ID > 0 ) {
 			$hint = sprintf(
 				/* translators: %s: display name */
-				__( 'als %s', 'wiedenroth-technologies-blockforge' ),
+				__( 'as %s', 'wiedenroth-technologies-blockforge' ),
 				$user->display_name
 			);
 		}
 
-		$summary_label = __( 'Kommentar schreiben', 'wiedenroth-technologies-blockforge' );
+		$summary_label = __( 'Write a comment', 'wiedenroth-technologies-blockforge' );
 
 		ob_start();
 		?>
-		<details class="ecg-comment-composer"<?php echo $open ? ' open' : ''; ?>>
-			<summary class="ecg-comment-composer__summary">
-				<span class="ecg-comment-composer__summary-text">
-					<span class="ecg-comment-composer__label"><?php echo esc_html( $summary_label ); ?></span>
+		<details class="wtbf-comment-composer"<?php echo $open ? ' open' : ''; ?>>
+			<summary class="wtbf-comment-composer__summary">
+				<span class="wtbf-comment-composer__summary-text">
+					<span class="wtbf-comment-composer__label"><?php echo esc_html( $summary_label ); ?></span>
 					<?php if ( '' !== $hint ) : ?>
-						<span class="ecg-comment-composer__hint"><?php echo esc_html( $hint ); ?></span>
+						<span class="wtbf-comment-composer__hint"><?php echo esc_html( $hint ); ?></span>
 					<?php endif; ?>
 				</span>
-				<span class="ecg-comment-composer__chevron" aria-hidden="true"></span>
+				<span class="wtbf-comment-composer__chevron" aria-hidden="true"></span>
 			</summary>
-			<div class="ecg-comment-composer__body">
+			<div class="wtbf-comment-composer__body">
 				<?php echo $block_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block HTML. ?>
 			</div>
 		</details>
@@ -748,7 +843,7 @@ JS;
 	}
 
 	/**
-	 * Account URL, MemberGate when available.
+	 * Account URL; membership plugin when available.
 	 */
 	public static function account_url(): string {
 		if ( class_exists( 'MemberGate_Options' ) && method_exists( 'MemberGate_Options', 'account_url' ) ) {
@@ -784,8 +879,8 @@ JS;
 	public function preprocess_comment( array $commentdata ): array {
 		if ( ! self::is_enabled() ) {
 			wp_die(
-				esc_html__( 'Kommentare sind derzeit deaktiviert.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments are currently disabled.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -794,16 +889,16 @@ JS;
 		$post    = get_post( $post_id );
 		if ( ! $post instanceof WP_Post || ! self::post_type_allowed( $post->post_type ) ) {
 			wp_die(
-				esc_html__( 'Zu diesem Beitrag sind keine Kommentare möglich.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'No comments are possible on this post.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
 				array( 'response' => 403 )
 			);
 		}
 
 		if ( self::settings()['logged_in_only'] && ! is_user_logged_in() ) {
 			wp_die(
-				esc_html__( 'Bitte melden Sie sich an, um zu kommentieren.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Please log in to comment.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -812,7 +907,7 @@ JS;
 	}
 
 	/**
-	 * Login URL, MemberGate when available.
+	 * Login URL; membership plugin when available.
 	 */
 	public static function login_url( string $redirect = '' ): string {
 		if ( class_exists( 'MemberGate_Options' ) && method_exists( 'MemberGate_Options', 'login_url' ) ) {
@@ -914,10 +1009,10 @@ JS;
 		);
 
 		return sprintf(
-			'<div class="ecg-comment-delete has-small-font-size"><a class="ecg-comment-delete__link" href="%1$s" data-wtbf-delete-comment="%2$d">%3$s</a></div>',
+			'<div class="wtbf-comment-delete has-small-font-size"><a class="wtbf-comment-delete__link" href="%1$s" data-wtbf-delete-comment="%2$d">%3$s</a></div>',
 			esc_url( $url ),
 			(int) $comment->comment_ID,
-			esc_html__( 'Löschen', 'wiedenroth-technologies-blockforge' )
+			esc_html__( 'Delete', 'wiedenroth-technologies-blockforge' )
 		);
 	}
 
@@ -959,7 +1054,7 @@ JS;
 			return $text;
 		}
 
-		return '<em class="ecg-comment-deleted">' . esc_html__( 'Dieser Kommentar wurde gelöscht.', 'wiedenroth-technologies-blockforge' ) . '</em>';
+		return '<em class="wtbf-comment-deleted">' . esc_html__( 'This comment has been deleted.', 'wiedenroth-technologies-blockforge' ) . '</em>';
 	}
 
 	/**
@@ -992,8 +1087,8 @@ JS;
 
 		if ( $comment_id < 1 || ! wp_verify_nonce( $nonce, 'wtbf_delete_own_comment_' . $comment_id ) ) {
 			wp_die(
-				esc_html__( 'Sicherheitsprüfung fehlgeschlagen.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Security check failed.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -1001,8 +1096,8 @@ JS;
 		$comment = get_comment( $comment_id );
 		if ( ! $comment instanceof WP_Comment || ! self::user_can_delete( $comment ) ) {
 			wp_die(
-				esc_html__( 'Dieser Kommentar kann nicht mehr gelöscht werden.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Kommentare', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'This comment can no longer be deleted.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
 				array( 'response' => 403 )
 			);
 		}

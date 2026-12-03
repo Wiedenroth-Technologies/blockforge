@@ -3,12 +3,12 @@ import { InspectorControls, RichText, useBlockProps } from '@wordpress/block-edi
 import { PanelBody, SelectControl } from '@wordpress/components';
 
 const ICONS = [
-	{ label: __( 'Keins', 'wiedenroth-technologies-blockforge' ), value: '' },
-	{ label: __( 'Gruppen', 'wiedenroth-technologies-blockforge' ), value: 'groups' },
-	{ label: __( 'Kalender', 'wiedenroth-technologies-blockforge' ), value: 'calendar' },
-	{ label: __( 'Ort', 'wiedenroth-technologies-blockforge' ), value: 'location' },
-	{ label: __( 'Auszeichnung', 'wiedenroth-technologies-blockforge' ), value: 'awards' },
-	{ label: __( 'Diagramm', 'wiedenroth-technologies-blockforge' ), value: 'chart-bar' },
+	{ label: __( 'None', 'wiedenroth-technologies-blockforge' ), value: '' },
+	{ label: __( 'Groups', 'wiedenroth-technologies-blockforge' ), value: 'groups' },
+	{ label: __( 'Calendar', 'wiedenroth-technologies-blockforge' ), value: 'calendar' },
+	{ label: __( 'Location', 'wiedenroth-technologies-blockforge' ), value: 'location' },
+	{ label: __( 'Markup', 'wiedenroth-technologies-blockforge' ), value: 'awards' },
+	{ label: __( 'Chart', 'wiedenroth-technologies-blockforge' ), value: 'chart-bar' },
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -42,7 +42,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						className="wtbf-stat__label"
 						value={ label }
 						onChange={ ( next ) => setAttributes( { label: next } ) }
-						placeholder={ __( 'Mitglieder', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Members', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</dl>
 			</div>

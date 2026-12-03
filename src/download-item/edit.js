@@ -69,24 +69,24 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Datei', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'File', 'wiedenroth-technologies-blockforge' ) }>
 					<MediaUploadCheck>
 						<MediaUpload
 							onSelect={ ( media ) => setAttributes( fileAttrs( media ) ) }
 							render={ ( { open } ) => (
 								<Button variant="secondary" onClick={ open }>
 									{ url
-										? __( 'Datei ersetzen', 'wiedenroth-technologies-blockforge' )
-										: __( 'Datei wählen', 'wiedenroth-technologies-blockforge' ) }
+										? __( 'Replace file', 'wiedenroth-technologies-blockforge' )
+										: __( 'Select file', 'wiedenroth-technologies-blockforge' ) }
 								</Button>
 							) }
 						/>
 					</MediaUploadCheck>
 					<TextControl
-						label={ __( 'Erklärung', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Description', 'wiedenroth-technologies-blockforge' ) }
 						value={ description || '' }
 						onChange={ ( value ) => setAttributes( { description: value } ) }
-						placeholder={ __( 'Erklärung (optional)', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Description (optional)', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>
@@ -97,7 +97,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						className="wtbf-downloads__label"
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
-						placeholder={ __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 						allowedFormats={ [] }
 					/>
 					{ description ? (
@@ -107,7 +107,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				</div>
 				<span className="wtbf-downloads__button">
 					<DownloadIcon />
-					{ __( 'Herunterladen', 'wiedenroth-technologies-blockforge' ) }
+					{ __( 'Download', 'wiedenroth-technologies-blockforge' ) }
 				</span>
 			</div>
 		</>

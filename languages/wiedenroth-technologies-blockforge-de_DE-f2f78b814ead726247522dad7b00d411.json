@@ -1,0 +1,66 @@
+{
+    "translation-revision-date": "2026-04-03T00:00:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "assets\/js\/image-scheme.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Enlarge": [
+                "Vergr\u00f6\u00dferung"
+            ],
+            "Enlarge on click": [
+                "Beim Klick vergr\u00f6\u00dfern"
+            ],
+            "Show the full-size photo, limited to the screen size. Default: on.": [
+                "Foto in Originalgr\u00f6\u00dfe, maximal so gro\u00df wie der Bildschirm. Standard: an."
+            ],
+            "Top": [
+                "Oben"
+            ],
+            "Center": [
+                "Mitte"
+            ],
+            "Bottom": [
+                "Unten"
+            ],
+            "Image crop": [
+                "Bildausschnitt"
+            ],
+            "Visible area": [
+                "Sichtbarer Bereich"
+            ],
+            "Which part of the photo remains visible if the gallery has a fixed aspect ratio.": [
+                "Welcher Teil des Fotos sichtbar bleibt, wenn die Galerie ein festes Seitenverh\u00e4ltnis hat."
+            ],
+            "Label": [
+                "Beschriftung"
+            ],
+            "Alignment": [
+                "Ausrichtung"
+            ],
+            "Text below the image. Default: left.": [
+                "Text unter dem Bild. Standard: links."
+            ],
+            "Dark theme": [
+                "Dunkles Design"
+            ],
+            "A second image from the Media Library for the dark theme, similar to the footer logos. Without a selection, the main image is used in both themes.": [
+                "Zweites Bild aus der Mediathek f\u00fcr die dunkle Darstellung \u2014 analog zu den Footer-Logos. Ohne Auswahl bleibt das Hauptbild in beiden Designs."
+            ],
+            "Replace image": [
+                "Bild ersetzen"
+            ],
+            "Select image": [
+                "Bild w\u00e4hlen"
+            ],
+            "Remove": [
+                "Entfernen"
+            ]
+        }
+    }
+}

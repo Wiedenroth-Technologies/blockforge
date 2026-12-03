@@ -14,14 +14,14 @@ export const LINK_CARD_ICONS = {
 };
 
 export const LINK_CARD_ICON_OPTIONS = [
-	{ label: __( 'Aktuelles', 'wiedenroth-technologies-blockforge' ), value: 'news' },
-	{ label: __( 'E-Mail', 'wiedenroth-technologies-blockforge' ), value: 'mail' },
-	{ label: __( 'Buch', 'wiedenroth-technologies-blockforge' ), value: 'book' },
-	{ label: __( 'Datei', 'wiedenroth-technologies-blockforge' ), value: 'file' },
-	{ label: __( 'Archiv', 'wiedenroth-technologies-blockforge' ), value: 'archive' },
-	{ label: __( 'Rabatt', 'wiedenroth-technologies-blockforge' ), value: 'tag' },
-	{ label: __( 'Konto', 'wiedenroth-technologies-blockforge' ), value: 'user' },
-	{ label: __( 'Kommentare', 'wiedenroth-technologies-blockforge' ), value: 'chat' },
+	{ label: __( 'News', 'wiedenroth-technologies-blockforge' ), value: 'news' },
+	{ label: __( 'Email', 'wiedenroth-technologies-blockforge' ), value: 'mail' },
+	{ label: __( 'Book', 'wiedenroth-technologies-blockforge' ), value: 'book' },
+	{ label: __( 'File', 'wiedenroth-technologies-blockforge' ), value: 'file' },
+	{ label: __( 'Archive', 'wiedenroth-technologies-blockforge' ), value: 'archive' },
+	{ label: __( 'Discount', 'wiedenroth-technologies-blockforge' ), value: 'tag' },
+	{ label: __( 'Account', 'wiedenroth-technologies-blockforge' ), value: 'user' },
+	{ label: __( 'Comments', 'wiedenroth-technologies-blockforge' ), value: 'chat' },
 	{ label: __( 'Start', 'wiedenroth-technologies-blockforge' ), value: 'home' },
 	{ label: __( 'Link', 'wiedenroth-technologies-blockforge' ), value: 'link' },
 ];

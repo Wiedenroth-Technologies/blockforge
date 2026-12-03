@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/file-cards",
+  "title": "File cards",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "format-gallery",
+  "description": "Files displayed as cards with a cover, open link, and download. Each file is a separate block.",
+  "keywords": [
+    "PDF",
+    "Magazine",
+    "Cards",
+    "Dialog"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "interactivity": true
+  },
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": []
+    },
+    "columns": {
+      "type": "number",
+      "default": 4
+    },
+    "preview": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style",
+  "viewScriptModule": "file:./view.js"
+}

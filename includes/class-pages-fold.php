@@ -260,7 +260,7 @@ class BlockForge_Pages_Fold {
 		echo '<div class="notice notice-info wtbf-page-folder-notice"><p>';
 
 		if ( $folder < 1 ) {
-			esc_html_e( 'Übersicht: Es werden nur oberste Seiten gezeigt. Öffne eine Seite mit dem Pfeil, um nur diese und ihren Inhalt zu sehen.', 'wiedenroth-technologies-blockforge' );
+			esc_html_e( 'Overview: Only top-level pages are shown. Use the arrow to open a page and view only that page and its content.', 'wiedenroth-technologies-blockforge' );
 			echo '</p></div>';
 			return;
 		}
@@ -284,11 +284,11 @@ class BlockForge_Pages_Fold {
 			++$guard;
 		}
 
-		esc_html_e( 'Ordneransicht:', 'wiedenroth-technologies-blockforge' );
+		esc_html_e( 'Folder view:', 'wiedenroth-technologies-blockforge' );
 		echo ' ';
 
 		$parts = array();
-		$parts[] = '<a href="' . esc_url( self::list_url( 0 ) ) . '">' . esc_html__( 'Alle Seiten', 'wiedenroth-technologies-blockforge' ) . '</a>';
+		$parts[] = '<a href="' . esc_url( self::list_url( 0 ) ) . '">' . esc_html__( 'All pages', 'wiedenroth-technologies-blockforge' ) . '</a>';
 		$last    = count( $crumbs ) - 1;
 		foreach ( $crumbs as $i => $crumb ) {
 			$label = esc_html( $crumb['title'] );
@@ -308,7 +308,7 @@ class BlockForge_Pages_Fold {
 			)
 		);
 		echo ' — ';
-		esc_html_e( 'Nur diese Seite und ihr Inhalt. Pfeil öffnet den nächsten Ordner.', 'wiedenroth-technologies-blockforge' );
+		esc_html_e( 'Only this page and its content. Arrow opens the next folder.', 'wiedenroth-technologies-blockforge' );
 		echo '</p></div>';
 	}
 
@@ -364,8 +364,10 @@ class BlockForge_Pages_Fold {
 				'expanded'    => $folder > 0 ? array( $folder ) : array(),
 				'parentIds'   => $parents,
 				'childCounts' => self::$child_counts,
-				'expand'      => __( '„%s“ öffnen (nur diese Seite und Inhalt)', 'wiedenroth-technologies-blockforge' ),
-				'collapse'    => __( 'Unterseiten von „%s“ verbergen', 'wiedenroth-technologies-blockforge' ),
+				'expand'      => /* translators: %s: page title */
+				__( 'Open “%s” (this page and its content only)', 'wiedenroth-technologies-blockforge' ),
+				'collapse'    => /* translators: %s: page title */
+				__( 'Hide child pages of “%s”', 'wiedenroth-technologies-blockforge' ),
 			)
 		);
 	}
@@ -387,17 +389,17 @@ class BlockForge_Pages_Fold {
 			printf(
 				'<a class="button" href="%s">%s</a> ',
 				esc_url( self::list_url( $parent > 0 ? $parent : 0 ) ),
-				esc_html__( 'Eine Ebene höher', 'wiedenroth-technologies-blockforge' )
+				esc_html__( 'Up one level', 'wiedenroth-technologies-blockforge' )
 			);
 			printf(
 				'<a class="button" href="%s">%s</a>',
 				esc_url( self::list_url( 0 ) ),
-				esc_html__( 'Zur Übersicht', 'wiedenroth-technologies-blockforge' )
+				esc_html__( 'Back to overview', 'wiedenroth-technologies-blockforge' )
 			);
 		} else {
 			printf(
 				'<span class="wtbf-page-fold-hint">%s</span>',
-				esc_html__( 'Pfeil = Ordner öffnen', 'wiedenroth-technologies-blockforge' )
+				esc_html__( 'Arrow = open folder', 'wiedenroth-technologies-blockforge' )
 			);
 		}
 		echo '</div>';
@@ -419,11 +421,16 @@ class BlockForge_Pages_Fold {
 			wp_send_json_error( null, 403 );
 		}
 
-		$raw = isset( $_POST['expanded'] ) ? wp_unslash( $_POST['expanded'] ) : '';
-		if ( is_array( $raw ) ) {
-			$raw = implode( ',', $raw );
+		$raw = '';
+		if ( isset( $_POST['expanded'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized immediately below.
+			$expanded = wp_unslash( $_POST['expanded'] );
+			if ( is_array( $expanded ) ) {
+				$raw = implode( ',', array_map( 'sanitize_text_field', $expanded ) );
+			} elseif ( is_string( $expanded ) ) {
+				$raw = sanitize_text_field( trim( $expanded ) );
+			}
 		}
-		$raw = is_string( $raw ) ? trim( $raw ) : '';
 
 		$key = self::USER_OPTION_PREFIX . $post_type;
 

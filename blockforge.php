@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Wiedenroth Technologies BlockForge
- * Plugin URI:        https://wiedenroth.tech
- * Description:       Bausteine für Hinweise, Startbanner, Ansprechpersonen, Formulare, Downloads und Kennzahlen.
+ * Plugin Name:       BlockForge – Blocks, Forms and Image Optimization
+ * Plugin URI:        https://wiedenroth.tech/software/blockforge
+ * Description:       Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required.
  * Version:           1.16.3
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -33,7 +33,7 @@ define( 'BLOCKFORGE_OPTION_HIDDEN_CORE', 'wtbf_hidden_core_blocks' );
 define( 'BLOCKFORGE_OPTION_IMAGES', 'wtbf_image_optimizer' );
 define( 'BLOCKFORGE_OPTION_CONTENT', 'wtbf_content' );
 
-// Light-Dashboard: define( 'BLOCKFORGE_LIGHT', true ); in wp-config.php
+// Light dashboard: define( 'BLOCKFORGE_LIGHT', true ); in wp-config.php
 
 require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-wt-admin-ui.php';
 require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-blockforge-options.php';

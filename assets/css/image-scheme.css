@@ -56,13 +56,13 @@ html[data-theme="dark"] .wp-block-image.wtbf-scheme img.wtbf-scheme__light {
 
 .wp-block-gallery.is-cropped .wp-block-image.has-crop-anchor-top img,
 .wp-block-gallery.is-cropped .has-crop-anchor-top img,
-.ecg-guest-row .wp-block-image.has-crop-anchor-top img {
+.wtbf-guest-row .wp-block-image.has-crop-anchor-top img {
 	object-position: center top;
 }
 
 .wp-block-gallery.is-cropped .wp-block-image.has-crop-anchor-bottom img,
 .wp-block-gallery.is-cropped .has-crop-anchor-bottom img,
-.ecg-guest-row .wp-block-image.has-crop-anchor-bottom img {
+.wtbf-guest-row .wp-block-image.has-crop-anchor-bottom img {
 	object-position: center bottom;
 }
 
@@ -80,17 +80,17 @@ html[data-theme="dark"] .wp-block-image.wtbf-scheme img.wtbf-scheme__light {
 	text-align: right;
 }
 
-.wp-block-image.is-style-ecg-card.has-caption-align-center figcaption,
-.wp-block-image.is-style-ecg-card figcaption.has-text-align-center,
-.editor-styles-wrapper .wp-block-image.is-style-ecg-card.has-caption-align-center figcaption,
-.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-center .wp-block-image.is-style-ecg-card figcaption {
+.wp-block-image.is-style-wtbf-card.has-caption-align-center figcaption,
+.wp-block-image.is-style-wtbf-card figcaption.has-text-align-center,
+.editor-styles-wrapper .wp-block-image.is-style-wtbf-card.has-caption-align-center figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-center .wp-block-image.is-style-wtbf-card figcaption {
 	justify-content: center;
 }
 
-.wp-block-image.is-style-ecg-card.has-caption-align-right figcaption,
-.wp-block-image.is-style-ecg-card figcaption.has-text-align-right,
-.editor-styles-wrapper .wp-block-image.is-style-ecg-card.has-caption-align-right figcaption,
-.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-right .wp-block-image.is-style-ecg-card figcaption {
+.wp-block-image.is-style-wtbf-card.has-caption-align-right figcaption,
+.wp-block-image.is-style-wtbf-card figcaption.has-text-align-right,
+.editor-styles-wrapper .wp-block-image.is-style-wtbf-card.has-caption-align-right figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-right .wp-block-image.is-style-wtbf-card figcaption {
 	justify-content: flex-end;
 }
 

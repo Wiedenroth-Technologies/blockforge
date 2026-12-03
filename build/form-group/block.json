@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/form-group",
+  "title": "Form group",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "category",
+  "description": "Optional group of fields that can be shown or hidden together.",
+  "parent": [
+    "wt/form"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "customClassName": false,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "help": {
+      "type": "string",
+      "default": ""
+    },
+    "showWhenField": {
+      "type": "string",
+      "default": ""
+    },
+    "showWhenValue": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
+}

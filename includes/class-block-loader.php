@@ -64,12 +64,13 @@ class BlockForge_Block_Loader {
 			'wt-blockforge-editor',
 			'wtbfEditor',
 			array(
-				'enabled' => array_values(
+				'enabled'         => array_values(
 					array_keys(
 						array_filter( BlockForge_Options::enabled_blocks() )
 					)
 				),
 				'sentrygateForms' => class_exists( 'SentryGate_Form_Challenge' ) && SentryGate_Form_Challenge::is_enabled(),
+				'navMenus'        => self::editor_nav_menu_options(),
 			)
 		);
 
@@ -314,9 +315,9 @@ class BlockForge_Block_Loader {
 		}
 
 		$kickers = array(
-			'info'    => __( 'Hinweis', 'wiedenroth-technologies-blockforge' ),
-			'warning' => __( 'Warnung', 'wiedenroth-technologies-blockforge' ),
-			'success' => __( 'Erfolg', 'wiedenroth-technologies-blockforge' ),
+			'info'    => __( 'Notice', 'wiedenroth-technologies-blockforge' ),
+			'warning' => __( 'Warning', 'wiedenroth-technologies-blockforge' ),
+			'success' => __( 'Success', 'wiedenroth-technologies-blockforge' ),
 		);
 
 		$icon        = isset( $attributes['icon'] ) ? sanitize_html_class( (string) $attributes['icon'] ) : '';
@@ -432,7 +433,7 @@ class BlockForge_Block_Loader {
 				</div>
 				<?php if ( $is_carousel ) : ?>
 					<div class="feature-banner-nav">
-						<button type="button" class="feature-banner-btn" aria-label="<?php esc_attr_e( 'Vorheriges Banner', 'wiedenroth-technologies-blockforge' ); ?>">
+						<button type="button" class="feature-banner-btn" aria-label="<?php esc_attr_e( 'Previous banner', 'wiedenroth-technologies-blockforge' ); ?>">
 							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
@@ -443,11 +444,11 @@ class BlockForge_Block_Loader {
 									type="button"
 									class="news-banner-dot<?php echo 0 === $i ? ' is-active' : ''; ?>"
 									data-slide="<?php echo (int) $i; ?>"
-									aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Banner %d anzeigen', 'wiedenroth-technologies-blockforge' ), $i + 1 ) ); ?>"
+									aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Show banner %d', 'wiedenroth-technologies-blockforge' ), $i + 1 ) ); ?>"
 								></button>
 							<?php endfor; ?>
 						</div>
-						<button type="button" class="feature-banner-btn" aria-label="<?php esc_attr_e( 'Nächstes Banner', 'wiedenroth-technologies-blockforge' ); ?>">
+						<button type="button" class="feature-banner-btn" aria-label="<?php esc_attr_e( 'Next banner', 'wiedenroth-technologies-blockforge' ); ?>">
 							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
@@ -756,7 +757,7 @@ class BlockForge_Block_Loader {
 					<a href="<?php echo esc_url( $tel, array( 'tel' ) ); ?>"><?php echo esc_html( is_string( $phone_label ) ? $phone_label : $phone ); ?></a>
 				<?php endif; ?>
 				<?php if ( '' !== $profile_url ) : ?>
-					<a href="<?php echo esc_url( $profile_url ); ?>"><?php esc_html_e( 'Profil', 'wiedenroth-technologies-blockforge' ); ?></a>
+					<a href="<?php echo esc_url( $profile_url ); ?>"><?php esc_html_e( 'Profile', 'wiedenroth-technologies-blockforge' ); ?></a>
 				<?php endif; ?>
 			</address>
 		</article>
@@ -892,7 +893,7 @@ class BlockForge_Block_Loader {
 							<svg class="wtbf-downloads__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
 								<path fill="currentColor" d="M8 1.25a.75.75 0 0 1 .75.75v6.19l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 0 1 1.06-1.06l2.22 2.22V2A.75.75 0 0 1 8 1.25ZM2.75 11a.75.75 0 0 1 .75.75V13h9v-1.25a.75.75 0 0 1 1.5 0V13.5A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-1.75a.75.75 0 0 1 .75-.75Z" />
 							</svg>
-							<?php esc_html_e( 'Herunterladen', 'wiedenroth-technologies-blockforge' ); ?>
+							<?php esc_html_e( 'Download', 'wiedenroth-technologies-blockforge' ); ?>
 						</a>
 					</li>
 				<?php endforeach; ?>
@@ -951,17 +952,92 @@ class BlockForge_Block_Loader {
 	}
 
 	/**
-	 * Cards from a registered menu location.
+	 * Menu choices for the nav-cards block editor (locations + menus).
+	 *
+	 * @return array<int, array{label:string,value:string}>
+	 */
+	public static function editor_nav_menu_options(): array {
+		$options   = array(
+			array(
+				'label' => __( '— Select —', 'wiedenroth-technologies-blockforge' ),
+				'value' => '',
+			),
+		);
+		$locations = get_registered_nav_menus();
+		if ( is_array( $locations ) ) {
+			foreach ( $locations as $slug => $label ) {
+				$slug = sanitize_key( (string) $slug );
+				if ( '' === $slug ) {
+					continue;
+				}
+				$options[] = array(
+					'label' => sprintf(
+						/* translators: 1: menu location label, 2: location slug */
+						__( 'Location: %1$s (%2$s)', 'wiedenroth-technologies-blockforge' ),
+						(string) $label,
+						$slug
+					),
+					'value' => $slug,
+				);
+			}
+		}
+
+		$menus = wp_get_nav_menus();
+		if ( is_array( $menus ) ) {
+			foreach ( $menus as $menu ) {
+				if ( ! $menu instanceof WP_Term ) {
+					continue;
+				}
+				$options[] = array(
+					'label' => sprintf(
+						/* translators: %s: navigation menu name */
+						__( 'Menu: %s', 'wiedenroth-technologies-blockforge' ),
+						(string) $menu->name
+					),
+					'value' => 'menu_' . (int) $menu->term_id,
+				);
+			}
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Resolve a nav-cards location attribute to a menu term ID.
+	 *
+	 * Supports theme locations, menu_<id> values, and legacy location slugs
+	 * (including membergate_* when still registered).
+	 */
+	private function resolve_nav_menu_id( string $location ): int {
+		$location = sanitize_key( $location );
+		if ( '' === $location ) {
+			return 0;
+		}
+
+		if ( str_starts_with( $location, 'menu_' ) ) {
+			$menu_id = absint( substr( $location, 5 ) );
+			return $menu_id > 0 ? $menu_id : 0;
+		}
+
+		$locations = get_nav_menu_locations();
+		if ( isset( $locations[ $location ] ) ) {
+			return (int) $locations[ $location ];
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Cards from a registered menu location or a specific menu.
 	 *
 	 * @param array<string, mixed> $attributes Block attributes.
 	 */
 	public function render_nav_cards( array $attributes, string $content = '', $block = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-		$location     = isset( $attributes['location'] ) ? sanitize_key( (string) $attributes['location'] ) : 'membergate_member';
+		$location     = isset( $attributes['location'] ) ? sanitize_key( (string) $attributes['location'] ) : '';
 		$columns      = isset( $attributes['columns'] ) ? (int) $attributes['columns'] : 3;
 		$columns      = min( 4, max( 1, $columns ) );
 		$skip_current = ! isset( $attributes['skipCurrent'] ) || (bool) $attributes['skipCurrent'];
-		$locations    = get_nav_menu_locations();
-		$menu_id      = ( isset( $locations[ $location ] ) ) ? (int) $locations[ $location ] : 0;
+		$menu_id      = $this->resolve_nav_menu_id( $location );
 		$items        = $menu_id > 0 ? wp_get_nav_menu_items( $menu_id ) : false;
 		$items        = is_array( $items ) ? $items : array();
 		$items        = apply_filters( 'wp_nav_menu_objects', $items, (object) array() );
@@ -1008,7 +1084,7 @@ class BlockForge_Block_Loader {
 
 		ob_start();
 		?>
-		<nav <?php echo $wrap; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php esc_attr_e( 'Bereiche', 'wiedenroth-technologies-blockforge' ); ?>">
+		<nav <?php echo $wrap; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php esc_attr_e( 'Sections', 'wiedenroth-technologies-blockforge' ); ?>">
 			<ul class="wtbf-nav-cards__list">
 				<?php foreach ( $cards as $card ) : ?>
 					<li>
@@ -1356,7 +1432,7 @@ class BlockForge_Block_Loader {
 							<?php endif; ?>
 							<?php if ( $preview ) : ?>
 								<div class="wtbf-files__actions">
-									<a class="wtbf-files__button wtbf-files__open" href="<?php echo esc_url( $card['url'] ); ?>" data-file-title="<?php echo esc_attr( $card['label'] ); ?>"><?php esc_html_e( 'Öffnen', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<a class="wtbf-files__button wtbf-files__open" href="<?php echo esc_url( $card['url'] ); ?>" data-file-title="<?php echo esc_attr( $card['label'] ); ?>"><?php esc_html_e( 'Open', 'wiedenroth-technologies-blockforge' ); ?></a>
 									<a class="wtbf-files__button" href="<?php echo esc_url( $card['url'] ); ?>" download><?php esc_html_e( 'Download', 'wiedenroth-technologies-blockforge' ); ?></a>
 								</div>
 							<?php endif; ?>
@@ -1368,10 +1444,10 @@ class BlockForge_Block_Loader {
 			<dialog class="wtbf-files__dialog" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
 				<div class="wtbf-files__dialog-bar">
 					<p class="wtbf-files__dialog-title" id="<?php echo esc_attr( $title_id ); ?>"></p>
-					<a class="wtbf-files__dialog-link" href="#" download><?php esc_html_e( 'Herunterladen', 'wiedenroth-technologies-blockforge' ); ?></a>
-					<button type="button" class="wtbf-files__close"><?php esc_html_e( 'Schließen', 'wiedenroth-technologies-blockforge' ); ?></button>
+					<a class="wtbf-files__dialog-link" href="#" download><?php esc_html_e( 'Download', 'wiedenroth-technologies-blockforge' ); ?></a>
+					<button type="button" class="wtbf-files__close"><?php esc_html_e( 'Close', 'wiedenroth-technologies-blockforge' ); ?></button>
 				</div>
-				<iframe class="wtbf-files__frame" title="<?php esc_attr_e( 'Dateivorschau', 'wiedenroth-technologies-blockforge' ); ?>"></iframe>
+				<iframe class="wtbf-files__frame" title="<?php esc_attr_e( 'File preview', 'wiedenroth-technologies-blockforge' ); ?>"></iframe>
 			</dialog>
 			<?php endif; ?>
 		</div>
@@ -1469,8 +1545,9 @@ class BlockForge_Block_Loader {
 			$link = get_permalink();
 			return is_string( $link ) ? $link : '';
 		}
-		if ( get_query_var( 'membergate_account' ) ) {
-			return class_exists( 'MemberGate_Options' ) ? MemberGate_Options::account_url() : '';
+		// Optional membership-plugin account route when present on the same site.
+		if ( get_query_var( 'membergate_account' ) && class_exists( 'MemberGate_Options' ) && method_exists( 'MemberGate_Options', 'account_url' ) ) {
+			return (string) MemberGate_Options::account_url();
 		}
 
 		return '';
@@ -1505,31 +1582,31 @@ class BlockForge_Block_Loader {
 		}
 
 		$path = strtolower( (string) wp_parse_url( $url, PHP_URL_PATH ) );
-		if ( str_contains( $path, 'aktuelles' ) ) {
+		if ( str_contains( $path, 'news' ) || str_contains( $path, 'aktuelles' ) || str_contains( $path, 'blog' ) ) {
 			return 'news';
 		}
-		if ( str_contains( $path, 'rundmail' ) ) {
+		if ( str_contains( $path, 'mail' ) || str_contains( $path, 'newsletter' ) ) {
 			return 'mail';
 		}
-		if ( str_contains( $path, 'clubmagazin' ) || str_contains( $path, 't-o-m' ) ) {
+		if ( str_contains( $path, 'magazine' ) || str_contains( $path, 'magazin' ) || str_contains( $path, 'book' ) ) {
 			return 'book';
 		}
-		if ( str_contains( $path, 'protokolle' ) ) {
+		if ( str_contains( $path, 'file' ) || str_contains( $path, 'download' ) || str_contains( $path, 'protokoll' ) ) {
 			return 'file';
 		}
-		if ( str_contains( $path, 'mediathek' ) ) {
+		if ( str_contains( $path, 'media' ) || str_contains( $path, 'mediathek' ) || str_contains( $path, 'gallery' ) ) {
 			return 'archive';
 		}
-		if ( str_contains( $path, 'discount' ) ) {
+		if ( str_contains( $path, 'discount' ) || str_contains( $path, 'offer' ) ) {
 			return 'tag';
 		}
-		if ( str_contains( $path, 'konto' ) ) {
+		if ( str_contains( $path, 'account' ) || str_contains( $path, 'profile' ) || str_contains( $path, 'konto' ) ) {
 			return 'user';
 		}
-		if ( str_contains( $path, 'kommentare' ) ) {
+		if ( str_contains( $path, 'comment' ) || str_contains( $path, 'kommentar' ) ) {
 			return 'chat';
 		}
-		if ( preg_match( '#/meinecg/?$#', $path ) ) {
+		if ( preg_match( '#/(home|start)/?$#', $path ) ) {
 			return 'home';
 		}
 
@@ -1582,7 +1659,7 @@ class BlockForge_Block_Loader {
 		}
 
 		$ext = $file ? strtoupper( (string) pathinfo( $file, PATHINFO_EXTENSION ) ) : '';
-		return '' !== $ext ? $ext : __( 'Datei', 'wiedenroth-technologies-blockforge' );
+		return '' !== $ext ? $ext : __( 'File', 'wiedenroth-technologies-blockforge' );
 	}
 
 	/**

@@ -42,8 +42,8 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 	const placeholder = (
 		<span className="wtbf-editor-placeholder">
 			{ isPoster
-				? __( 'Poster über die Seitenleiste wählen.', 'wiedenroth-technologies-blockforge' )
-				: __( 'Foto über die Seitenleiste wählen.', 'wiedenroth-technologies-blockforge' ) }
+				? __( 'Select a poster in the sidebar.', 'wiedenroth-technologies-blockforge' )
+				: __( 'Select a photo in the sidebar.', 'wiedenroth-technologies-blockforge' ) }
 		</span>
 	);
 
@@ -76,25 +76,25 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
 						label={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }
 						value={ isPoster ? 'poster' : 'full' }
 						options={ [
 							{
-								label: __( 'Ankündigung — Poster im Verlauf', 'wiedenroth-technologies-blockforge' ),
+								label: __( 'Announcement — poster on gradient', 'wiedenroth-technologies-blockforge' ),
 								value: 'poster',
 							},
 							{
-								label: __( 'Volle Breite — Foto', 'wiedenroth-technologies-blockforge' ),
+								label: __( 'Full width — photo', 'wiedenroth-technologies-blockforge' ),
 								value: 'full',
 							},
 						] }
 						onChange={ ( value ) => setAttributes( { layout: value } ) }
 						help={
 							isPoster
-								? __( 'Poster bleibt in der Inhaltsbreite, der Farbverlauf geht über die volle Viewport-Breite.', 'wiedenroth-technologies-blockforge' )
-								: __( 'Das Foto füllt die Bannerhöhe über die volle Viewport-Breite.', 'wiedenroth-technologies-blockforge' )
+								? __( 'The poster stays within the content width, while the gradient spans the full viewport width.', 'wiedenroth-technologies-blockforge' )
+								: __( 'The photo fills the banner height across the full viewport width.', 'wiedenroth-technologies-blockforge' )
 						}
 					/>
 					<div className="wtbf-inspector-media">
@@ -106,23 +106,23 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								render={ ( { open } ) => (
 									<Button variant="secondary" onClick={ open }>
 										{ imageUrl
-											? __( 'Bild ersetzen', 'wiedenroth-technologies-blockforge' )
-											: __( 'Bild wählen', 'wiedenroth-technologies-blockforge' ) }
+											? __( 'Replace image', 'wiedenroth-technologies-blockforge' )
+											: __( 'Select image', 'wiedenroth-technologies-blockforge' ) }
 									</Button>
 								) }
 							/>
 						</MediaUploadCheck>
 						{ imageUrl ? (
 							<Button variant="link" onClick={ clearImage }>
-								{ __( 'Bild entfernen', 'wiedenroth-technologies-blockforge' ) }
+								{ __( 'Remove image', 'wiedenroth-technologies-blockforge' ) }
 							</Button>
 						) : null }
 					</div>
 					<TextControl
-						label={ __( 'Alternativtext', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Alt text', 'wiedenroth-technologies-blockforge' ) }
 						value={ imageAlt }
 						onChange={ ( value ) => setAttributes( { imageAlt: value } ) }
-						help={ __( 'Pflichtfeld, sobald ein Bild gesetzt ist.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Required when an image is set.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<LinkField
 						label={ __( 'Link', 'wiedenroth-technologies-blockforge' ) }
@@ -137,12 +137,12 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								onChange={ ( value ) => setAttributes( { tag: value } ) }
 							/>
 							<TextControl
-								label={ __( 'Kicker', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Eyebrow', 'wiedenroth-technologies-blockforge' ) }
 								value={ kicker }
 								onChange={ ( value ) => setAttributes( { kicker: value } ) }
 							/>
 							<TextControl
-								label={ __( 'Titel', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Title', 'wiedenroth-technologies-blockforge' ) }
 								value={ title }
 								onChange={ ( value ) => setAttributes( { title: value } ) }
 							/>
@@ -152,7 +152,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								onChange={ ( value ) => setAttributes( { text: value } ) }
 							/>
 							<TextControl
-								label={ __( 'Button-Text', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Button text', 'wiedenroth-technologies-blockforge' ) }
 								value={ cta }
 								onChange={ ( value ) => setAttributes( { cta: value } ) }
 							/>
@@ -166,7 +166,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					{ overlay }
 				</div>
 				{ imageUrl && ! imageAlt ? (
-					<p className="wtbf-editor-warning">{ __( 'Bitte einen Alternativtext für das Bild angeben.', 'wiedenroth-technologies-blockforge' ) }</p>
+					<p className="wtbf-editor-warning">{ __( 'Please enter alt text for the image.', 'wiedenroth-technologies-blockforge' ) }</p>
 				) : null }
 			</article>
 		</>

@@ -15,19 +15,19 @@ import { controllerOptionsFor, optionLines, parseShowValues } from '../form/shar
 
 const TYPE_OPTIONS = [
 	{ label: __( 'Text', 'wiedenroth-technologies-blockforge' ), value: 'text' },
-	{ label: __( 'E-Mail', 'wiedenroth-technologies-blockforge' ), value: 'email' },
-	{ label: __( 'Telefon', 'wiedenroth-technologies-blockforge' ), value: 'tel' },
+	{ label: __( 'Email', 'wiedenroth-technologies-blockforge' ), value: 'email' },
+	{ label: __( 'Phone', 'wiedenroth-technologies-blockforge' ), value: 'tel' },
 	{ label: __( 'URL', 'wiedenroth-technologies-blockforge' ), value: 'url' },
-	{ label: __( 'Zahl', 'wiedenroth-technologies-blockforge' ), value: 'number' },
-	{ label: __( 'Langer Text', 'wiedenroth-technologies-blockforge' ), value: 'textarea' },
-	{ label: __( 'Auswahl', 'wiedenroth-technologies-blockforge' ), value: 'select' },
+	{ label: __( 'Number', 'wiedenroth-technologies-blockforge' ), value: 'number' },
+	{ label: __( 'Long text', 'wiedenroth-technologies-blockforge' ), value: 'textarea' },
+	{ label: __( 'Selection', 'wiedenroth-technologies-blockforge' ), value: 'select' },
 	{ label: __( 'Checkbox', 'wiedenroth-technologies-blockforge' ), value: 'checkbox' },
-	{ label: __( 'Abschnittsüberschrift', 'wiedenroth-technologies-blockforge' ), value: 'heading' },
+	{ label: __( 'Section heading', 'wiedenroth-technologies-blockforge' ), value: 'heading' },
 ];
 
 const WIDTH_OPTIONS = [
-	{ label: __( 'Volle Breite', 'wiedenroth-technologies-blockforge' ), value: 'full' },
-	{ label: __( 'Halbe Breite', 'wiedenroth-technologies-blockforge' ), value: 'half' },
+	{ label: __( 'Full width', 'wiedenroth-technologies-blockforge' ), value: 'full' },
+	{ label: __( 'Half width', 'wiedenroth-technologies-blockforge' ), value: 'half' },
 ];
 
 function useSiblingFields( clientId ) {
@@ -122,50 +122,50 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Feld', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Field', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Typ', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Type', 'wiedenroth-technologies-blockforge' ) }
 						value={ type || 'text' }
 						options={ TYPE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { type: value } ) }
 					/>
 					<TextControl
-						label={ __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
 					/>
 					{ ! isCheckbox && ! isHeading ? (
 						<TextControl
-							label={ __( 'Platzhalter', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Placeholder', 'wiedenroth-technologies-blockforge' ) }
 							value={ placeholder || '' }
 							onChange={ ( value ) => setAttributes( { placeholder: value } ) }
 						/>
 					) : null }
 					<TextControl
-						label={ __( 'Hinweis', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Notice', 'wiedenroth-technologies-blockforge' ) }
 						value={ help || '' }
 						onChange={ ( value ) => setAttributes( { help: value } ) }
 					/>
 					{ isSelect ? <OptionsEditor value={ options || '' } onChange={ ( value ) => setAttributes( { options: value } ) } /> : null }
 					{ ! isHeading ? (
 						<ToggleControl
-							label={ __( 'Pflichtfeld', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Required field', 'wiedenroth-technologies-blockforge' ) }
 							checked={ !! required }
 							onChange={ ( value ) => setAttributes( { required: value } ) }
 						/>
 					) : null }
 					{ ! isHeading ? (
 						<SelectControl
-							label={ __( 'Breite', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Width', 'wiedenroth-technologies-blockforge' ) }
 							value={ width || 'full' }
 							options={ WIDTH_OPTIONS }
 							onChange={ ( value ) => setAttributes( { width: value } ) }
 						/>
 					) : null }
 				</PanelBody>
-				<PanelBody title={ __( 'Sichtbarkeit', 'wiedenroth-technologies-blockforge' ) } initialOpen={ isConditional }>
+				<PanelBody title={ __( 'Visibility', 'wiedenroth-technologies-blockforge' ) } initialOpen={ isConditional }>
 					<p className="wtbf-groups-help">
-						{ __( 'Optional. Für mehrere Felder lieber eine Formulargruppe nutzen.', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'Optional. Use a form group for multiple fields.', 'wiedenroth-technologies-blockforge' ) }
 					</p>
 					<VisibilityControls
 						showWhenField={ showWhenField }
@@ -178,21 +178,21 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				{ isConditional ? (
 					<p className="wtbf-form-field__condition">
-						{ __( 'Sichtbar bei', 'wiedenroth-technologies-blockforge' ) }{ ' ' }
+						{ __( 'Visible when', 'wiedenroth-technologies-blockforge' ) }{ ' ' }
 						<strong>{ controller?.label || showWhenField }</strong>
 						{ previewLabels.length ? `: ${ previewLabels.join( ', ' ) }` : null }
 					</p>
 				) : null }
 				{ isHeading ? (
 					<h3 className="wtbf-form-field__heading">
-						{ label || __( 'Abschnitt', 'wiedenroth-technologies-blockforge' ) }
+						{ label || __( 'Section', 'wiedenroth-technologies-blockforge' ) }
 					</h3>
 				) : null }
 				{ isCheckbox ? (
 					<label className="wtbf-form-field__check">
 						<input type="checkbox" disabled checked={ false } readOnly />
 						<span>
-							{ label || __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+							{ label || __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 							{ required ? <span className="wtbf-form-field__req" aria-hidden="true">*</span> : null }
 						</span>
 					</label>
@@ -200,7 +200,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ! isHeading && ! isCheckbox ? (
 					<>
 						<span className="wtbf-form-field__label">
-							{ label || __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+							{ label || __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 							{ required ? <span className="wtbf-form-field__req" aria-hidden="true">*</span> : null }
 						</span>
 						{ isTextarea ? (
@@ -208,7 +208,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						) : null }
 						{ isSelect ? (
 							<select className="wtbf-form-field__control" disabled>
-								<option>{ __( 'Bitte wählen', 'wiedenroth-technologies-blockforge' ) }</option>
+								<option>{ __( 'Select', 'wiedenroth-technologies-blockforge' ) }</option>
 								{ selectOptions.map( ( option ) => (
 									<option key={ option.value } value={ option.value }>
 										{ option.label }

@@ -14,7 +14,7 @@ function StatsAppender() {
 	return (
 		<ItemAppender
 			blockName="wt/stat-item"
-			label={ __( '+ Kennzahl hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+			label={ __( '+ Add statistic', 'wiedenroth-technologies-blockforge' ) }
 			attributes={ { value: '', label: '' } }
 		/>
 	);
@@ -39,13 +39,13 @@ export default function Edit( { attributes, setAttributes } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { surface: value } ) }
 					/>
 					<RangeControl
-						label={ __( 'Maximal pro Zeile', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Maximum per row', 'wiedenroth-technologies-blockforge' ) }
 						value={ columns }
 						min={ 1 }
 						max={ 6 }
@@ -56,7 +56,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								layout: statsLayout( next ),
 							} );
 						} }
-						help={ __( 'Auf schmalen Screens werden automatisch weniger Spalten genutzt.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Fewer columns are used automatically on narrow screens.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>

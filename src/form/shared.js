@@ -77,7 +77,7 @@ export function controllerOptionsFor( siblings, showWhenField ) {
 		return optionLines( controller.options );
 	}
 	if ( controller.type === 'checkbox' ) {
-		return [ { value: '1', label: __( 'Aktiviert (angekreuzt)', 'wiedenroth-technologies-blockforge' ) } ];
+		return [ { value: '1', label: __( 'Enabled (checked)', 'wiedenroth-technologies-blockforge' ) } ];
 	}
 	return [];
 }

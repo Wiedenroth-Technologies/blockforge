@@ -1,0 +1,2959 @@
+# Copyright (C) 2026 Wiedenroth Technologies GmbH
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BlockForge 1.16.3\n"
+"Report-Msgid-Bugs-To: https://wiedenroth.tech\n"
+"Last-Translator: Wiedenroth Technologies\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-04-03T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-04-03T00:00:00+00:00\n"
+"X-Generator: BlockForge i18n script\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: blockforge.php:3
+msgid "BlockForge – Blocks, Forms and Image Optimization"
+msgstr "BlockForge – Blocks, Forms and Image Optimization"
+
+#. Plugin URI of the plugin
+#: blockforge.php:4
+msgid "https://wiedenroth.tech/software/blockforge"
+msgstr "https://wiedenroth.tech/software/blockforge"
+
+#. Description of the plugin
+#: blockforge.php:5
+msgid "Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
+msgstr "Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
+
+#. Author of the plugin
+#: blockforge.php:9
+msgid "Wiedenroth Technologies GmbH"
+msgstr "Wiedenroth Technologies GmbH"
+
+#. Author URI of the plugin
+#: blockforge.php:10
+msgid "https://wiedenroth.tech"
+msgstr "https://wiedenroth.tech"
+
+#: includes/admin/class-blockforge-admin.php:60
+msgid "Blocks"
+msgstr "Bausteine"
+
+#: includes/admin/class-blockforge-admin.php:64
+#: includes/admin/views/tabs/core.php:30
+msgid "WordPress blocks"
+msgstr "WordPress-Bausteine"
+
+#: includes/admin/class-blockforge-admin.php:67
+#: includes/admin/views/tabs/content.php:99
+#: src/latest-posts/edit.js:217
+msgid "Content"
+msgstr "Inhalt"
+
+#: includes/admin/class-blockforge-admin.php:68
+#: includes/admin/views/tabs/comments.php:40
+#: includes/admin/views/tabs/comments.php:59
+#: includes/class-comments.php:786
+#: includes/class-comments.php:883
+#: includes/class-comments.php:893
+#: includes/class-comments.php:901
+#: includes/class-comments.php:1091
+#: includes/class-comments.php:1100
+#: src/link-cards/icons.js:24
+msgid "Comments"
+msgstr "Kommentare"
+
+#: includes/admin/class-blockforge-admin.php:69
+#: includes/admin/views/tabs/images.php:29
+msgid "Images"
+msgstr "Bilder"
+
+#: includes/admin/class-blockforge-admin.php:70
+#: includes/class-form-submissions.php:434
+#: src/form-field/edit.js:18
+#: src/link-cards/icons.js:18
+#: src/team-member/edit.js:205
+msgid "Email"
+msgstr "E-Mail"
+
+#: includes/admin/class-blockforge-admin.php:71
+#: includes/admin/class-blockforge-admin.php:92
+#: includes/admin/views/tabs/forms.php:25
+#: includes/class-form-submissions.php:159
+msgid "Forms"
+msgstr "Formulare"
+
+#: includes/admin/class-blockforge-admin.php:378
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/admin/class-blockforge-admin.php:407
+msgid "Legal notice"
+msgstr "Impressum"
+
+#: includes/admin/class-blockforge-admin.php:408
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: includes/admin/views/page.php:43
+msgid "Ready-made blocks for notices, banners, contacts, forms, downloads, and statistics."
+msgstr "Fertige Blöcke für Hinweise, Banner, Ansprechpersonen, Formulare, Downloads und Kennzahlen."
+
+#: includes/admin/views/page.php:52
+msgid "BlockForge sections"
+msgstr "BlockForge Bereiche"
+
+#: includes/admin/views/page.php:67
+msgid "Changes saved."
+msgstr "Änderungen gespeichert."
+
+#: includes/admin/views/page.php:81
+msgid "Section not found."
+msgstr "Bereich nicht gefunden."
+
+#: includes/admin/views/tabs/blocks.php:30
+msgid "Available blocks"
+msgstr "Diese Bausteine stehen bereit"
+
+#: includes/admin/views/tabs/blocks.php:31
+msgid "When editing a page, you can find them under “BlockForge.” All standard WordPress blocks remain available."
+msgstr "Beim Bearbeiten einer Seite findest du sie unter „BlockForge“. Alle gewohnten WordPress-Bausteine bleiben verfügbar."
+
+#: includes/admin/views/tabs/blocks.php:49
+msgid "Use block"
+msgstr "Baustein verwenden"
+
+#: includes/admin/views/tabs/blocks.php:64
+#: includes/admin/views/tabs/core.php:82
+msgid "Save blocks"
+msgstr "Bausteine speichern"
+
+#: includes/admin/views/tabs/comments.php:41
+msgid "Master toggle for discussions below posts. Pages remain comment-free."
+msgstr "Zentraler Schalter für Diskussionen unter Beiträgen. Seiten bleiben ohne Kommentare."
+
+#: includes/admin/views/tabs/comments.php:42
+msgid "Recommended: logged-in members only. Pair with your membership or login plugin if accounts are required."
+msgstr "Empfohlen: nur eingeloggte Mitglieder. Kombiniere das bei Bedarf mit deinem Mitglieder- oder Login-Plugin."
+
+#: includes/admin/views/tabs/comments.php:49
+#: includes/admin/views/tabs/comments.php:222
+#: includes/admin/views/tabs/images.php:39
+#: includes/admin/views/tabs/mail.php:52
+msgid "Setting"
+msgstr "Einstellung"
+
+#: includes/admin/views/tabs/comments.php:50
+#: includes/admin/views/tabs/comments.php:151
+#: includes/admin/views/tabs/comments.php:223
+#: includes/admin/views/tabs/content.php:54
+#: includes/admin/views/tabs/core.php:40
+#: includes/admin/views/tabs/images.php:40
+msgid "Status"
+msgstr "Status"
+
+#: includes/admin/views/tabs/comments.php:52
+#: includes/admin/views/tabs/comments.php:225
+#: includes/admin/views/tabs/images.php:42
+msgid "Control"
+msgstr "Steuerung"
+
+#: includes/admin/views/tabs/comments.php:60
+msgid "Off: comments and forms do not appear below any posts."
+msgstr "Aus: unter keinem Beitrag erscheinen Kommentare oder Formulare."
+
+#: includes/admin/views/tabs/comments.php:66
+#: includes/admin/views/tabs/comments.php:93
+#: includes/admin/views/tabs/comments.php:187
+#: includes/admin/views/tabs/comments.php:239
+#: includes/admin/views/tabs/comments.php:266
+#: includes/admin/views/tabs/content.php:72
+#: includes/admin/views/tabs/images.php:56
+#: includes/admin/views/tabs/images.php:83
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/admin/views/tabs/comments.php:66
+#: includes/admin/views/tabs/comments.php:93
+#: includes/admin/views/tabs/comments.php:187
+#: includes/admin/views/tabs/comments.php:239
+#: includes/admin/views/tabs/comments.php:266
+#: includes/admin/views/tabs/comments.php:332
+#: includes/admin/views/tabs/content.php:72
+#: includes/admin/views/tabs/images.php:56
+#: includes/admin/views/tabs/images.php:83
+msgid "Off"
+msgstr "Aus"
+
+#: includes/admin/views/tabs/comments.php:77
+msgid "Allow comments on the website"
+msgstr "Kommentare auf der Website erlauben"
+
+#: includes/admin/views/tabs/comments.php:86
+msgid "Members only"
+msgstr "Nur Mitglieder"
+
+#: includes/admin/views/tabs/comments.php:87
+msgid "This applies regardless of what guests may see below the post."
+msgstr "Unabhängig davon, was Gäste unter dem Beitrag sehen dürfen."
+
+#: includes/admin/views/tabs/comments.php:104
+msgid "Only logged-in users can comment"
+msgstr "Nur eingeloggte Nutzer dürfen schreiben"
+
+#: includes/admin/views/tabs/comments.php:117
+msgid "Guest visibility"
+msgstr "Sichtbarkeit für Gäste"
+
+#: includes/admin/views/tabs/comments.php:118
+msgid "Controls what logged-out visitors see below the post."
+msgstr "Steuert, was nicht eingeloggte Besucher unter dem Beitrag sehen."
+
+#: includes/admin/views/tabs/comments.php:142
+msgid "Content types"
+msgstr "Inhaltstypen"
+
+#: includes/admin/views/tabs/comments.php:143
+msgid "Specifies where comments are available. Saving enables comments on existing posts of these types."
+msgstr "Wo Kommentare möglich sind. Beim Speichern werden bestehende Beiträge dieser Typen freigeschaltet."
+
+#: includes/admin/views/tabs/comments.php:150
+#: src/form-field/edit.js:127
+msgid "Type"
+msgstr "Typ"
+
+#: includes/admin/views/tabs/comments.php:153
+#: includes/admin/views/tabs/content.php:56
+#: includes/admin/views/tabs/core.php:41
+msgid "Enable"
+msgstr "Aktivieren"
+
+#. translators: %s: post type slug
+#: includes/admin/views/tabs/comments.php:174
+#, php-format
+msgid "Post type: %s"
+msgstr "Inhaltstyp: %s"
+
+#: includes/admin/views/tabs/comments.php:214
+msgid "Behavior"
+msgstr "Verhalten"
+
+#: includes/admin/views/tabs/comments.php:215
+msgid "Moderation, replies, and automatic closing."
+msgstr "Moderation, Antworten und automatisches Schließen."
+
+#: includes/admin/views/tabs/comments.php:232
+msgid "Replies"
+msgstr "Antworten"
+
+#: includes/admin/views/tabs/comments.php:233
+#: includes/admin/views/tabs/comments.php:250
+msgid "Allow nested replies"
+msgstr "Verschachtelte Antworten erlauben"
+
+#: includes/admin/views/tabs/comments.php:259
+msgid "Approval"
+msgstr "Freigabe"
+
+#: includes/admin/views/tabs/comments.php:260
+msgid "Every comment requires editorial approval."
+msgstr "Jeder Kommentar wartet auf Freigabe durch die Redaktion."
+
+#: includes/admin/views/tabs/comments.php:277
+msgid "Review new comments before publishing"
+msgstr "Neue Kommentare vor Veröffentlichung prüfen"
+
+#: includes/admin/views/tabs/comments.php:286
+msgid "Close automatically"
+msgstr "Automatisch schließen"
+
+#: includes/admin/views/tabs/comments.php:287
+msgid "Days after publication. 0 = never close."
+msgstr "Tage nach Veröffentlichung. 0 = nie schließen."
+
+#. translators: %d: days
+#: includes/admin/views/tabs/comments.php:296
+#, php-format
+msgid "%d days"
+msgstr "%d Tage"
+
+#: includes/admin/views/tabs/comments.php:299
+msgid "Never"
+msgstr "Nie"
+
+#: includes/admin/views/tabs/comments.php:319
+msgid "Delete your comment"
+msgstr "Selbst löschen"
+
+#: includes/admin/views/tabs/comments.php:320
+msgid "Minutes for authors. 0 = off."
+msgstr "Minuten für Autoren. 0 = aus."
+
+#. translators: %d: minutes
+#: includes/admin/views/tabs/comments.php:329
+#, php-format
+msgid "%d minutes"
+msgstr "%d Minuten"
+
+#: includes/admin/views/tabs/comments.php:358
+msgid "Save comment settings"
+msgstr "Kommentar-Einstellungen speichern"
+
+#: includes/admin/views/tabs/content.php:53
+#: src/team-member/edit.js:262
+msgid "Function"
+msgstr "Funktion"
+
+#: includes/admin/views/tabs/content.php:100
+msgid "These features apply across the entire website, not just to BlockForge blocks. They make text, files, and tables clearer for editors and visitors."
+msgstr "Diese Funktionen gelten für die ganze Website – nicht nur für BlockForge-Bausteine. Sie machen Texte, Dateien und Tabellen für Redaktion und Besucher klarer."
+
+#: includes/admin/views/tabs/content.php:101
+msgid "The theme controls appearance. These settings cover required information, machine-readable data, and accessible tables."
+msgstr "Das Theme bleibt für Aussehen zuständig. Hier geht es um Pflichtangaben, maschinenlesbare Daten und bedienbare Tabellen."
+
+#: includes/admin/views/tabs/content.php:109
+msgid "Editorial team"
+msgstr "Redaktion"
+
+#: includes/admin/views/tabs/content.php:110
+msgid "Enhancements to the WordPress interface without replacing its lists with custom tables."
+msgstr "Hilfen in der WordPress-Oberfläche, ohne die Listen durch eigene Tabellen zu ersetzen."
+
+#: includes/admin/views/tabs/content.php:117
+msgid "Save content settings"
+msgstr "Inhalt-Einstellungen speichern"
+
+#: includes/admin/views/tabs/core.php:31
+msgid "Choose which included blocks appear when editing a page, including theme blocks and embeds such as YouTube. Without a custom design in theme.json, blocks are off by default. Hidden blocks remain on existing pages."
+msgstr "Lege fest, welche mitgelieferten Bausteine beim Bearbeiten einer Seite erscheinen – inklusive Theme-Blöcke und Einbettungen wie YouTube. Ohne eigenes Design in der theme.json sind Bausteine standardmäßig aus. Ausgeblendete Bausteine bleiben in vorhandenen Seiten erhalten."
+
+#: includes/admin/views/tabs/core.php:39
+msgid "Block"
+msgstr "Baustein"
+
+#: includes/admin/views/tabs/core.php:60
+msgid "Visible"
+msgstr "Sichtbar"
+
+#: includes/admin/views/tabs/core.php:60
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: includes/admin/views/tabs/core.php:70
+msgid "Show in editor"
+msgstr "Im Editor zeigen"
+
+#: includes/admin/views/tabs/forms.php:26
+msgid "Submissions from form blocks on the website. Notifications are still sent by email. Saved submissions are automatically deleted after one year unless marked as permanent."
+msgstr "Eingänge von Formular-Blöcken auf der Website. Benachrichtigungen gehen weiterhin per E-Mail raus. Gespeicherte Eingänge werden nach einem Jahr automatisch gelöscht (außer dauerhaft markierte)."
+
+#: includes/admin/views/tabs/forms.php:52
+msgid "Submission deleted."
+msgstr "Eingang gelöscht."
+
+#: includes/admin/views/tabs/forms.php:58
+msgid "This submission no longer exists."
+msgstr "Diesen Eingang gibt es nicht mehr."
+
+#: includes/admin/views/tabs/forms.php:63
+msgid "This submission does not belong to this section."
+msgstr "Dieser Eingang gehört nicht zu diesem Bereich."
+
+#: includes/admin/views/tabs/forms.php:66
+msgid "This submission is displayed in a separate section."
+msgstr "Dieser Eingang wird in einem eigenen Bereich angezeigt."
+
+#: includes/admin/views/tabs/forms.php:90
+#: includes/admin/views/tabs/forms.php:315
+#: includes/class-form-submissions.php:158
+#: includes/class-form-submissions.php:349
+msgid "Form submission"
+msgstr "Formulareingang"
+
+#: includes/admin/views/tabs/forms.php:104
+msgid "Information"
+msgstr "Angabe"
+
+#: includes/admin/views/tabs/forms.php:105
+#: includes/admin/views/tabs/forms.php:221
+#: includes/admin/views/tabs/mail.php:53
+msgid "Value"
+msgstr "Wert"
+
+#: includes/admin/views/tabs/forms.php:106
+#: includes/admin/views/tabs/forms.php:305
+msgid "Actions"
+msgstr "Aktionen"
+
+#: includes/admin/views/tabs/forms.php:112
+msgid "Form ID"
+msgstr "Formular-ID"
+
+#: includes/admin/views/tabs/forms.php:117
+msgid "Back to list"
+msgstr "Zur Liste"
+
+#: includes/admin/views/tabs/forms.php:118
+#: includes/class-comments.php:1015
+msgid "Delete"
+msgstr "Löschen"
+
+#: includes/admin/views/tabs/forms.php:124
+msgid "Subject"
+msgstr "Betreff"
+
+#: includes/admin/views/tabs/forms.php:131
+#: src/form/edit.js:97
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: includes/admin/views/tabs/forms.php:138
+msgid "Page"
+msgstr "Seite"
+
+#: includes/admin/views/tabs/forms.php:150
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: includes/admin/views/tabs/forms.php:151
+msgid "View"
+msgstr "Ansehen"
+
+#: includes/admin/views/tabs/forms.php:158
+msgid "Email sent"
+msgstr "E-Mail versendet"
+
+#: includes/admin/views/tabs/forms.php:161
+#: includes/admin/views/tabs/forms.php:343
+#: includes/class-form-submissions.php:374
+#: includes/class-form-submissions.php:458
+#: includes/class-form.php:783
+msgid "Yes"
+msgstr "Ja"
+
+#: includes/admin/views/tabs/forms.php:161
+#: includes/admin/views/tabs/forms.php:343
+#: includes/class-form-submissions.php:374
+#: includes/class-form-submissions.php:458
+#: includes/class-form.php:783
+msgid "No"
+msgstr "Nein"
+
+#: includes/admin/views/tabs/forms.php:167
+msgid "Retention"
+msgstr "Aufbewahrung"
+
+#: includes/admin/views/tabs/forms.php:169
+msgid "No automatic deletion"
+msgstr "Keine Auto-Löschung"
+
+#: includes/admin/views/tabs/forms.php:169
+msgid "Default: 1 year"
+msgstr "Standard: 1 Jahr"
+
+#: includes/admin/views/tabs/forms.php:173
+msgid "Permanent"
+msgstr "Dauerhaft"
+
+#: includes/admin/views/tabs/forms.php:173
+msgid "Default"
+msgstr "Standard"
+
+#: includes/admin/views/tabs/forms.php:180
+msgid "IP"
+msgstr "IP"
+
+#: includes/admin/views/tabs/forms.php:212
+msgid "Fields"
+msgstr "Felder"
+
+#: includes/admin/views/tabs/forms.php:215
+msgid "No fields saved."
+msgstr "Keine Felder gespeichert."
+
+#: includes/admin/views/tabs/forms.php:220
+#: src/form-field/edit.js:125
+#: src/form-field/index.js:11
+msgid "Field"
+msgstr "Feld"
+
+#: includes/admin/views/tabs/forms.php:293
+msgid "No form submissions yet."
+msgstr "Noch keine Formulareingänge."
+
+#: includes/admin/views/tabs/forms.php:294
+msgid "Submissions appear here when visitors submit forms."
+msgstr "Sobald Besucher Formulare absenden, erscheinen die Eingänge hier."
+
+#: includes/admin/views/tabs/forms.php:302
+#: includes/class-form-submissions.php:432
+msgid "Submission"
+msgstr "Eingang"
+
+#: includes/admin/views/tabs/forms.php:303
+#: includes/class-form-submissions.php:435
+msgid "Sent"
+msgstr "Versendet"
+
+#: includes/admin/views/tabs/forms.php:304
+#: includes/class-form-submissions.php:436
+msgid "Date"
+msgstr "Datum"
+
+#: includes/admin/views/tabs/forms.php:352
+#: includes/class-block-loader.php:1435
+#: src/file-card/edit.js:133
+msgid "Open"
+msgstr "Öffnen"
+
+#: includes/admin/views/tabs/images.php:30
+msgid "Uploaded images are resized and delivered at the appropriate width as WebP or AVIF, similar to image optimization in Next.js."
+msgstr "Hochgeladene Bilder werden verkleinert und auf der Website in der passenden Breite sowie als WebP oder AVIF ausgeliefert – vergleichbar mit der Image-Optimierung in Next.js."
+
+#: includes/admin/views/tabs/images.php:31
+msgid "SVG files, animated GIFs, and files outside the Media Library remain unchanged."
+msgstr "SVG, animierte GIFs und Dateien außerhalb der Mediathek bleiben unverändert."
+
+#: includes/admin/views/tabs/images.php:49
+msgid "Optimization"
+msgstr "Optimierung"
+
+#: includes/admin/views/tabs/images.php:50
+msgid "Oversized images are resized and compressed during upload."
+msgstr "Beim Hochladen werden zu große Bilder verkleinert und komprimiert."
+
+#: includes/admin/views/tabs/images.php:67
+msgid "Optimize uploads and delivery"
+msgstr "Uploads und Auslieferung optimieren"
+
+#: includes/admin/views/tabs/images.php:76
+msgid "Modern formats"
+msgstr "Moderne Formate"
+
+#: includes/admin/views/tabs/images.php:77
+msgid "WebP and AVIF. Transparent PNG and WebP images remain unchanged."
+msgstr "WebP und AVIF. PNG/WebP mit Transparenz bleiben unverändert."
+
+#: includes/admin/views/tabs/images.php:94
+msgid "Use WebP and AVIF"
+msgstr "WebP und AVIF verwenden"
+
+#: includes/admin/views/tabs/images.php:103
+msgid "Quality"
+msgstr "Qualität"
+
+#: includes/admin/views/tabs/images.php:104
+msgid "1–100. 75 is the Next.js default."
+msgstr "1–100. 75 entspricht dem Next.js-Standard."
+
+#: includes/admin/views/tabs/images.php:124
+msgid "Maximum edge length"
+msgstr "Maximale Kantenlänge"
+
+#: includes/admin/views/tabs/images.php:125
+msgid "Pixels. Larger uploads are resized (default: 2560)."
+msgstr "Pixel. Größere Uploads werden heruntergerechnet (Standard 2560)."
+
+#: includes/admin/views/tabs/images.php:151
+msgid "Save image settings"
+msgstr "Bild-Einstellungen speichern"
+
+#: includes/admin/views/tabs/mail.php:21
+msgid "Email settings saved."
+msgstr "Die E-Mail-Einstellungen sind gespeichert."
+
+#: includes/admin/views/tabs/mail.php:23
+msgid "Settings saved. The test email is being sent to the administrator address."
+msgstr "Einstellungen gespeichert. Die Testmail ist an die Administrator-Adresse unterwegs."
+
+#: includes/admin/views/tabs/mail.php:25
+msgid "Settings saved, but the test email could not be sent. Check the host, port, and login details."
+msgstr "Einstellungen gespeichert, aber die Testmail konnte nicht gesendet werden. Host, Port und Anmeldung prüfen."
+
+#: includes/admin/views/tabs/mail.php:44
+msgid "Delivery method"
+msgstr "Versandweg"
+
+#: includes/admin/views/tabs/mail.php:45
+msgid "Applies to the entire website, including forms and the newsletter. WordPress uses the server’s PHP mailer. SMTP sends through a mail server."
+msgstr "Gilt für die ganze Website, auch für Formulare und den Newsletter. WordPress nutzt den PHP-Mailer des Servers. SMTP schickt über einen Mailserver."
+
+#: includes/admin/views/tabs/mail.php:59
+msgid "Path"
+msgstr "Weg"
+
+#: includes/admin/views/tabs/mail.php:64
+msgid "WordPress default"
+msgstr "WordPress-Standard"
+
+#: includes/admin/views/tabs/mail.php:69
+msgid "SMTP"
+msgstr "SMTP"
+
+#: includes/admin/views/tabs/mail.php:75
+msgid "SMTP host"
+msgstr "SMTP-Host"
+
+#: includes/admin/views/tabs/mail.php:76
+msgid "For example, smtp.example.com."
+msgstr "Zum Beispiel smtp.example.com."
+
+#: includes/admin/views/tabs/mail.php:84
+msgid "Port"
+msgstr "Port"
+
+#: includes/admin/views/tabs/mail.php:85
+msgid "Common values: 465 or 587."
+msgstr "Üblich: 465 oder 587."
+
+#: includes/admin/views/tabs/mail.php:93
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#: includes/admin/views/tabs/mail.php:94
+msgid "In Automatic mode, the port determines the protocol (465 SSL, 587 TLS)."
+msgstr "Bei Automatisch entscheidet der Port (465 SSL, 587 TLS)."
+
+#: includes/admin/views/tabs/mail.php:98
+msgid "Automatic (SSL, otherwise TLS)"
+msgstr "Automatisch (SSL, sonst TLS)"
+
+#: includes/admin/views/tabs/mail.php:99
+msgid "SSL"
+msgstr "SSL"
+
+#: includes/admin/views/tabs/mail.php:100
+msgid "TLS"
+msgstr "TLS"
+
+#: includes/admin/views/tabs/mail.php:101
+#: src/cta-banner/edit.js:8
+#: src/stat-item/edit.js:6
+msgid "None"
+msgstr "Keine"
+
+#: includes/admin/views/tabs/mail.php:107
+msgid "Username"
+msgstr "Benutzername"
+
+#: includes/admin/views/tabs/mail.php:108
+msgid "Leave blank if the server does not require a login."
+msgstr "Leer lassen, wenn der Server keine Anmeldung verlangt."
+
+#: includes/admin/views/tabs/mail.php:116
+msgid "Password"
+msgstr "Passwort"
+
+#: includes/admin/views/tabs/mail.php:119
+msgid "Saved. Enter a new value to change it."
+msgstr "Gespeichert, zum Ändern neu eintragen"
+
+#: includes/admin/views/tabs/mail.php:124
+msgid "From name"
+msgstr "Absendername"
+
+#: includes/admin/views/tabs/mail.php:125
+msgid "Leave blank to use the WordPress default."
+msgstr "Leer lassen übernimmt den WordPress-Standard."
+
+#: includes/admin/views/tabs/mail.php:133
+msgid "From address"
+msgstr "Absenderadresse"
+
+#: includes/admin/views/tabs/mail.php:134
+msgid "Leave blank to use the WordPress address."
+msgstr "Leer lassen übernimmt die WordPress-Adresse."
+
+#: includes/admin/views/tabs/mail.php:146
+msgid "Send test email"
+msgstr "Testmail senden"
+
+#: includes/admin/views/tabs/mail.php:154
+msgid "Save email settings"
+msgstr "E-Mail-Einstellungen speichern"
+
+#: includes/class-block-loader.php:31
+#: assets/js/content-editor.js:187
+msgid "BlockForge"
+msgstr "BlockForge"
+
+#: includes/class-block-loader.php:318
+#: src/cta-banner/edit.js:18
+#: src/form-field/edit.js:145
+#: src/form-group/edit.js:113
+msgid "Notice"
+msgstr "Hinweis"
+
+#: includes/class-block-loader.php:319
+#: src/cta-banner/edit.js:11
+#: src/cta-banner/edit.js:19
+#: src/cta-banner/edit.js:45
+msgid "Warning"
+msgstr "Warnung"
+
+#: includes/class-block-loader.php:320
+#: src/cta-banner/edit.js:20
+#: src/cta-banner/edit.js:46
+#: src/form/edit.js:140
+msgid "Success"
+msgstr "Erfolg"
+
+#: includes/class-block-loader.php:381
+#: src/hero-banner/edit.js:28
+msgid "Highlight"
+msgstr "Highlight"
+
+#: includes/class-block-loader.php:436
+msgid "Previous banner"
+msgstr "Vorheriges Banner"
+
+#. translators: %d: slide number
+#: includes/class-block-loader.php:447
+#, php-format
+msgid "Show banner %d"
+msgstr "Banner %d anzeigen"
+
+#: includes/class-block-loader.php:451
+msgid "Next banner"
+msgstr "Nächstes Banner"
+
+#: includes/class-block-loader.php:760
+#: includes/class-comments.php:683
+#: src/team-member/edit.js:271
+msgid "Profile"
+msgstr "Profil"
+
+#: includes/class-block-loader.php:896
+#: includes/class-block-loader.php:1436
+#: includes/class-block-loader.php:1447
+#: src/download-item/edit.js:110
+#: src/download-item/index.js:11
+#: src/file-card/edit.js:134
+msgid "Download"
+msgstr "Herunterladen"
+
+#: includes/class-block-loader.php:962
+#: src/nav-cards/edit.js:14
+msgid "— Select —"
+msgstr "— Auswählen —"
+
+#. translators: 1: menu location label, 2: location slug
+#: includes/class-block-loader.php:976
+#, php-format
+msgid "Location: %1$s (%2$s)"
+msgstr "Position: %1$s (%2$s)"
+
+#. translators: %s: navigation menu name
+#: includes/class-block-loader.php:994
+#, php-format
+msgid "Menu: %s"
+msgstr "Menü: %s"
+
+#: includes/class-block-loader.php:1087
+msgid "Sections"
+msgstr "Bereiche"
+
+#: includes/class-block-loader.php:1285
+msgid "Links"
+msgstr "Links"
+
+#: includes/class-block-loader.php:1419
+msgid "PDF"
+msgstr "PDF"
+
+#: includes/class-block-loader.php:1448
+#: src/link-field.js:101
+msgid "Close"
+msgstr "Schließen"
+
+#: includes/class-block-loader.php:1450
+msgid "File preview"
+msgstr "Dateivorschau"
+
+#: includes/class-block-loader.php:1662
+#: src/download-item/edit.js:72
+#: src/file-card/edit.js:58
+#: src/file-card/index.js:11
+#: src/link-cards/icons.js:20
+msgid "File"
+msgstr "Datei"
+
+#: includes/class-blockforge-options.php:62
+msgid "Notice banner"
+msgstr "Hinweisbanner"
+
+#: includes/class-blockforge-options.php:63
+msgid "Prominently highlight important notices, deadlines, or calls to action."
+msgstr "Wichtige Meldungen, Fristen oder Aufrufe deutlich hervorheben."
+
+#: includes/class-blockforge-options.php:68
+msgid "Hero banner"
+msgstr "Startbanner"
+
+#: includes/class-blockforge-options.php:69
+msgid "Full-width photo banner or announcement with a poster over a gradient."
+msgstr "Vollflächiges Fotobanner oder Ankündigung mit Poster im Verlauf."
+
+#: includes/class-blockforge-options.php:74
+msgid "Contact person"
+msgstr "Ansprechpartner"
+
+#: includes/class-blockforge-options.php:75
+msgid "Show a person with up to three photos, their role, and contact details."
+msgstr "Eine Person mit bis zu drei Fotos, Aufgabe und Kontaktdaten zeigen."
+
+#: includes/class-blockforge-options.php:80
+msgid "Accordion"
+msgstr "Akkordeon"
+
+#: includes/class-blockforge-options.php:81
+msgid "Expandable content, such as frequently asked questions."
+msgstr "Inhalte zum Aufklappen, zum Beispiel häufige Fragen."
+
+#: includes/class-blockforge-options.php:86
+msgid "Downloads"
+msgstr "Downloads"
+
+#: includes/class-blockforge-options.php:87
+msgid "Downloadable files with the type and size in the text. Each file is a separate block that can be sorted."
+msgstr "Dateien zum Herunterladen, mit Typ und Größe im Text. Jede Datei ist ein eigener Block und lässt sich sortieren."
+
+#: includes/class-blockforge-options.php:92
+msgid "Menu cards"
+msgstr "Menükarten"
+
+#: includes/class-blockforge-options.php:93
+msgid "Links from a WordPress menu displayed as cards with icons. The menu remains editable under Appearance → Menus."
+msgstr "Links aus einem WordPress-Menü als Karten mit Icons. Das Menü bleibt unter Design → Menüs editierbar."
+
+#: includes/class-blockforge-options.php:98
+msgid "Page navigation"
+msgstr "Seiten-Navigation"
+
+#: includes/class-blockforge-options.php:99
+msgid "Main page and child pages as compact navigation, such as regional meetings."
+msgstr "Hauptseite und Unterseiten als kompakte Navigation, zum Beispiel Regionaltreffen."
+
+#: includes/class-blockforge-options.php:104
+msgid "Link cards"
+msgstr "Link Cards"
+
+#: includes/class-blockforge-options.php:105
+msgid "Cards with an icon, heading, text, and link. The number of columns can be set in the block."
+msgstr "Karten mit Icon, Überschrift, Text und Link. Spaltenzahl im Block einstellbar."
+
+#: includes/class-blockforge-options.php:110
+msgid "File cards"
+msgstr "Dateikarten"
+
+#: includes/class-blockforge-options.php:111
+msgid "Files displayed as cards with a cover, open link, and download. Each file is a separate block."
+msgstr "Dateien als Karten mit Cover, Öffnen und Download. Jede Datei ist ein eigener Block."
+
+#: includes/class-blockforge-options.php:116
+#: includes/class-latest-posts.php:612
+#: src/latest-posts/edit.js:213
+#: src/latest-posts/index.js:8
+#: src/latest-posts/index.js:11
+msgid "Latest posts"
+msgstr "Letzte Beiträge"
+
+#: includes/class-blockforge-options.php:117
+msgid "Latest posts as Classic cards, Light cards, compact items, or articles."
+msgstr "Neueste Beiträge als Karte Classic, Karte Light, kompakt oder Artikel."
+
+#: includes/class-blockforge-options.php:122
+msgid "Statistics"
+msgstr "Statistik"
+
+#: includes/class-blockforge-options.php:123
+msgid "Clearly display key figures, such as member counts."
+msgstr "Wichtige Zahlen übersichtlich darstellen, zum Beispiel Mitgliederzahlen."
+
+#: includes/class-blockforge-options.php:128
+#: includes/class-form-submissions.php:343
+#: includes/class-form-submissions.php:433
+#: src/form/index.js:12
+msgid "Form"
+msgstr "Formular"
+
+#: includes/class-blockforge-options.php:129
+msgid "Build forms with custom fields. Messages are sent by email."
+msgstr "Formulare mit eigenen Feldern bauen. Nachrichten gehen per E-Mail raus."
+
+#: includes/class-blockforge-options.php:196
+msgid "File links"
+msgstr "Dateilinks"
+
+#: includes/class-blockforge-options.php:197
+msgid "Show type and size in link text"
+msgstr "Typ und Größe im Linktext zeigen"
+
+#: includes/class-blockforge-options.php:198
+msgid "PDF, Word, and other file links include a visible label such as “PDF, 2.3 MB” everywhere, not only in the downloads list."
+msgstr "PDF-, Word- und andere Dateilinks erhalten überall einen sichtbaren Zusatz wie „PDF, 2,3 MB“ – nicht nur in der Downloads-Liste."
+
+#: includes/class-blockforge-options.php:201
+msgid "External links"
+msgstr "Externe Links"
+
+#: includes/class-blockforge-options.php:202
+msgid "Announce destination and new tab"
+msgstr "Ziel und neuen Tab ansagen"
+
+#: includes/class-blockforge-options.php:203
+msgid "Links to other websites and links that open in a new tab include a notice for people who cannot see the link. No new windows are forced."
+msgstr "Links auf andere Websites und Links mit „neuer Tab“ bekommen einen Hinweis für alle, die den Link nicht sehen können. Es werden keine neuen Fenster erzwungen."
+
+#: includes/class-blockforge-options.php:206
+#: src/hero-slide/edit.js:122
+#: src/team-member/edit.js:179
+msgid "Alt text"
+msgstr "Alternativtexte"
+
+#: includes/class-blockforge-options.php:207
+msgid "Warn about missing image alt text in the editor"
+msgstr "Im Editor auf leere Bildtexte hinweisen"
+
+#: includes/class-blockforge-options.php:208
+msgid "Images without alt text are flagged in the sidebar. You can leave it blank for decorative images."
+msgstr "Bilder ohne Alternativtext werden in der Seitenleiste gemeldet. Leer lassen bleibt erlaubt, wenn ein Bild nur Schmuck ist."
+
+#: includes/class-blockforge-options.php:211
+msgid "Structured data"
+msgstr "Strukturdaten"
+
+#: includes/class-blockforge-options.php:212
+msgid "Add structured data for organizations, FAQs, and people"
+msgstr "Organisation, FAQ und Personen auszeichnen"
+
+#: includes/class-blockforge-options.php:213
+msgid "Search engines receive machine-readable information about the website, accordion questions, and contacts. No additional SEO plugin is required."
+msgstr "Suchmaschinen erhalten maschinenlesbare Angaben zur Website, zu Akkordeon-Fragen und zu Ansprechpartnern. Kein zusätzliches SEO-Plugin nötig."
+
+#: includes/class-blockforge-options.php:216
+msgid "Review date and validity"
+msgstr "Stand und Gültigkeit"
+
+#: includes/class-blockforge-options.php:217
+msgid "Show review and expiration dates"
+msgstr "Prüfdatum und „gültig bis“ anzeigen"
+
+#: includes/class-blockforge-options.php:218
+msgid "In the editor, pages can have a review date and an expiration date. Both appear at the end of the content, and expired pages are marked."
+msgstr "Im Editor können Seiten ein Prüfdatum und ein Ablaufdatum bekommen. Beides erscheint am Ende des Inhalts; abgelaufene Seiten werden gekennzeichnet."
+
+#: includes/class-blockforge-options.php:221
+msgid "Tables"
+msgstr "Tabellen"
+
+#: includes/class-blockforge-options.php:222
+msgid "Allow horizontal scrolling on mobile"
+msgstr "Auf dem Handy seitlich scrollbar machen"
+
+#: includes/class-blockforge-options.php:223
+msgid "WordPress tables are placed in a horizontally scrollable container so columns remain accessible on narrow screens."
+msgstr "WordPress-Tabellen werden in einen verschiebbaren Rahmen gelegt, damit Spalten auf schmalen Screens erreichbar bleiben."
+
+#: includes/class-blockforge-options.php:236
+msgid "Page list"
+msgstr "Seitenliste"
+
+#: includes/class-blockforge-options.php:237
+msgid "Collapse child pages in the table"
+msgstr "Unterseiten in der Tabelle einklappen"
+
+#: includes/class-blockforge-options.php:238
+msgid "The standard WordPress table remains under Pages. Collapsed child pages do not count toward pagination, so each page shows the number of visible rows set under Screen Options. Expanding or collapsing reloads the list. Searches and other sorting use the standard flat list."
+msgstr "Unter Seiten bleibt die WordPress-Tabelle. Eingeklappte Unterseiten zählen nicht für die Blätterung — eine Seite zeigt so viele sichtbare Zeilen wie unter „Ansicht anpassen“. Auf- und Zuklappen lädt die Liste neu. Bei einer Suche oder anderer Sortierung bleibt die normale flache Liste."
+
+#. translators: %s: provider name, e.g. YouTube
+#: includes/class-blockforge-options.php:355
+#, php-format
+msgid "%s embed"
+msgstr "%s-Einbettung"
+
+#: includes/class-blockforge-options.php:363
+msgid "Embed Amazon Kindle content."
+msgstr "Amazon-Kindle-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:364
+msgid "Embed an Animoto video."
+msgstr "Ein Animoto-Video einbetten."
+
+#: includes/class-blockforge-options.php:365
+msgid "Embed a Bluesky post."
+msgstr "Einen Bluesky-Beitrag einbetten."
+
+#: includes/class-blockforge-options.php:366
+msgid "Embed Cloudup content."
+msgstr "Cloudup-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:367
+msgid "Embed CollegeHumor content."
+msgstr "CollegeHumor-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:368
+msgid "Embed Crowdsignal content."
+msgstr "Crowdsignal-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:369
+msgid "Embed a Dailymotion video."
+msgstr "Ein Dailymotion-Video einbetten."
+
+#: includes/class-blockforge-options.php:370
+msgid "Embed a Facebook post."
+msgstr "Einen Facebook-Beitrag einbetten."
+
+#: includes/class-blockforge-options.php:371
+msgid "Embed Flickr content."
+msgstr "Flickr-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:372
+msgid "Embed Imgur content."
+msgstr "Imgur-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:373
+msgid "Embed an Instagram post."
+msgstr "Einen Instagram-Beitrag einbetten."
+
+#: includes/class-blockforge-options.php:374
+msgid "Embed Issuu content."
+msgstr "Issuu-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:375
+msgid "Embed Kickstarter content."
+msgstr "Kickstarter-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:376
+msgid "Embed Mixcloud content."
+msgstr "Mixcloud-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:377
+msgid "Embed Pinterest pins, boards, and profiles."
+msgstr "Pinterest-Pins, -Boards und -Profile einbetten."
+
+#: includes/class-blockforge-options.php:378
+msgid "Embed a Pocket Casts player."
+msgstr "Einen Pocket-Casts-Player einbetten."
+
+#: includes/class-blockforge-options.php:379
+msgid "Embed a Reddit thread."
+msgstr "Einen Reddit-Thread einbetten."
+
+#: includes/class-blockforge-options.php:380
+msgid "Embed ReverbNation content."
+msgstr "ReverbNation-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:381
+msgid "Embed Scribd content."
+msgstr "Scribd-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:382
+msgid "Embed SmugMug content."
+msgstr "SmugMug-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:383
+msgid "Embed SoundCloud content."
+msgstr "SoundCloud-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:384
+msgid "Embed Speaker Deck content."
+msgstr "Speaker-Deck-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:385
+msgid "Embed Spotify content."
+msgstr "Spotify-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:386
+msgid "Embed a TED video."
+msgstr "Ein TED-Video einbetten."
+
+#: includes/class-blockforge-options.php:387
+msgid "Embed a TikTok video."
+msgstr "Ein TikTok-Video einbetten."
+
+#: includes/class-blockforge-options.php:388
+msgid "Embed a Tumblr post."
+msgstr "Einen Tumblr-Beitrag einbetten."
+
+#: includes/class-blockforge-options.php:389
+msgid "Embed a post from X."
+msgstr "Einen Beitrag von X einbetten."
+
+#: includes/class-blockforge-options.php:390
+msgid "Embed a VideoPress video."
+msgstr "Ein VideoPress-Video einbetten."
+
+#: includes/class-blockforge-options.php:391
+msgid "Embed a Vimeo video."
+msgstr "Ein Vimeo-Video einbetten."
+
+#: includes/class-blockforge-options.php:392
+msgid "Embed Wolfram Notebook content."
+msgstr "Wolfram-Notebook-Inhalte einbetten."
+
+#: includes/class-blockforge-options.php:393
+msgid "Embed a WordPress post."
+msgstr "Einen WordPress-Beitrag einbetten."
+
+#: includes/class-blockforge-options.php:394
+msgid "Embed a WordPress.tv video."
+msgstr "Ein WordPress.tv-Video einbetten."
+
+#: includes/class-blockforge-options.php:395
+msgid "Embed a YouTube video."
+msgstr "Ein YouTube-Video einbetten."
+
+#: includes/class-blockforge-options.php:458
+msgid "Categories"
+msgstr "Kategorien"
+
+#: includes/class-blockforge-options.php:459
+msgid "Show the post’s assigned categories."
+msgstr "Zugewiesene Kategorien des Beitrags anzeigen."
+
+#: includes/class-blockforge-options.php:463
+msgid "Tags"
+msgstr "Schlagwörter"
+
+#: includes/class-blockforge-options.php:464
+msgid "Show the post’s assigned tags."
+msgstr "Zugewiesene Schlagwörter des Beitrags anzeigen."
+
+#: includes/class-blockforge-options.php:473
+msgid "Row"
+msgstr "Zeile"
+
+#: includes/class-blockforge-options.php:474
+msgid "Arrange blocks next to each other."
+msgstr "Blöcke nebeneinander anordnen."
+
+#: includes/class-blockforge-options.php:478
+msgid "Stack"
+msgstr "Stapel"
+
+#: includes/class-blockforge-options.php:479
+msgid "Arrange blocks vertically."
+msgstr "Blöcke untereinander anordnen."
+
+#: includes/class-blockforge-options.php:483
+msgid "Grid"
+msgstr "Raster"
+
+#: includes/class-blockforge-options.php:484
+msgid "Arrange blocks in a grid."
+msgstr "Blöcke in einem Raster anordnen."
+
+#: includes/class-blockforge-options.php:490
+msgid "Publication date"
+msgstr "Veröffentlichungsdatum"
+
+#: includes/class-blockforge-options.php:491
+msgid "Show the publication date of the post."
+msgstr "Das Veröffentlichungsdatum des Beitrags anzeigen."
+
+#: includes/class-blockforge-options.php:495
+msgid "Modified date"
+msgstr "Änderungsdatum"
+
+#: includes/class-blockforge-options.php:496
+msgid "Show the last modified date."
+msgstr "Das Datum der letzten Änderung anzeigen."
+
+#: includes/class-blockforge-options.php:502
+msgid "Archive title"
+msgstr "Archivtitel"
+
+#: includes/class-blockforge-options.php:503
+msgid "Show the title of the current archive."
+msgstr "Den Titel des aktuellen Archivs anzeigen."
+
+#: includes/class-blockforge-options.php:507
+msgid "Search results title"
+msgstr "Titel der Suchergebnisse"
+
+#: includes/class-blockforge-options.php:508
+msgid "Show the title of the search results."
+msgstr "Den Titel der Suchergebnisse anzeigen."
+
+#: includes/class-blockforge-options.php:512
+msgid "Content type label"
+msgstr "Inhaltstyp-Beschriftung"
+
+#: includes/class-blockforge-options.php:513
+msgid "Show the content type name."
+msgstr "Die Bezeichnung des Inhaltstyps anzeigen."
+
+#: includes/class-blockforge-options.php:519
+msgid "Term list"
+msgstr "Begriffsliste"
+
+#: includes/class-blockforge-options.php:520
+msgid "Show a list of terms from a taxonomy."
+msgstr "Eine Liste von Begriffen einer Taxonomie anzeigen."
+
+#: includes/class-blockforge-options.php:524
+msgid "Category list"
+msgstr "Kategorien-Liste"
+
+#: includes/class-blockforge-options.php:525
+msgid "Show a list of all categories."
+msgstr "Eine Liste aller Kategorien anzeigen."
+
+#: includes/class-blockforge-options.php:834
+#: src/form-field/edit.js:17
+#: src/form/edit.js:132
+#: src/hero-slide/edit.js:150
+#: src/link-card/edit.js:51
+msgid "Text"
+msgstr "Texte"
+
+#: includes/class-blockforge-options.php:835
+msgid "Media"
+msgstr "Medien"
+
+#: includes/class-blockforge-options.php:836
+#: src/latest-posts/edit.js:186
+msgid "Design"
+msgstr "Gestaltung"
+
+#: includes/class-blockforge-options.php:837
+msgid "Widgets"
+msgstr "Widgets"
+
+#: includes/class-blockforge-options.php:838
+msgid "Theme"
+msgstr "Theme"
+
+#: includes/class-blockforge-options.php:839
+msgid "Templates"
+msgstr "Vorlagen"
+
+#: includes/class-blockforge-options.php:840
+msgid "Embeds"
+msgstr "Einbettungen"
+
+#: includes/class-comments.php:73
+msgid "Really delete this comment?"
+msgstr "Möchtest du diesen Kommentar wirklich löschen?"
+
+#. translators: %s: comment author name
+#: includes/class-comments.php:75
+#: includes/class-comments.php:655
+#, php-format
+msgid "Reply to %s"
+msgstr "Antwort an %s"
+
+#: includes/class-comments.php:76
+msgid "Write a reply"
+msgstr "Antwort schreiben"
+
+#: includes/class-comments.php:256
+msgid "Visible only to logged-in users"
+msgstr "Komplett nur für Eingeloggte sichtbar"
+
+#: includes/class-comments.php:257
+msgid "Show comments, notice, and login link"
+msgstr "Kommentare sichtbar plus Hinweis und Login-Link"
+
+#: includes/class-comments.php:258
+msgid "Notice and login link only (without comment list)"
+msgstr "Nur Hinweis und Login-Link (ohne Kommentarliste)"
+
+#: includes/class-comments.php:660
+#: src/form/options-editor.js:134
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: includes/class-comments.php:661
+#: includes/class-form.php:108
+#: src/form/edit.js:137
+#: src/form/edit.js:169
+msgid "Send"
+msgstr "Senden"
+
+#: includes/class-comments.php:668
+msgid "Comment"
+msgstr "Kommentar"
+
+#: includes/class-comments.php:669
+msgid "Your comment…"
+msgstr "Dein Kommentar …"
+
+#. translators: %s: display name
+#: includes/class-comments.php:678
+#, php-format
+msgid "As %s"
+msgstr "Als %s"
+
+#: includes/class-comments.php:685
+msgid "Log out"
+msgstr "Abmelden"
+
+#: includes/class-comments.php:772
+msgid "Join the discussion"
+msgstr "Mitdiskutieren"
+
+#: includes/class-comments.php:773
+msgid "Only members can comment."
+msgstr "Kommentieren können nur Mitglieder."
+
+#: includes/class-comments.php:776
+msgid "Log in"
+msgstr "Anmelden"
+
+#. translators: %s: display name
+#: includes/class-comments.php:817
+#, php-format
+msgid "as %s"
+msgstr "als %s"
+
+#: includes/class-comments.php:822
+msgid "Write a comment"
+msgstr "Kommentar schreiben"
+
+#: includes/class-comments.php:882
+msgid "Comments are currently disabled."
+msgstr "Kommentare sind derzeit deaktiviert."
+
+#: includes/class-comments.php:892
+msgid "No comments are possible on this post."
+msgstr "Zu diesem Beitrag sind keine Kommentare möglich."
+
+#: includes/class-comments.php:900
+msgid "Please log in to comment."
+msgstr "Bitte melde dich an, um zu kommentieren."
+
+#: includes/class-comments.php:1057
+msgid "This comment has been deleted."
+msgstr "Dieser Kommentar wurde gelöscht."
+
+#: includes/class-comments.php:1090
+msgid "Security check failed."
+msgstr "Sicherheitsprüfung fehlgeschlagen."
+
+#: includes/class-comments.php:1099
+msgid "This comment can no longer be deleted."
+msgstr "Dieser Kommentar kann nicht mehr gelöscht werden."
+
+#. translators: %s: formatted date
+#: includes/class-content-validity.php:118
+#, php-format
+msgid "Last updated: %s"
+msgstr "Stand: %s"
+
+#. translators: %s: formatted date
+#: includes/class-content-validity.php:125
+#, php-format
+msgid "Valid until: %s"
+msgstr "Gültig bis: %s"
+
+#: includes/class-content-validity.php:133
+msgid "This information may be out of date."
+msgstr "Diese Angaben sind möglicherweise nicht mehr aktuell."
+
+#: includes/class-content.php:138
+msgid "Table"
+msgstr "Tabelle"
+
+#: includes/class-content.php:210
+msgid "opens in a new tab"
+msgstr "öffnet in neuem Tab"
+
+#: includes/class-content.php:216
+msgid "External website"
+msgstr "externe Website"
+
+#: includes/class-form-submissions.php:157
+msgid "Form submissions"
+msgstr "Formulareingänge"
+
+#: includes/class-form-submissions.php:160
+msgid "Search submissions"
+msgstr "Eingänge suchen"
+
+#: includes/class-form-submissions.php:161
+msgid "No submissions found."
+msgstr "Keine Eingänge gefunden."
+
+#: includes/class-form-submissions.php:162
+msgid "No submissions in the Trash."
+msgstr "Keine Eingänge im Papierkorb."
+
+#: includes/class-form-submissions.php:163
+msgid "View submission"
+msgstr "Eingang ansehen"
+
+#: includes/class-form-submissions.php:164
+msgid "All submissions"
+msgstr "Alle Eingänge"
+
+#: includes/class-form-submissions.php:275
+#: includes/class-mail.php:185
+msgid "You do not have permission."
+msgstr "Keine Berechtigung."
+
+#: includes/class-form.php:111
+#: includes/class-form.php:402
+#: src/form/edit.js:143
+msgid "Thank you. We received your message."
+msgstr "Danke, deine Nachricht ist bei uns angekommen."
+
+#: includes/class-form.php:114
+#: includes/class-form.php:722
+#: includes/class-form.php:848
+#: src/form/edit.js:149
+msgid "The message could not be sent. Please try again later."
+msgstr "Die Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut."
+
+#: includes/class-form.php:162
+msgid "Website"
+msgstr "Website"
+
+#: includes/class-form.php:308
+msgid "I agree"
+msgstr "Einverstanden"
+
+#: includes/class-form.php:335
+#: src/form-field/edit.js:211
+msgid "Select"
+msgstr "Bitte wählen"
+
+#: includes/class-form.php:387
+#: includes/class-form.php:396
+msgid "The form could not be found."
+msgstr "Das Formular konnte nicht gefunden werden."
+
+#: includes/class-form.php:391
+msgid "Your session has expired. Please reload the page."
+msgstr "Die Sitzung ist abgelaufen. Bitte die Seite neu laden."
+
+#: includes/class-form.php:417
+msgid "Please wait a moment, then submit the form again."
+msgstr "Bitte warte einen Moment und sende das Formular erneut."
+
+#: includes/class-form.php:436
+msgid "Too many messages. Please try again later."
+msgstr "Zu viele Nachrichten. Bitte später erneut versuchen."
+
+#: includes/class-form.php:441
+msgid "The form has no fields."
+msgstr "Das Formular hat keine Felder."
+
+#. translators: %s: field label
+#: includes/class-form.php:657
+#, php-format
+msgid "Please fill in the field “%s”."
+msgstr "Bitte fülle das Feld „%s“ aus."
+
+#: includes/class-form.php:670
+msgid "Please enter a valid email address."
+msgstr "Bitte eine gültige E-Mail-Adresse angeben."
+
+#: includes/class-form.php:676
+msgid "Please enter a valid address."
+msgstr "Bitte eine gültige Adresse angeben."
+
+#: includes/class-form.php:682
+msgid "Please enter a number."
+msgstr "Bitte eine Zahl angeben."
+
+#: includes/class-form.php:691
+msgid "Please select a valid option."
+msgstr "Bitte eine gültige Option wählen."
+
+#: includes/class-form.php:727
+#: src/form/edit.js:107
+msgid "Message from the website"
+msgstr "Nachricht über die Website"
+
+#: includes/class-form.php:742
+msgid "A new form message has arrived."
+msgstr "Es ist eine neue Formularnachricht eingegangen."
+
+#: includes/class-form.php:743
+msgid "Form:"
+msgstr "Formular:"
+
+#: includes/class-form.php:746
+#: includes/class-form.php:816
+msgid "Page:"
+msgstr "Seite:"
+
+#: includes/class-form.php:750
+msgid "Open submission in the dashboard"
+msgstr "Eingang im Backend öffnen"
+
+#: includes/class-form.php:752
+msgid "For privacy, this email does not contain form data. Email is generally unencrypted."
+msgstr "Aus Datenschutzgründen enthält diese E-Mail keine Formulardaten. E-Mails sind in der Regel unverschlüsselt."
+
+#: includes/class-form.php:812
+msgid "New message from the website form:"
+msgstr "Neue Nachricht über das Website-Formular:"
+
+#: includes/class-form.php:826
+msgid "Open in the dashboard"
+msgstr "Im Backend öffnen"
+
+#: includes/class-latest-posts.php:45
+#: src/latest-posts/edit.js:292
+msgid "All"
+msgstr "Alle"
+
+#: includes/class-latest-posts.php:75
+msgid "No posts in this category."
+msgstr "Keine Beiträge in dieser Rubrik."
+
+#: includes/class-latest-posts.php:76
+msgid "No posts."
+msgstr "Keine Beiträge."
+
+#: includes/class-latest-posts.php:712
+msgid "Back"
+msgstr "Zurück"
+
+#: includes/class-latest-posts.php:713
+#: includes/class-wt-admin-ui.php:675
+msgid "Next"
+msgstr "Weiter"
+
+#: includes/class-latest-posts.php:738
+#: includes/class-wt-admin-ui.php:654
+#: src/page-nav/edit.js:64
+msgid "Pages"
+msgstr "Seiten"
+
+#: includes/class-mail.php:226
+msgid "Test email from BlockForge"
+msgstr "Testmail von BlockForge"
+
+#: includes/class-mail.php:227
+msgid "If this email arrives, the website is using the delivery method configured here."
+msgstr "Wenn diese Mail ankommt, nutzt die Website den hier eingestellten Versandweg."
+
+#: includes/class-pages-fold.php:263
+msgid "Overview: Only top-level pages are shown. Use the arrow to open a page and view only that page and its content."
+msgstr "Übersicht: Es werden nur oberste Seiten gezeigt. Öffne eine Seite mit dem Pfeil, um nur diese und ihren Inhalt zu sehen."
+
+#: includes/class-pages-fold.php:287
+msgid "Folder view:"
+msgstr "Ordneransicht:"
+
+#: includes/class-pages-fold.php:291
+msgid "All pages"
+msgstr "Alle Seiten"
+
+#: includes/class-pages-fold.php:311
+msgid "Only this page and its content. Arrow opens the next folder."
+msgstr "Nur diese Seite und ihr Inhalt. Pfeil öffnet den nächsten Ordner."
+
+#. translators: %s: page title
+#: includes/class-pages-fold.php:368
+#, php-format
+msgid "Open “%s” (this page and its content only)"
+msgstr "„%s“ öffnen (nur diese Seite und Inhalt)"
+
+#. translators: %s: page title
+#: includes/class-pages-fold.php:370
+#, php-format
+msgid "Hide child pages of “%s”"
+msgstr "Unterseiten von „%s“ verbergen"
+
+#: includes/class-pages-fold.php:392
+msgid "Up one level"
+msgstr "Eine Ebene höher"
+
+#: includes/class-pages-fold.php:397
+msgid "Back to overview"
+msgstr "Zur Übersicht"
+
+#: includes/class-pages-fold.php:402
+msgid "Arrow = open folder"
+msgstr "Pfeil = Ordner öffnen"
+
+#: includes/class-wt-admin-ui.php:261
+msgid "WordPress messages"
+msgstr "WordPress-Nachrichten"
+
+#: includes/class-wt-admin-ui.php:329
+msgid "Class name copied."
+msgstr "Klassenname kopiert."
+
+#: includes/class-wt-admin-ui.php:330
+msgid "1 message"
+msgstr "1 Nachricht"
+
+#. translators: %d: number of admin notices
+#: includes/class-wt-admin-ui.php:332
+#, php-format
+msgid "%d messages"
+msgstr "%d Nachrichten"
+
+#: includes/class-wt-admin-ui.php:333
+#: includes/class-wt-admin-ui.php:753
+msgid "Save"
+msgstr "Speichern"
+
+#: includes/class-wt-admin-ui.php:334
+msgid "Saving…"
+msgstr "Wird gespeichert …"
+
+#: includes/class-wt-admin-ui.php:335
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: includes/class-wt-admin-ui.php:336
+msgid "Could not save."
+msgstr "Fehler beim Speichern."
+
+#: includes/class-wt-admin-ui.php:337
+msgid "No form found."
+msgstr "Kein Formular gefunden."
+
+#: includes/class-wt-admin-ui.php:386
+msgid "Tip:"
+msgstr "Tipp:"
+
+#: includes/class-wt-admin-ui.php:604
+msgid "Search"
+msgstr "Suche"
+
+#: includes/class-wt-admin-ui.php:607
+msgid "Search…"
+msgstr "Suchen…"
+
+#. translators: 1: first item on page, 2: last item on page, 3: total items
+#: includes/class-wt-admin-ui.php:648
+#, php-format
+msgid "%1$s–%2$s of %3$s items"
+msgstr "%1$s–%2$s von %3$s Einträgen"
+
+#. translators: %d: total number of pages
+#: includes/class-wt-admin-ui.php:661
+#, php-format
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d Seite"
+msgstr[1] "%d Seiten"
+
+#: includes/class-wt-admin-ui.php:674
+msgid "Previous"
+msgstr "Zurück"
+
+#: includes/class-wt-admin-ui.php:791
+msgid "Review page"
+msgstr "Seite prüfen"
+
+#: includes/class-wt-admin-ui.php:829
+msgid "Legal"
+msgstr "Rechtliches"
+
+#: includes/class-wt-admin-ui.php:848
+msgid "A product by"
+msgstr "Ein Produkt von"
+
+#: assets/js/content-editor.js:81
+msgid "No alt text. Leave blank only if the image is purely decorative."
+msgstr "Kein Alternativtext. Nur leer lassen, wenn das Bild rein dekorativ ist."
+
+#: assets/js/content-editor.js:106
+msgid "All selected images have alt text or are blank because they are decorative."
+msgstr "Alle gesetzten Bilder haben einen Alternativtext – oder sind als Schmuck leer."
+
+#. translators: %d: number of images
+#: assets/js/content-editor.js:114
+#, js-format
+msgid "%d image without alt text. Leave blank only for purely decorative images."
+msgid_plural "%d images without alt text. Leave blank only for purely decorative images."
+msgstr[0] "%d Bild ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern."
+msgstr[1] "%d Bilder ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern."
+
+#: assets/js/content-editor.js:145
+msgid "Last reviewed"
+msgstr "Zuletzt geprüft"
+
+#: assets/js/content-editor.js:150
+msgid "Appears at the end of the page as “Last updated.” Leave blank to hide it."
+msgstr "Erscheint am Ende der Seite als „Stand“. Leer = nicht anzeigen."
+
+#: assets/js/content-editor.js:154
+msgid "Valid until"
+msgstr "Gültig bis"
+
+#: assets/js/content-editor.js:159
+msgid "Optional. After this date, a notice indicates that the content may be outdated."
+msgstr "Optional. Nach diesem Tag erscheint ein Hinweis, dass der Inhalt veraltet sein kann."
+
+#: assets/js/image-scheme.js:258
+msgid "Enlarge"
+msgstr "Vergrößerung"
+
+#: assets/js/image-scheme.js:262
+msgid "Enlarge on click"
+msgstr "Beim Klick vergrößern"
+
+#: assets/js/image-scheme.js:263
+msgid "Show the full-size photo, limited to the screen size. Default: on."
+msgstr "Foto in Originalgröße, maximal so groß wie der Bildschirm. Standard: an."
+
+#: assets/js/image-scheme.js:307
+msgid "Top"
+msgstr "Oben"
+
+#: assets/js/image-scheme.js:308
+msgid "Center"
+msgstr "Mitte"
+
+#: assets/js/image-scheme.js:309
+msgid "Bottom"
+msgstr "Unten"
+
+#: assets/js/image-scheme.js:332
+msgid "Image crop"
+msgstr "Bildausschnitt"
+
+#: assets/js/image-scheme.js:339
+#: assets/js/image-scheme.js:364
+msgid "Visible area"
+msgstr "Sichtbarer Bereich"
+
+#: assets/js/image-scheme.js:343
+#: assets/js/image-scheme.js:368
+msgid "Which part of the photo remains visible if the gallery has a fixed aspect ratio."
+msgstr "Welcher Teil des Fotos sichtbar bleibt, wenn die Galerie ein festes Seitenverhältnis hat."
+
+#: assets/js/image-scheme.js:405
+#: src/download-item/edit.js:100
+#: src/form-field/edit.js:133
+#: src/form-field/edit.js:195
+#: src/form-field/edit.js:203
+#: src/form/options-editor.js:76
+#: src/hero-banner/edit.js:45
+msgid "Label"
+msgstr "Beschriftung"
+
+#: assets/js/image-scheme.js:411
+msgid "Alignment"
+msgstr "Ausrichtung"
+
+#: assets/js/image-scheme.js:412
+msgid "Text below the image. Default: left."
+msgstr "Text unter dem Bild. Standard: links."
+
+#: assets/js/image-scheme.js:433
+msgid "Dark theme"
+msgstr "Dunkles Design"
+
+#: assets/js/image-scheme.js:439
+msgid "A second image from the Media Library for the dark theme, similar to the footer logos. Without a selection, the main image is used in both themes."
+msgstr "Zweites Bild aus der Mediathek für die dunkle Darstellung — analog zu den Footer-Logos. Ohne Auswahl bleibt das Hauptbild in beiden Designs."
+
+#: assets/js/image-scheme.js:474
+#: src/hero-slide/edit.js:109
+msgid "Replace image"
+msgstr "Bild ersetzen"
+
+#: assets/js/image-scheme.js:475
+#: src/hero-slide/edit.js:110
+msgid "Select image"
+msgstr "Bild wählen"
+
+#: assets/js/image-scheme.js:493
+#: src/form/options-editor.js:119
+#: src/link-field.js:61
+#: src/team-member/edit.js:176
+msgid "Remove"
+msgstr "Entfernen"
+
+#: src/accordion-item/edit.js:10
+msgid "+ Add block"
+msgstr "+ Block hinzufügen"
+
+#: src/accordion-item/edit.js:31
+#: src/accordion/edit.js:48
+#: src/cta-banner/edit.js:33
+#: src/downloads-list/edit.js:65
+#: src/file-cards/edit.js:58
+#: src/form/edit.js:152
+#: src/hero-slide/edit.js:79
+#: src/hero-slide/edit.js:81
+#: src/latest-posts/edit.js:184
+#: src/link-cards/edit.js:42
+#: src/nav-cards/edit.js:37
+#: src/stats/edit.js:40
+#: src/team-member/edit.js:131
+msgid "Layout"
+msgstr "Layout"
+
+#: src/accordion-item/edit.js:33
+#: src/accordion/edit.js:50
+#: src/cta-banner/edit.js:35
+#: src/downloads-list/edit.js:67
+#: src/form/edit.js:154
+#: src/stats/edit.js:42
+#: src/team-member/edit.js:133
+msgid "Background"
+msgstr "Hintergrund"
+
+#: src/accordion-item/edit.js:46
+msgid "Question or title"
+msgstr "Frage oder Titel"
+
+#: src/accordion/edit.js:23
+msgid "+ Add item"
+msgstr "+ Eintrag hinzufügen"
+
+#: src/cta-banner/edit.js:9
+msgid "Megaphone"
+msgstr "Megafon"
+
+#: src/cta-banner/edit.js:10
+#: src/cta-banner/edit.js:44
+msgid "Info"
+msgstr "Info"
+
+#: src/cta-banner/edit.js:12
+#: src/stat-item/edit.js:8
+msgid "Calendar"
+msgstr "Kalender"
+
+#: src/cta-banner/edit.js:13
+msgid "Flag"
+msgstr "Flagge"
+
+#: src/cta-banner/edit.js:14
+msgid "Star"
+msgstr "Stern"
+
+#: src/cta-banner/edit.js:41
+msgid "Variant"
+msgstr "Variante"
+
+#: src/cta-banner/edit.js:51
+#: src/link-card/edit.js:18
+#: src/stat-item/edit.js:21
+#: src/stat-item/edit.js:23
+msgid "Icon"
+msgstr "Icon"
+
+#: src/cta-banner/edit.js:57
+msgid "Show button"
+msgstr "Button anzeigen"
+
+#: src/cta-banner/edit.js:63
+msgid "Button link"
+msgstr "Button-Link"
+
+#: src/cta-banner/edit.js:85
+#: src/latest-posts/edit.js:210
+#: src/link-card/edit.js:43
+msgid "Heading"
+msgstr "Überschrift"
+
+#: src/cta-banner/edit.js:92
+msgid "Short notice"
+msgstr "Kurzer Hinweistext"
+
+#: src/cta-banner/edit.js:100
+#: src/hero-slide/edit.js:155
+msgid "Button text"
+msgstr "Button-Text"
+
+#: src/download-item/edit.js:79
+#: src/file-card/edit.js:65
+msgid "Replace file"
+msgstr "Datei ersetzen"
+
+#: src/download-item/edit.js:80
+#: src/file-card/edit.js:65
+msgid "Select file"
+msgstr "Datei wählen"
+
+#: src/download-item/edit.js:86
+msgid "Description"
+msgstr "Erklärung"
+
+#: src/download-item/edit.js:89
+msgid "Description (optional)"
+msgstr "Erklärung (optional)"
+
+#: src/downloads-list/edit.js:39
+#: src/file-cards/edit.js:31
+msgid "+ Add file"
+msgstr "+ Datei hinzufügen"
+
+#: src/downloads-list/edit.js:73
+#: src/file-cards/edit.js:60
+#: src/latest-posts/edit.js:193
+#: src/nav-cards/edit.js:46
+msgid "Columns"
+msgstr "Spalten"
+
+#: src/file-card/edit.js:71
+msgid "Cover"
+msgstr "Cover"
+
+#: src/file-card/edit.js:83
+msgid "Replace cover"
+msgstr "Cover ersetzen"
+
+#: src/file-card/edit.js:83
+msgid "Select cover"
+msgstr "Cover wählen"
+
+#: src/file-card/edit.js:94
+msgid "Remove cover"
+msgstr "Cover entfernen"
+
+#: src/file-card/edit.js:128
+#: src/hero-slide/edit.js:145
+msgid "Title"
+msgstr "Titel"
+
+#: src/file-cards/edit.js:67
+msgid "Open and download"
+msgstr "Öffnen und Download"
+
+#: src/file-cards/edit.js:70
+msgid "Off: cover only, without preview."
+msgstr "Aus: nur Cover, ohne Vorschau."
+
+#: src/form-field/edit.js:19
+#: src/team-member/edit.js:211
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/form-field/edit.js:20
+msgid "URL"
+msgstr "URL"
+
+#: src/form-field/edit.js:21
+msgid "Number"
+msgstr "Zahl"
+
+#: src/form-field/edit.js:22
+msgid "Long text"
+msgstr "Langer Text"
+
+#: src/form-field/edit.js:23
+msgid "Selection"
+msgstr "Auswahl"
+
+#: src/form-field/edit.js:24
+msgid "Checkbox"
+msgstr "Checkbox"
+
+#: src/form-field/edit.js:25
+msgid "Section heading"
+msgstr "Abschnittsüberschrift"
+
+#: src/form-field/edit.js:29
+msgid "Full width"
+msgstr "Volle Breite"
+
+#: src/form-field/edit.js:30
+msgid "Half width"
+msgstr "Halbe Breite"
+
+#: src/form-field/edit.js:139
+msgid "Placeholder"
+msgstr "Platzhalter"
+
+#: src/form-field/edit.js:152
+msgid "Required field"
+msgstr "Pflichtfeld"
+
+#: src/form-field/edit.js:159
+msgid "Width"
+msgstr "Breite"
+
+#: src/form-field/edit.js:166
+#: src/form-group/edit.js:118
+msgid "Visibility"
+msgstr "Sichtbarkeit"
+
+#: src/form-field/edit.js:168
+msgid "Optional. Use a form group for multiple fields."
+msgstr "Optional. Für mehrere Felder lieber eine Formulargruppe nutzen."
+
+#: src/form-field/edit.js:181
+msgid "Visible when"
+msgstr "Sichtbar bei"
+
+#: src/form-field/edit.js:188
+#: src/page-nav/edit.js:66
+msgid "Section"
+msgstr "Bereich"
+
+#: src/form-group/edit.js:35
+msgid "+ Add field"
+msgstr "+ Feld hinzufügen"
+
+#: src/form-group/edit.js:105
+#: src/form-group/edit.js:134
+#: src/form-group/index.js:12
+msgid "Group"
+msgstr "Gruppe"
+
+#: src/form-group/edit.js:107
+#: src/form/groups-panel.js:123
+msgid "Group name"
+msgstr "Gruppenname"
+
+#: src/form-group/edit.js:110
+#: src/form/groups-panel.js:144
+msgid "e.g., partner details"
+msgstr "z. B. Partnerangaben"
+
+#: src/form-group/edit.js:120
+msgid "Controls all fields in this group together."
+msgstr "Steuert alle Felder in dieser Gruppe gemeinsam."
+
+#: src/form-group/edit.js:127
+#: src/form/groups-panel.js:132
+msgid "Always show group"
+msgstr "Gruppe immer sichtbar"
+
+#: src/form-group/edit.js:138
+msgid "Conditionally visible"
+msgstr "bedingt sichtbar"
+
+#: src/form/edit.js:49
+msgid "+ Field"
+msgstr "+ Feld"
+
+#: src/form/edit.js:57
+#: src/form/groups-panel.js:141
+msgid "New group"
+msgstr "Neue Gruppe"
+
+#: src/form/edit.js:64
+msgid "+ Group"
+msgstr "+ Gruppe"
+
+#: src/form/edit.js:95
+msgid "Delivery"
+msgstr "Versand"
+
+#: src/form/edit.js:101
+msgid "Blank uses the website administrator email. The address is not displayed on the website."
+msgstr "Leer = Admin-E-Mail der Website. Die Adresse erscheint nicht auf der Website."
+
+#: src/form/edit.js:104
+msgid "Email subject"
+msgstr "Betreff der E-Mail"
+
+#: src/form/edit.js:110
+msgid "Email content"
+msgstr "Inhalt der E-Mail"
+
+#: src/form/edit.js:114
+msgid "Full form"
+msgstr "Ganzes Formular"
+
+#: src/form/edit.js:118
+msgid "Notification only"
+msgstr "Nur Benachrichtigung"
+
+#: src/form/edit.js:123
+msgid "Email is usually unencrypted. With “Notification only,” the data remains in the dashboard and the email contains only a notice and a link."
+msgstr "E-Mails sind meist unverschlüsselt. Bei „Nur Benachrichtigung“ bleiben die Angaben im Backend; die Mail enthält nur einen Hinweis und einen Link."
+
+#: src/form/edit.js:126
+msgid "Keep submissions permanently"
+msgstr "Eingänge dauerhaft behalten"
+
+#: src/form/edit.js:129
+msgid "When active, entries are not automatically deleted after one year (e.g., membership applications)."
+msgstr "Wenn aktiv, werden Einträge nicht nach einem Jahr automatisch gelöscht (z. B. Mitgliedsanträge)."
+
+#: src/form/edit.js:134
+msgid "Button"
+msgstr "Button"
+
+#: src/form/edit.js:146
+msgid "Error"
+msgstr "Fehler"
+
+#: src/form/edit.js:166
+msgid "An optional security challenge is shown on the website when a compatible security plugin is active."
+msgstr "Eine optionale Sicherheitsprüfung erscheint auf der Website, wenn ein kompatibles Sicherheits-Plugin aktiv ist."
+
+#: src/form/groups-panel.js:116
+#: src/stat-item/edit.js:7
+msgid "Groups"
+msgstr "Gruppen"
+
+#: src/form/groups-panel.js:118
+msgid "Assign fields to a group, then specify when the entire group is visible."
+msgstr "Felder einer Gruppe zuordnen, dann hier festlegen, wann die ganze Gruppe sichtbar ist."
+
+#: src/form/groups-panel.js:135
+msgid "Remove group"
+msgstr "Gruppe entfernen"
+
+#: src/form/groups-panel.js:147
+msgid "Create group"
+msgstr "Gruppe anlegen"
+
+#: src/form/options-editor.js:48
+msgid "Edit options"
+msgstr "Optionen bearbeiten"
+
+#: src/form/options-editor.js:49
+msgid "Add options"
+msgstr "Optionen hinzufügen"
+
+#: src/form/options-editor.js:59
+msgid "No options yet."
+msgstr "Noch keine Optionen."
+
+#: src/form/options-editor.js:65
+msgid "Selection options"
+msgstr "Auswahl-Optionen"
+
+#: src/form/options-editor.js:70
+msgid "The label is visible to visitors. The internal value is set automatically."
+msgstr "Beschriftung ist das, was Besucher sehen. Der interne Wert wird automatisch gesetzt."
+
+#: src/form/options-editor.js:81
+msgid "Value (technical)"
+msgstr "Wert (technisch)"
+
+#: src/form/options-editor.js:84
+msgid "Change only if you intentionally need to control the stored value."
+msgstr "Nur ändern, wenn du den gespeicherten Wert bewusst steuern willst."
+
+#: src/form/options-editor.js:98
+msgid "Up"
+msgstr "Hoch"
+
+#: src/form/options-editor.js:111
+msgid "Down"
+msgstr "Runter"
+
+#: src/form/options-editor.js:130
+msgid "+ Option"
+msgstr "+ Option"
+
+#: src/form/options-editor.js:137
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: src/form/shared.js:80
+msgid "Enabled (checked)"
+msgstr "Aktiviert (angekreuzt)"
+
+#: src/form/visibility-controls.js:11
+msgid "Always visible"
+msgstr "Immer sichtbar"
+
+#: src/form/visibility-controls.js:40
+msgid "Show when this field…"
+msgstr "Anzeigen, wenn dieses Feld …"
+
+#: src/form/visibility-controls.js:51
+msgid "Select another field in this form."
+msgstr "Wähle ein anderes Feld in diesem Formular."
+
+#: src/form/visibility-controls.js:52
+msgid "No controlling fields yet."
+msgstr "Noch keine steuernden Felder vorhanden."
+
+#: src/form/visibility-controls.js:57
+msgid "…has one of these values"
+msgstr "… einen dieser Werte hat"
+
+#: src/form/visibility-controls.js:70
+msgid "…has this value"
+msgstr "… diesen Wert hat"
+
+#: src/hero-banner/edit.js:13
+msgid "+ Add slide"
+msgstr "+ Folie hinzufügen"
+
+#: src/hero-banner/edit.js:43
+msgid "Banner"
+msgstr "Banner"
+
+#: src/hero-banner/edit.js:48
+msgid "For screen readers, such as “Highlight.”"
+msgstr "Für Screenreader, zum Beispiel „Highlight“."
+
+#: src/hero-slide/edit.js:45
+msgid "Select a poster in the sidebar."
+msgstr "Poster über die Seitenleiste wählen."
+
+#: src/hero-slide/edit.js:46
+msgid "Select a photo in the sidebar."
+msgstr "Foto über die Seitenleiste wählen."
+
+#: src/hero-slide/edit.js:85
+msgid "Announcement — poster on gradient"
+msgstr "Ankündigung — Poster im Verlauf"
+
+#: src/hero-slide/edit.js:89
+msgid "Full width — photo"
+msgstr "Volle Breite — Foto"
+
+#: src/hero-slide/edit.js:96
+msgid "The poster stays within the content width, while the gradient spans the full viewport width."
+msgstr "Poster bleibt in der Inhaltsbreite, der Farbverlauf geht über die volle Viewport-Breite."
+
+#: src/hero-slide/edit.js:97
+msgid "The photo fills the banner height across the full viewport width."
+msgstr "Das Foto füllt die Bannerhöhe über die volle Viewport-Breite."
+
+#: src/hero-slide/edit.js:117
+msgid "Remove image"
+msgstr "Bild entfernen"
+
+#: src/hero-slide/edit.js:125
+#: src/team-member/edit.js:182
+msgid "Required when an image is set."
+msgstr "Pflichtfeld, sobald ein Bild gesetzt ist."
+
+#: src/hero-slide/edit.js:128
+#: src/link-card/edit.js:25
+#: src/link-cards/icons.js:26
+#: src/link-field.js:69
+msgid "Link"
+msgstr "Link"
+
+#: src/hero-slide/edit.js:135
+msgid "Tag"
+msgstr "Tag"
+
+#: src/hero-slide/edit.js:140
+msgid "Eyebrow"
+msgstr "Kicker"
+
+#: src/hero-slide/edit.js:169
+msgid "Please enter alt text for the image."
+msgstr "Bitte einen Alternativtext für das Bild angeben."
+
+#: src/hero-slide/index.js:18
+msgid "Photo banner"
+msgstr "Fotobanner"
+
+#: src/hero-slide/index.js:19
+msgid "Announcement"
+msgstr "Ankündigung"
+
+#: src/latest-posts/edit.js:18
+msgid "Classic card"
+msgstr "Karte Classic"
+
+#: src/latest-posts/edit.js:19
+msgid "Light card"
+msgstr "Karte Light"
+
+#: src/latest-posts/edit.js:20
+msgid "Compact"
+msgstr "Kompakt"
+
+#: src/latest-posts/edit.js:21
+msgid "Article card"
+msgstr "Karte Artikel"
+
+#: src/latest-posts/edit.js:25
+msgid "1 column"
+msgstr "1 Spalte"
+
+#: src/latest-posts/edit.js:26
+msgid "2 columns"
+msgstr "2 Spalten"
+
+#: src/latest-posts/edit.js:27
+msgid "3 columns"
+msgstr "3 Spalten"
+
+#: src/latest-posts/edit.js:31
+msgid "All posts of this type"
+msgstr "Alle Beiträge dieses Typs"
+
+#: src/latest-posts/edit.js:32
+msgid "Child pages of the current page"
+msgstr "Unterseiten der aktuellen Seite"
+
+#: src/latest-posts/edit.js:33
+msgid "Child pages of a specific page"
+msgstr "Unterseiten einer bestimmten Seite"
+
+#: src/latest-posts/edit.js:98
+msgid "Posts"
+msgstr "Beiträge"
+
+#: src/latest-posts/edit.js:160
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+#: src/latest-posts/edit.js:190
+msgid "Classic: upcoming events. Light: News. Compact: updates. Article: archive cards such as News and Blog."
+msgstr "Classic: Nächste Events. Light: News. Kompakt: Neuigkeiten. Artikel: Archivkarten wie News und Blog."
+
+#: src/latest-posts/edit.js:199
+msgid "Show excerpt"
+msgstr "Textauszug zeigen"
+
+#: src/latest-posts/edit.js:204
+msgid "Show heading"
+msgstr "Überschrift zeigen"
+
+#: src/latest-posts/edit.js:219
+msgid "Use current archive"
+msgstr "Aktuelles Archiv verwenden"
+
+#: src/latest-posts/edit.js:222
+msgid "The list follows the open archive page, such as News or Blog for a given year."
+msgstr "Die Liste folgt der geöffneten Archivseite, zum Beispiel News oder Blog eines Jahrgangs."
+
+#: src/latest-posts/edit.js:225
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+#: src/latest-posts/edit.js:236
+msgid "Only preview in the editor if no archive is loaded."
+msgstr "Nur Vorschau im Editor, wenn kein Archiv geladen ist."
+
+#: src/latest-posts/edit.js:242
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/latest-posts/edit.js:249
+msgid "Blank shows all posts. Otherwise, only the selected category is shown."
+msgstr "Leer: alle Beiträge. Sonst nur diese Kategorie."
+
+#: src/latest-posts/edit.js:254
+msgid "Restriction"
+msgstr "Einschränkung"
+
+#: src/latest-posts/edit.js:258
+msgid "For example, only child pages of the current page."
+msgstr "Zum Beispiel nur Kindseiten der aktuellen Seite."
+
+#: src/latest-posts/edit.js:263
+msgid "Parent page"
+msgstr "Elternseite"
+
+#: src/latest-posts/edit.js:273
+msgid "View all articles"
+msgstr "Alle Artikel anzeigen"
+
+#: src/latest-posts/edit.js:280
+msgid "Maximum number"
+msgstr "Maximale Anzahl"
+
+#: src/latest-posts/edit.js:289
+msgid "Link text"
+msgstr "Link-Text"
+
+#: src/latest-posts/edit.js:293
+msgid "Appears at the top right when the list does not include all articles."
+msgstr "Erscheint oben rechts, wenn nicht alle Artikel in der Liste stehen."
+
+#: src/latest-posts/edit.js:296
+msgid "Link URL"
+msgstr "Link-Adresse"
+
+#: src/latest-posts/edit.js:299
+msgid "Leave blank to use the WordPress archive for the content type or the parent page."
+msgstr "Leer lassen: WordPress-Archiv des Inhaltstyps bzw. die Elternseite."
+
+#: src/latest-posts/edit.js:304
+msgid "Pagination"
+msgstr "Seitenblätterung"
+
+#: src/latest-posts/edit.js:310
+msgid "List number"
+msgstr "Listen-Nummer"
+
+#: src/latest-posts/edit.js:315
+msgid "If two lists use pagination on the same page, choose different numbers."
+msgstr "Wenn zwei Listen auf einer Seite blättern, unterschiedliche Nummern wählen."
+
+#: src/link-card/edit.js:15
+msgid "Card"
+msgstr "Karte"
+
+#: src/link-card/index.js:11
+msgid "Link card"
+msgstr "Link Card"
+
+#: src/link-cards/edit.js:16
+msgid "+ Add card"
+msgstr "+ Karte hinzufügen"
+
+#: src/link-cards/edit.js:44
+msgid "Cards per row"
+msgstr "Karten pro Zeile"
+
+#: src/link-cards/edit.js:49
+msgid "One column is used automatically on narrow screens."
+msgstr "Auf schmalen Screens wird automatisch eine Spalte genutzt."
+
+#: src/link-cards/edit.js:52
+msgid "Show icons"
+msgstr "Icons anzeigen"
+
+#: src/link-cards/edit.js:55
+msgid "Off: titles and text only, like the year archives."
+msgstr "Aus: nur Titel und Text, wie die Jahrgangsarchive."
+
+#: src/link-cards/icons.js:17
+msgid "News"
+msgstr "News"
+
+#: src/link-cards/icons.js:19
+msgid "Book"
+msgstr "Buch"
+
+#: src/link-cards/icons.js:21
+msgid "Archive"
+msgstr "Archiv"
+
+#: src/link-cards/icons.js:22
+msgid "Discount"
+msgstr "Rabatt"
+
+#: src/link-cards/icons.js:23
+msgid "Account"
+msgstr "Konto"
+
+#: src/link-cards/icons.js:25
+msgid "Start"
+msgstr "Start"
+
+#: src/link-field.js:21
+msgid "Search for a page or post…"
+msgstr "Seite oder Beitrag suchen…"
+
+#: src/link-field.js:41
+msgid "No link set"
+msgstr "Kein Link gesetzt"
+
+#: src/link-field.js:51
+msgid "Change"
+msgstr "Ändern"
+
+#: src/link-field.js:52
+msgid "Select link"
+msgstr "Link wählen"
+
+#: src/link-field.js:74
+msgid "Search for a page or post, or enter a URL."
+msgstr "Suche nach einer Seite oder einem Beitrag, oder gib eine URL ein."
+
+#: src/nav-cards/edit.js:39
+msgid "Menu"
+msgstr "Menü"
+
+#: src/nav-cards/edit.js:43
+msgid "Choose a theme menu location or an existing menu. Items come from Appearance → Menus. CSS classes wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user set the icon."
+msgstr "Wähle eine Theme-Menüposition oder ein vorhandenes Menü. Einträge kommen unter Design → Menüs. CSS-Klassen wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzen das Icon."
+
+#: src/nav-cards/edit.js:53
+msgid "Exclude current page"
+msgstr "Aktuelle Seite auslassen"
+
+#: src/nav-cards/edit.js:61
+msgid "Cards from the assigned menu. Edit the links under Appearance → Menus."
+msgstr "Karten aus dem zugewiesenen Menü. Änderungen an den Links bitte unter Design → Menüs."
+
+#: src/page-nav/edit.js:9
+msgid "Automatic (current or parent page)"
+msgstr "Automatisch (aktuelle Seite oder Überseite)"
+
+#: src/page-nav/edit.js:10
+msgid "A specific page"
+msgstr "Eine bestimmte Seite"
+
+#: src/page-nav/edit.js:70
+msgid "Automatic: child pages of the current page, or otherwise its parent page."
+msgstr "Automatisch: Unterseiten der aktuellen Seite, sonst der Überseite."
+
+#: src/page-nav/edit.js:74
+msgid "Main page"
+msgstr "Hauptseite"
+
+#: src/page-nav/edit.js:82
+msgid "Show main page"
+msgstr "Hauptseite anzeigen"
+
+#: src/page-nav/edit.js:88
+msgid "Main page label"
+msgstr "Beschriftung der Hauptseite"
+
+#: src/page-nav/edit.js:91
+msgid "Blank uses the page title, such as Regional meetings."
+msgstr "Leer: Seitentitel, zum Beispiel Regionaltreffen."
+
+#: src/stat-item/edit.js:9
+msgid "Location"
+msgstr "Ort"
+
+#: src/stat-item/edit.js:10
+msgid "Markup"
+msgstr "Auszeichnung"
+
+#: src/stat-item/edit.js:11
+msgid "Chart"
+msgstr "Diagramm"
+
+#: src/stat-item/edit.js:38
+msgid "500+"
+msgstr "500+"
+
+#: src/stat-item/edit.js:45
+msgid "Members"
+msgstr "Mitglieder"
+
+#: src/stats/edit.js:17
+msgid "+ Add statistic"
+msgstr "+ Kennzahl hinzufügen"
+
+#: src/stats/edit.js:48
+msgid "Maximum per row"
+msgstr "Maximal pro Zeile"
+
+#: src/stats/edit.js:59
+msgid "Fewer columns are used automatically on narrow screens."
+msgstr "Auf schmalen Screens werden automatisch weniger Spalten genutzt."
+
+#: src/surface.js:4
+msgid "Blue"
+msgstr "Blau"
+
+#: src/surface.js:5
+msgid "Glass"
+msgstr "Glas"
+
+#: src/team-member/edit.js:139
+msgid "Image size"
+msgstr "Bildgröße"
+
+#: src/team-member/edit.js:145
+msgid "Square size in pixels. Default: 70. Oversized or mismatched photos are cropped."
+msgstr "Quadrat in Pixel. Standard: 70. Zu große oder unpassende Fotos werden zugeschnitten."
+
+#: src/team-member/edit.js:148
+msgid "Photos"
+msgstr "Fotos"
+
+#: src/team-member/edit.js:150
+msgid "Up to 3 photos per contact."
+msgstr "Maximal 3 Fotos pro Ansprechpartner."
+
+#: src/team-member/edit.js:170
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: src/team-member/edit.js:195
+msgid "Add photo"
+msgstr "Foto hinzufügen"
+
+#: src/team-member/edit.js:196
+msgid "Select photo"
+msgstr "Foto wählen"
+
+#: src/team-member/edit.js:203
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/team-member/edit.js:208
+msgid "Separate multiple addresses with commas."
+msgstr "Mehrere Adressen durch Komma trennen."
+
+#: src/team-member/edit.js:217
+msgid "Profile link"
+msgstr "Profil-Link"
+
+#: src/team-member/edit.js:248
+msgid "Please enter alt text for each image."
+msgstr "Bitte einen Alternativtext für jedes Bild angeben."
+
+#: src/team-member/edit.js:255
+msgid "Name"
+msgstr "Name"
+
+#: src/accordion-item/block.json
+msgctxt "block title"
+msgid "Item"
+msgstr "Eintrag"
+
+#: src/accordion/block.json
+msgctxt "block title"
+msgid "Accordion"
+msgstr "Akkordeon"
+
+#: src/accordion/block.json
+msgctxt "block description"
+msgid "Expandable content, such as frequently asked questions."
+msgstr "Inhalte zum Aufklappen, zum Beispiel häufige Fragen."
+
+#: src/accordion/block.json
+msgctxt "block keyword"
+msgid "FAQ"
+msgstr "FAQ"
+
+#: src/accordion/block.json
+msgctxt "block keyword"
+msgid "Details"
+msgstr "Details"
+
+#: src/cta-banner/block.json
+msgctxt "block title"
+msgid "Notice banner"
+msgstr "Hinweisbanner"
+
+#: src/cta-banner/block.json
+msgctxt "block description"
+msgid "Prominently highlight important notices, deadlines, or calls to action."
+msgstr "Wichtige Meldungen, Fristen oder Aufrufe deutlich hervorheben."
+
+#: src/cta-banner/block.json
+msgctxt "block keyword"
+msgid "Notice"
+msgstr "Hinweis"
+
+#: src/cta-banner/block.json
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Banner"
+msgstr "Banner"
+
+#: src/cta-banner/block.json
+msgctxt "block keyword"
+msgid "CTA"
+msgstr "CTA"
+
+#: src/download-item/block.json
+msgctxt "block title"
+msgid "Download"
+msgstr "Herunterladen"
+
+#: src/download-item/block.json
+msgctxt "block description"
+msgid "A file in the download list."
+msgstr "Eine Datei in der Download-Liste."
+
+#: src/downloads-list/block.json
+msgctxt "block title"
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/downloads-list/block.json
+msgctxt "block description"
+msgid "Downloadable files with the type and size in the text. Each file is a separate block that can be sorted using drag and drop."
+msgstr "Dateien zum Herunterladen, mit Typ und Größe im Text. Jede Datei ist ein eigener Block und lässt sich per Drag-and-Drop sortieren."
+
+#: src/downloads-list/block.json
+#: src/file-cards/block.json
+msgctxt "block keyword"
+msgid "PDF"
+msgstr "PDF"
+
+#: src/downloads-list/block.json
+msgctxt "block keyword"
+msgid "File"
+msgstr "Datei"
+
+#: src/file-card/block.json
+msgctxt "block title"
+msgid "File"
+msgstr "Datei"
+
+#: src/file-card/block.json
+msgctxt "block description"
+msgid "A file card with a cover, preview, and download."
+msgstr "Eine Dateikarte mit Cover, Vorschau und Download."
+
+#: src/file-cards/block.json
+msgctxt "block title"
+msgid "File cards"
+msgstr "Dateikarten"
+
+#: src/file-cards/block.json
+msgctxt "block description"
+msgid "Files displayed as cards with a cover, open link, and download. Each file is a separate block."
+msgstr "Dateien als Karten mit Cover, Öffnen und Download. Jede Datei ist ein eigener Block."
+
+#: src/file-cards/block.json
+msgctxt "block keyword"
+msgid "Magazine"
+msgstr "Magazin"
+
+#: src/file-cards/block.json
+#: src/latest-posts/block.json
+#: src/link-cards/block.json
+#: src/nav-cards/block.json
+msgctxt "block keyword"
+msgid "Cards"
+msgstr "Karten"
+
+#: src/file-cards/block.json
+msgctxt "block keyword"
+msgid "Dialog"
+msgstr "Dialog"
+
+#: src/form-field/block.json
+msgctxt "block title"
+msgid "Form field"
+msgstr "Formularfeld"
+
+#: src/form-field/block.json
+msgctxt "block description"
+msgid "A field in a form."
+msgstr "Ein Feld in einem Formular."
+
+#: src/form-group/block.json
+msgctxt "block title"
+msgid "Form group"
+msgstr "Formulargruppe"
+
+#: src/form-group/block.json
+msgctxt "block description"
+msgid "Optional group of fields that can be shown or hidden together."
+msgstr "Optionale Gruppe von Feldern. Kann gemeinsam ein- und ausgeblendet werden."
+
+#: src/form/block.json
+msgctxt "block title"
+msgid "Form"
+msgstr "Formular"
+
+#: src/form/block.json
+msgctxt "block description"
+msgid "A form with freely configurable fields. Messages are sent by email."
+msgstr "Formular mit frei kombinierbaren Feldern. Nachrichten gehen per E-Mail raus."
+
+#: src/form/block.json
+#: src/team-member/block.json
+msgctxt "block keyword"
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/form/block.json
+msgctxt "block keyword"
+msgid "Mail"
+msgstr "Mail"
+
+#: src/form/block.json
+msgctxt "block keyword"
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+#: src/hero-banner/block.json
+msgctxt "block title"
+msgid "Hero banner"
+msgstr "Startbanner"
+
+#: src/hero-banner/block.json
+msgctxt "block description"
+msgid "Full-width photo banner or announcement with a poster over a gradient."
+msgstr "Vollflächiges Fotobanner oder Ankündigung mit Poster im Verlauf."
+
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Hero"
+msgstr "Hero"
+
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Poster"
+msgstr "Poster"
+
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Home page"
+msgstr "Startseite"
+
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Highlight"
+msgstr "Highlight"
+
+#: src/hero-banner/block.json
+msgctxt "block keyword"
+msgid "Photo"
+msgstr "Foto"
+
+#: src/hero-slide/block.json
+msgctxt "block title"
+msgid "Slide"
+msgstr "Folie"
+
+#: src/hero-slide/block.json
+msgctxt "block description"
+msgid "A slide in the hero banner."
+msgstr "Eine Folie im Startbanner."
+
+#: src/latest-posts/block.json
+msgctxt "block title"
+msgid "Latest posts"
+msgstr "Letzte Beiträge"
+
+#: src/latest-posts/block.json
+msgctxt "block description"
+msgid "Latest posts as Classic cards, Light cards, compact items, or articles in one to three columns."
+msgstr "Neueste Beiträge als Karte Classic, Karte Light, kompakt oder Artikel, in einer bis drei Spalten."
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "Posts"
+msgstr "Beiträge"
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "List"
+msgstr "Liste"
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "Events"
+msgstr "Events"
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "News"
+msgstr "News"
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "Archive"
+msgstr "Archiv"
+
+#: src/latest-posts/block.json
+msgctxt "block keyword"
+msgid "Articles"
+msgstr "Artikel"
+
+#: src/link-card/block.json
+msgctxt "block title"
+msgid "Link card"
+msgstr "Link Card"
+
+#: src/link-card/block.json
+msgctxt "block description"
+msgid "A card with an icon, heading, text, and link."
+msgstr "Eine Karte mit Icon, Überschrift, Text und Link."
+
+#: src/link-cards/block.json
+msgctxt "block title"
+msgid "Link cards"
+msgstr "Link Cards"
+
+#: src/link-cards/block.json
+msgctxt "block description"
+msgid "Cards with a heading, text, and link. Optional icons, like the year archives."
+msgstr "Karten mit Überschrift, Text und Link. Icons optional, wie die Jahrgangsarchive."
+
+#: src/link-cards/block.json
+msgctxt "block keyword"
+msgid "Links"
+msgstr "Links"
+
+#: src/link-cards/block.json
+#: src/nav-cards/block.json
+#: src/page-nav/block.json
+msgctxt "block keyword"
+msgid "Navigation"
+msgstr "Navigation"
+
+#: src/link-cards/block.json
+msgctxt "block keyword"
+msgid "Icon"
+msgstr "Icon"
+
+#: src/nav-cards/block.json
+msgctxt "block title"
+msgid "Menu cards"
+msgstr "Menükarten"
+
+#: src/nav-cards/block.json
+msgctxt "block description"
+msgid "Links from a WordPress menu displayed as cards with icons. The menu remains editable under Appearance → Menus."
+msgstr "Links aus einem WordPress-Menü als Karten mit Icons. Das Menü bleibt unter Design → Menüs editierbar."
+
+#: src/nav-cards/block.json
+msgctxt "block keyword"
+msgid "Menu"
+msgstr "Menü"
+
+#: src/nav-cards/block.json
+msgctxt "block keyword"
+msgid "Members"
+msgstr "Mitglieder"
+
+#: src/page-nav/block.json
+msgctxt "block title"
+msgid "Page navigation"
+msgstr "Seiten-Navigation"
+
+#: src/page-nav/block.json
+msgctxt "block description"
+msgid "Main page and child pages as compact navigation. The current page is highlighted."
+msgstr "Hauptseite und Unterseiten als kompakte Navigation. Die aktuelle Seite ist hervorgehoben."
+
+#: src/page-nav/block.json
+msgctxt "block keyword"
+msgid "Child pages"
+msgstr "Unterseiten"
+
+#: src/page-nav/block.json
+msgctxt "block keyword"
+msgid "Pages"
+msgstr "Seiten"
+
+#: src/page-nav/block.json
+msgctxt "block keyword"
+msgid "Regional meetings"
+msgstr "Regionaltreffen"
+
+#: src/stat-item/block.json
+msgctxt "block title"
+msgid "Statistic"
+msgstr "Kennzahl"
+
+#: src/stats/block.json
+msgctxt "block title"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: src/stats/block.json
+msgctxt "block description"
+msgid "Clearly display key figures, such as member counts."
+msgstr "Wichtige Zahlen übersichtlich darstellen, zum Beispiel Mitgliederzahlen."
+
+#: src/stats/block.json
+msgctxt "block keyword"
+msgid "Statistics"
+msgstr "Statistik"
+
+#: src/stats/block.json
+msgctxt "block keyword"
+msgid "Number"
+msgstr "Zahl"
+
+#: src/team-member/block.json
+msgctxt "block title"
+msgid "Contact person"
+msgstr "Ansprechpartner"
+
+#: src/team-member/block.json
+msgctxt "block description"
+msgid "Show a person with up to three photos, their role, and contact details."
+msgstr "Eine Person mit bis zu drei Fotos, Aufgabe und Kontaktdaten zeigen."
+
+#: src/team-member/block.json
+msgctxt "block keyword"
+msgid "Team"
+msgstr "Team"
+

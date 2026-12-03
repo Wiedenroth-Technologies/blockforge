@@ -17,48 +17,72 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! $can_edit ) {
-	return;
-}
-?>
-<form method="post" action="options.php">
-	<?php settings_fields( 'blockforge_core_group' ); ?>
 
-	<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-		<?php
-		$ui->heading(
-			__( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' ),
-			__( 'Legen Sie fest, welche mitgelieferten Bausteine beim Bearbeiten einer Seite erscheinen – inklusive Theme-Blöcke und Einbettungen wie YouTube. Ohne eigenes Design in der theme.json sind Bausteine standardmäßig aus. Ausgeblendete Bausteine bleiben in vorhandenen Seiten erhalten.', 'wiedenroth-technologies-blockforge' )
-		);
-		?>
+return static function ( array $blockforge_ctx ): void {
+	extract( $blockforge_ctx, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- admin view context from renderer.
 
-		<?php
-		$current_cat = '';
-		foreach ( $core_catalog as $name => $meta ) :
-			$cat = $meta['category'] ?? 'text';
-			if ( $cat !== $current_cat ) :
-				$current_cat = $cat;
-				?>
-				<p class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>">
-					<?php echo esc_html( $core_labels[ $cat ] ?? $cat ); ?>
-				</p>
-			<?php endif; ?>
-			<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
-				<span class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>"><?php echo esc_html( $meta['title'] ); ?></span>
-				<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-					<input type="hidden" name="<?php echo esc_attr( BLOCKFORGE_OPTION_HIDDEN_CORE ); ?>[<?php echo esc_attr( $name ); ?>]" value="0" />
-					<?php
-					$ui->toggle(
-						BLOCKFORGE_OPTION_HIDDEN_CORE . '[' . $name . ']',
-						! in_array( $name, $hidden_core, true ),
-						__( 'Im Editor zeigen', 'wiedenroth-technologies-blockforge' ),
-						'blockforge-core-' . sanitize_key( $name )
-					);
-					?>
-				</div>
+	if ( ! $can_edit ) {
+		return;
+	}
+	?>
+	<form method="post" action="options.php" <?php $ui->mark_save_form( 'blockforge-core-form' ); ?>>
+		<?php settings_fields( 'blockforge_core_group' ); ?>
+
+		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+			<?php
+			$ui->heading(
+				__( 'WordPress blocks', 'wiedenroth-technologies-blockforge' ),
+				__( 'Choose which included blocks appear when editing a page, including theme blocks and embeds such as YouTube. Without a custom design in theme.json, blocks are off by default. Hidden blocks remain on existing pages.', 'wiedenroth-technologies-blockforge' )
+			);
+			?>
+
+			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+				<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Block', 'wiedenroth-technologies-blockforge' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Enable', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+						foreach ( $core_catalog as $name => $meta ) :
+							$cat   = $meta['category'] ?? 'text';
+							$is_on = ! in_array( $name, $hidden_core, true );
+							$desc  = $core_labels[ $cat ] ?? $cat;
+							?>
+							<tr>
+								<th scope="row">
+									<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php echo esc_html( $meta['title'] ); ?></span>
+									<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php echo esc_html( $desc ); ?></span>
+								</th>
+								<td>
+									<?php
+									$ui->badge(
+										$is_on ? 'ok' : 'off',
+										$is_on ? __( 'Visible', 'wiedenroth-technologies-blockforge' ) : __( 'Hidden', 'wiedenroth-technologies-blockforge' )
+									);
+									?>
+								</td>
+								<td>
+									<input type="hidden" name="<?php echo esc_attr( BLOCKFORGE_OPTION_HIDDEN_CORE ); ?>[<?php echo esc_attr( $name ); ?>]" value="0" />
+									<?php
+									$ui->toggle(
+										BLOCKFORGE_OPTION_HIDDEN_CORE . '[' . $name . ']',
+										$is_on,
+										__( 'Show in editor', 'wiedenroth-technologies-blockforge' ),
+										'blockforge-core-' . sanitize_key( $name )
+									);
+									?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
 			</div>
-		<?php endforeach; ?>
-	</section>
-
-	<?php BlockForge_Admin::save_actions( $ui, __( 'Bausteine speichern', 'wiedenroth-technologies-blockforge' ) ); ?>
-</form>
+		</div>
+	</form>
+	<?php $ui->render_save_bar( 'blockforge-core-form', __( 'Save blocks', 'wiedenroth-technologies-blockforge' ) ); ?>
+	<?php
+};

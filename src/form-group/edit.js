@@ -32,7 +32,7 @@ function GroupAppender() {
 				)
 			}
 		>
-			{ __( '+ Feld hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+			{ __( '+ Add field', 'wiedenroth-technologies-blockforge' ) }
 		</button>
 	);
 }
@@ -102,40 +102,40 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Gruppe', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Group', 'wiedenroth-technologies-blockforge' ) }>
 					<TextControl
-						label={ __( 'Gruppenname', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Group name', 'wiedenroth-technologies-blockforge' ) }
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
-						placeholder={ __( 'z. B. Partnerangaben', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'e.g., partner details', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<TextControl
-						label={ __( 'Hinweis', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Notice', 'wiedenroth-technologies-blockforge' ) }
 						value={ help || '' }
 						onChange={ ( value ) => setAttributes( { help: value } ) }
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Sichtbarkeit', 'wiedenroth-technologies-blockforge' ) } initialOpen={ isConditional }>
+				<PanelBody title={ __( 'Visibility', 'wiedenroth-technologies-blockforge' ) } initialOpen={ isConditional }>
 					<p className="wtbf-groups-help">
-						{ __( 'Steuert alle Felder in dieser Gruppe gemeinsam.', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'Controls all fields in this group together.', 'wiedenroth-technologies-blockforge' ) }
 					</p>
 					<VisibilityControls
 						showWhenField={ showWhenField }
 						showWhenValue={ showWhenValue }
 						siblings={ siblings }
 						onChange={ ( patch ) => setAttributes( patch ) }
-						emptyLabel={ __( 'Gruppe immer sichtbar', 'wiedenroth-technologies-blockforge' ) }
+						emptyLabel={ __( 'Always show group', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>
 				<div className="wtbf-form-group__head">
 					<strong className="wtbf-form-group__title">
-						{ label || __( 'Gruppe', 'wiedenroth-technologies-blockforge' ) }
+						{ label || __( 'Group', 'wiedenroth-technologies-blockforge' ) }
 					</strong>
 					{ isConditional ? (
 						<span className="wtbf-form-group__badge">
-							{ __( 'bedingt sichtbar', 'wiedenroth-technologies-blockforge' ) }
+							{ __( 'Conditionally visible', 'wiedenroth-technologies-blockforge' ) }
 						</span>
 					) : null }
 					{ help ? <p className="wtbf-form-field__help">{ help }</p> : null }

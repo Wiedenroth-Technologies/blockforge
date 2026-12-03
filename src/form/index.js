@@ -9,6 +9,6 @@ export const settings = {
 	edit: Edit,
 	save,
 	__experimentalLabel() {
-		return __( 'Formular', 'wiedenroth-technologies-blockforge' );
+		return __( 'Form', 'wiedenroth-technologies-blockforge' );
 	},
 };

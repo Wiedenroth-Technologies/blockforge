@@ -1,41 +1,52 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "wt/stat-item",
-	"title": "Kennzahl",
-	"category": "wiedenroth-technologies-blockforge",
-	"icon": "plus-alt2",
-	"parent": [ "wt/stats" ],
-	"textdomain": "wiedenroth-technologies-blockforge",
-	"supports": {
-		"html": false,
-		"reusable": false,
-		"color": {
-			"background": true,
-			"text": true
-		},
-		"spacing": {
-			"padding": true
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true
-		},
-		"border": {
-			"radius": true,
-			"color": true,
-			"width": true,
-			"style": true
-		},
-		"interactivity": {
-			"clientNavigation": true
-		}
-	},
-	"attributes": {
-		"value": { "type": "string", "default": "" },
-		"label": { "type": "string", "default": "" },
-		"icon": { "type": "string", "default": "" }
-	},
-	"editorScript": "wt-blockforge-editor",
-	"editorStyle": "wt-blockforge-editor-style"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/stat-item",
+  "title": "Statistic",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "plus-alt2",
+  "parent": [
+    "wt/stats"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "border": {
+      "radius": true,
+      "color": true,
+      "width": true,
+      "style": true
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "icon": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
 }

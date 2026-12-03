@@ -116,7 +116,8 @@ class BlockForge_Form_Submissions {
 			if ( 0 === $batch_deleted ) {
 				break;
 			}
-		} while ( count( $ids ) >= 100 );
+			$blockforge_batch_count = count( $ids );
+		} while ( $blockforge_batch_count >= 100 );
 
 		return $deleted;
 	}
@@ -153,14 +154,14 @@ class BlockForge_Form_Submissions {
 			self::POST_TYPE,
 			array(
 				'labels'              => array(
-					'name'               => __( 'Formulareingänge', 'wiedenroth-technologies-blockforge' ),
-					'singular_name'      => __( 'Formulareingang', 'wiedenroth-technologies-blockforge' ),
-					'menu_name'          => __( 'Formulare', 'wiedenroth-technologies-blockforge' ),
-					'search_items'       => __( 'Eingänge suchen', 'wiedenroth-technologies-blockforge' ),
-					'not_found'          => __( 'Keine Eingänge gefunden.', 'wiedenroth-technologies-blockforge' ),
-					'not_found_in_trash' => __( 'Keine Eingänge im Papierkorb.', 'wiedenroth-technologies-blockforge' ),
-					'view_item'          => __( 'Eingang ansehen', 'wiedenroth-technologies-blockforge' ),
-					'all_items'          => __( 'Alle Eingänge', 'wiedenroth-technologies-blockforge' ),
+					'name'               => __( 'Form submissions', 'wiedenroth-technologies-blockforge' ),
+					'singular_name'      => __( 'Form submission', 'wiedenroth-technologies-blockforge' ),
+					'menu_name'          => __( 'Forms', 'wiedenroth-technologies-blockforge' ),
+					'search_items'       => __( 'Search submissions', 'wiedenroth-technologies-blockforge' ),
+					'not_found'          => __( 'No submissions found.', 'wiedenroth-technologies-blockforge' ),
+					'not_found_in_trash' => __( 'No submissions in the Trash.', 'wiedenroth-technologies-blockforge' ),
+					'view_item'          => __( 'View submission', 'wiedenroth-technologies-blockforge' ),
+					'all_items'          => __( 'All submissions', 'wiedenroth-technologies-blockforge' ),
 				),
 				'public'              => false,
 				'show_ui'             => true,
@@ -271,7 +272,7 @@ class BlockForge_Form_Submissions {
 	 */
 	public static function handle_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Keine Berechtigung.', 'wiedenroth-technologies-blockforge' ) );
+			wp_die( esc_html__( 'You do not have permission.', 'wiedenroth-technologies-blockforge' ) );
 		}
 
 		$entry_id = isset( $_GET['entry'] ) ? absint( $_GET['entry'] ) : 0;
@@ -339,13 +340,13 @@ class BlockForge_Form_Submissions {
 
 		$title_bits = array_filter(
 			array(
-				'' !== $subject ? $subject : ( '' !== $form_id ? $form_id : __( 'Formular', 'wiedenroth-technologies-blockforge' ) ),
+				'' !== $subject ? $subject : ( '' !== $form_id ? $form_id : __( 'Form', 'wiedenroth-technologies-blockforge' ) ),
 				'' !== $name ? $name : $email,
 			)
 		);
 		$title = implode( ' — ', $title_bits );
 		if ( '' === $title ) {
-			$title = __( 'Formulareingang', 'wiedenroth-technologies-blockforge' );
+			$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 		}
 
 		$rows = array();
@@ -370,7 +371,7 @@ class BlockForge_Form_Submissions {
 			}
 			$value = $clean[ $id ] ?? '';
 			if ( 'checkbox' === $type ) {
-				$value = '' !== $value ? __( 'Ja', 'wiedenroth-technologies-blockforge' ) : __( 'Nein', 'wiedenroth-technologies-blockforge' );
+				$value = '' !== $value ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' );
 			}
 			$rows[] = array(
 				'id'    => $id,
@@ -428,11 +429,11 @@ class BlockForge_Form_Submissions {
 	public static function columns( array $columns ): array {
 		return array(
 			'cb'         => $columns['cb'] ?? '<input type="checkbox" />',
-			'title'      => __( 'Eingang', 'wiedenroth-technologies-blockforge' ),
-			'wtbf_form'  => __( 'Formular', 'wiedenroth-technologies-blockforge' ),
-			'wtbf_email' => __( 'E-Mail', 'wiedenroth-technologies-blockforge' ),
-			'wtbf_mail'  => __( 'Versendet', 'wiedenroth-technologies-blockforge' ),
-			'date'       => __( 'Datum', 'wiedenroth-technologies-blockforge' ),
+			'title'      => __( 'Submission', 'wiedenroth-technologies-blockforge' ),
+			'wtbf_form'  => __( 'Form', 'wiedenroth-technologies-blockforge' ),
+			'wtbf_email' => __( 'Email', 'wiedenroth-technologies-blockforge' ),
+			'wtbf_mail'  => __( 'Sent', 'wiedenroth-technologies-blockforge' ),
+			'date'       => __( 'Date', 'wiedenroth-technologies-blockforge' ),
 		);
 	}
 
@@ -454,7 +455,7 @@ class BlockForge_Form_Submissions {
 		}
 		if ( 'wtbf_mail' === $column ) {
 			$mailed = '1' === (string) get_post_meta( $post_id, '_wtbf_form_mailed', true );
-			echo esc_html( $mailed ? __( 'Ja', 'wiedenroth-technologies-blockforge' ) : __( 'Nein', 'wiedenroth-technologies-blockforge' ) );
+			echo esc_html( $mailed ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' ) );
 		}
 	}
 

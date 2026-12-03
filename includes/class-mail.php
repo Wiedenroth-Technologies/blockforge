@@ -181,12 +181,25 @@ class BlockForge_Mail {
 	 */
 	public function save(): void {
 		if ( ! BlockForge_Admin::can_save() ) {
-			wp_die( esc_html__( 'Keine Berechtigung.', 'wiedenroth-technologies-blockforge' ) );
+			wp_die( esc_html__( 'You do not have permission.', 'wiedenroth-technologies-blockforge' ) );
 		}
 
 		check_admin_referer( 'blockforge_save_mail' );
 
-		$posted = isset( $_POST['blockforge_mail'] ) && is_array( $_POST['blockforge_mail'] ) ? wp_unslash( $_POST['blockforge_mail'] ) : array();
+		$posted = array();
+		if ( isset( $_POST['blockforge_mail'] ) && is_array( $_POST['blockforge_mail'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per-field below.
+			$posted_raw = wp_unslash( $_POST['blockforge_mail'] );
+			if ( is_array( $posted_raw ) ) {
+				foreach ( $posted_raw as $blockforge_mail_key => $blockforge_mail_value ) {
+					$key = sanitize_key( (string) $blockforge_mail_key );
+					if ( '' === $key ) {
+						continue;
+					}
+					$posted[ $key ] = is_scalar( $blockforge_mail_value ) ? sanitize_text_field( (string) $blockforge_mail_value ) : '';
+				}
+			}
+		}
 		$this->persist( $posted );
 
 		$do_test = isset( $_POST['blockforge_mail_action'] ) && 'test' === sanitize_key( (string) wp_unslash( $_POST['blockforge_mail_action'] ) );
@@ -209,8 +222,8 @@ class BlockForge_Mail {
 			return false;
 		}
 
-		$subject = __( 'Testmail von BlockForge', 'wiedenroth-technologies-blockforge' );
-		$body    = __( 'Wenn diese Mail ankommt, nutzt die Website den hier eingestellten Versandweg.', 'wiedenroth-technologies-blockforge' );
+		$subject = __( 'Test email from BlockForge', 'wiedenroth-technologies-blockforge' );
+		$body    = __( 'If this email arrives, the website is using the delivery method configured here.', 'wiedenroth-technologies-blockforge' );
 
 		$settings = self::settings();
 		if ( 'smtp' !== $settings['transport'] || 'auto' !== $settings['encryption'] ) {

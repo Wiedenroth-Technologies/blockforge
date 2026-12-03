@@ -57,18 +57,18 @@ class BlockForge_Admin {
 		}
 
 		$tabs = array(
-			'blocks' => __( 'Bausteine', 'wiedenroth-technologies-blockforge' ),
+			'blocks' => __( 'Blocks', 'wiedenroth-technologies-blockforge' ),
 		);
 
 		if ( ! $light_mode ) {
-			$tabs['core'] = __( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' );
+			$tabs['core'] = __( 'WordPress blocks', 'wiedenroth-technologies-blockforge' );
 		}
 
-		$tabs['content']  = __( 'Inhalte', 'wiedenroth-technologies-blockforge' );
-		$tabs['comments'] = __( 'Kommentare', 'wiedenroth-technologies-blockforge' );
-		$tabs['images']   = __( 'Bilder', 'wiedenroth-technologies-blockforge' );
-		$tabs['mail']     = __( 'E-Mail', 'wiedenroth-technologies-blockforge' );
-		$tabs['forms']    = __( 'Formulare', 'wiedenroth-technologies-blockforge' );
+		$tabs['content']  = __( 'Content', 'wiedenroth-technologies-blockforge' );
+		$tabs['comments'] = __( 'Comments', 'wiedenroth-technologies-blockforge' );
+		$tabs['images']   = __( 'Images', 'wiedenroth-technologies-blockforge' );
+		$tabs['mail']     = __( 'Email', 'wiedenroth-technologies-blockforge' );
+		$tabs['forms']    = __( 'Forms', 'wiedenroth-technologies-blockforge' );
 
 		/**
 		 * Extra or modified BlockForge admin tabs (slug => label).
@@ -89,7 +89,7 @@ class BlockForge_Admin {
 		 */
 		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
 		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
-			$tabs['forms'] = __( 'Formulare', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
+			$tabs['forms'] = __( 'Forms', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
 		}
 
 		return $tabs;
@@ -375,7 +375,7 @@ class BlockForge_Admin {
 		$url = admin_url( 'admin.php?page=' . BLOCKFORGE_SLUG );
 		array_unshift(
 			$links,
-			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Einstellungen', 'wiedenroth-technologies-blockforge' ) . '</a>'
+			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wiedenroth-technologies-blockforge' ) . '</a>'
 		);
 		return $links;
 	}
@@ -404,8 +404,8 @@ class BlockForge_Admin {
 
 		$this->ui->footer(
 			array(
-				__( 'Impressum', 'wiedenroth-technologies-blockforge' )   => $impressum,
-				__( 'Datenschutz', 'wiedenroth-technologies-blockforge' ) => $datenschutz,
+				__( 'Legal notice', 'wiedenroth-technologies-blockforge' )   => $impressum,
+				__( 'Privacy', 'wiedenroth-technologies-blockforge' ) => $datenschutz,
 				'BlockForge'                         => $product_url,
 			),
 			$product_url,
@@ -508,7 +508,7 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Stroke SVG markup for empty states (same style as SentryGate/ConsentGate).
+	 * Stroke SVG markup for empty states (kit empty__icon tile).
 	 *
 	 * @param string $icon Icon key: inbox|list|mail.
 	 */

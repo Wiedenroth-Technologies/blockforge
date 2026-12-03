@@ -26,9 +26,9 @@ if ( $can_edit ) {
 <div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 	<?php
 	$ui->heading(
-		__( 'Bilder', 'wiedenroth-technologies-blockforge' ),
-		__( 'Hochgeladene Bilder werden verkleinert und auf der Website in der passenden Breite sowie als WebP oder AVIF ausgeliefert – vergleichbar mit der Image-Optimierung in Next.js.', 'wiedenroth-technologies-blockforge' ),
-		__( 'SVG, animierte GIFs und Dateien außerhalb der Mediathek bleiben unverändert.', 'wiedenroth-technologies-blockforge' )
+		__( 'Images', 'wiedenroth-technologies-blockforge' ),
+		__( 'Uploaded images are resized and delivered at the appropriate width as WebP or AVIF, similar to image optimization in Next.js.', 'wiedenroth-technologies-blockforge' ),
+		__( 'SVG files, animated GIFs, and files outside the Media Library remain unchanged.', 'wiedenroth-technologies-blockforge' )
 	);
 	?>
 
@@ -36,24 +36,24 @@ if ( $can_edit ) {
 		<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 			<thead>
 				<tr>
-					<th scope="col"><?php esc_html_e( 'Einstellung', 'wiedenroth-technologies-blockforge' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Setting', 'wiedenroth-technologies-blockforge' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
 					<?php if ( $can_edit ) : ?>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Steuerung', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Control', 'wiedenroth-technologies-blockforge' ); ?></span></th>
 					<?php endif; ?>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
 					<th scope="row">
-						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Optimierung', 'wiedenroth-technologies-blockforge' ); ?></span>
-						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Beim Hochladen werden zu große Bilder verkleinert und komprimiert.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Optimization', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Oversized images are resized and compressed during upload.', 'wiedenroth-technologies-blockforge' ); ?></span>
 					</th>
 					<td>
 						<?php
 						$ui->badge(
 							! empty( $images['enabled'] ) ? 'ok' : 'off',
-							! empty( $images['enabled'] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
+							! empty( $images['enabled'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
 						);
 						?>
 					</td>
@@ -64,7 +64,7 @@ if ( $can_edit ) {
 							$ui->toggle(
 								BLOCKFORGE_OPTION_IMAGES . '[enabled]',
 								! empty( $images['enabled'] ),
-								__( 'Uploads und Auslieferung optimieren', 'wiedenroth-technologies-blockforge' ),
+								__( 'Optimize uploads and delivery', 'wiedenroth-technologies-blockforge' ),
 								'blockforge-images-enabled'
 							);
 							?>
@@ -73,14 +73,14 @@ if ( $can_edit ) {
 				</tr>
 				<tr>
 					<th scope="row">
-						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Moderne Formate', 'wiedenroth-technologies-blockforge' ); ?></span>
-						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'WebP und AVIF. PNG/WebP mit Transparenz bleiben unverändert.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Modern formats', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'WebP and AVIF. Transparent PNG and WebP images remain unchanged.', 'wiedenroth-technologies-blockforge' ); ?></span>
 					</th>
 					<td>
 						<?php
 						$ui->badge(
 							! empty( $images['modern_formats'] ) ? 'ok' : 'off',
-							! empty( $images['modern_formats'] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
+							! empty( $images['modern_formats'] ) ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
 						);
 						?>
 					</td>
@@ -91,7 +91,7 @@ if ( $can_edit ) {
 							$ui->toggle(
 								BLOCKFORGE_OPTION_IMAGES . '[modern_formats]',
 								! empty( $images['modern_formats'] ),
-								__( 'WebP und AVIF verwenden', 'wiedenroth-technologies-blockforge' ),
+								__( 'Use WebP and AVIF', 'wiedenroth-technologies-blockforge' ),
 								'blockforge-images-modern'
 							);
 							?>
@@ -100,8 +100,8 @@ if ( $can_edit ) {
 				</tr>
 				<tr>
 					<th scope="row">
-						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Qualität', 'wiedenroth-technologies-blockforge' ); ?></span>
-						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( '1–100. 75 entspricht dem Next.js-Standard.', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Quality', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( '1–100. 75 is the Next.js default.', 'wiedenroth-technologies-blockforge' ); ?></span>
 					</th>
 					<td>
 						<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>"><?php echo esc_html( (string) (int) $images['quality'] ); ?></span>
@@ -121,8 +121,8 @@ if ( $can_edit ) {
 				</tr>
 				<tr>
 					<th scope="row">
-						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Maximale Kantenlänge', 'wiedenroth-technologies-blockforge' ); ?></span>
-						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Pixel. Größere Uploads werden heruntergerechnet (Standard 2560).', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Maximum edge length', 'wiedenroth-technologies-blockforge' ); ?></span>
+						<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php esc_html_e( 'Pixels. Larger uploads are resized (default: 2560).', 'wiedenroth-technologies-blockforge' ); ?></span>
 					</th>
 					<td>
 						<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>"><?php echo esc_html( (string) (int) $images['max_dimension'] ); ?></span>
@@ -148,5 +148,5 @@ if ( $can_edit ) {
 <?php
 if ( $can_edit ) {
 	echo '</form>';
-	$ui->render_save_bar( 'blockforge-images-form', __( 'Bild-Einstellungen speichern', 'wiedenroth-technologies-blockforge' ) );
+	$ui->render_save_bar( 'blockforge-images-form', __( 'Save image settings', 'wiedenroth-technologies-blockforge' ) );
 }

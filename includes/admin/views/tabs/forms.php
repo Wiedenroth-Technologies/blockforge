@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $inbox_tab         = isset( $inbox_tab ) ? sanitize_key( (string) $inbox_tab ) : 'forms';
 $inbox_form_id     = isset( $inbox_form_id ) ? sanitize_key( (string) $inbox_form_id ) : '';
-$inbox_heading     = isset( $inbox_heading ) ? (string) $inbox_heading : __( 'Formulare', 'wiedenroth-technologies-blockforge' );
-$inbox_description = isset( $inbox_description ) ? (string) $inbox_description : __( 'Eingänge von Formular-Blöcken auf der Website. Benachrichtigungen gehen weiterhin per E-Mail raus. Gespeicherte Eingänge werden nach einem Jahr automatisch gelöscht (außer dauerhaft markierte).', 'wiedenroth-technologies-blockforge' );
+$inbox_heading     = isset( $inbox_heading ) ? (string) $inbox_heading : __( 'Forms', 'wiedenroth-technologies-blockforge' );
+$inbox_description = isset( $inbox_description ) ? (string) $inbox_description : __( 'Submissions from form blocks on the website. Notifications are still sent by email. Saved submissions are automatically deleted after one year unless marked as permanent.', 'wiedenroth-technologies-blockforge' );
 $inbox_exclude     = isset( $inbox_exclude_form_ids ) && is_array( $inbox_exclude_form_ids )
 	? array_values( array_filter( array_map( 'sanitize_key', $inbox_exclude_form_ids ) ) )
 	: array();
@@ -49,21 +49,21 @@ $entry_id = isset( $_GET['entry'] ) ? absint( $_GET['entry'] ) : 0;
 $notice = isset( $_GET['blockforge_forms'] ) ? sanitize_key( (string) wp_unslash( $_GET['blockforge_forms'] ) ) : '';
 
 if ( 'deleted' === $notice ) {
-	$ui->notice( 'success', __( 'Eingang gelöscht.', 'wiedenroth-technologies-blockforge' ) );
+	$ui->notice( 'success', __( 'Submission deleted.', 'wiedenroth-technologies-blockforge' ) );
 }
 
 if ( $entry_id > 0 ) {
 	$entry = get_post( $entry_id );
 	if ( ! $entry instanceof WP_Post || BlockForge_Form_Submissions::POST_TYPE !== $entry->post_type ) {
-		$ui->notice( 'error', __( 'Diesen Eingang gibt es nicht mehr.', 'wiedenroth-technologies-blockforge' ) );
+		$ui->notice( 'error', __( 'This submission no longer exists.', 'wiedenroth-technologies-blockforge' ) );
 		$entry_id = 0;
 	} else {
 		$form_id = (string) get_post_meta( $entry->ID, '_wtbf_form_id', true );
 		if ( '' !== $inbox_form_id && $form_id !== $inbox_form_id ) {
-			$ui->notice( 'error', __( 'Dieser Eingang gehört nicht zu diesem Bereich.', 'wiedenroth-technologies-blockforge' ) );
+			$ui->notice( 'error', __( 'This submission does not belong to this section.', 'wiedenroth-technologies-blockforge' ) );
 			$entry_id = 0;
 		} elseif ( '' === $inbox_form_id && in_array( sanitize_key( $form_id ), $inbox_exclude, true ) ) {
-			$ui->notice( 'error', __( 'Dieser Eingang wird in einem eigenen Bereich angezeigt.', 'wiedenroth-technologies-blockforge' ) );
+			$ui->notice( 'error', __( 'This submission is displayed in a separate section.', 'wiedenroth-technologies-blockforge' ) );
 			$entry_id = 0;
 		}
 	}
@@ -87,7 +87,7 @@ if ( $entry_id > 0 ) {
 		);
 		$entry_title = get_the_title( $entry );
 		if ( '' === $entry_title ) {
-			$entry_title = __( 'Formulareingang', 'wiedenroth-technologies-blockforge' );
+			$entry_title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 		}
 		?>
 		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
@@ -101,41 +101,41 @@ if ( $entry_id > 0 ) {
 				<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 					<thead>
 						<tr>
-							<th scope="col"><?php esc_html_e( 'Angabe', 'wiedenroth-technologies-blockforge' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Wert', 'wiedenroth-technologies-blockforge' ); ?></th>
-							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Aktionen', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+							<th scope="col"><?php esc_html_e( 'Information', 'wiedenroth-technologies-blockforge' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Value', 'wiedenroth-technologies-blockforge' ); ?></th>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'wiedenroth-technologies-blockforge' ); ?></span></th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Formular-ID', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Form ID', 'wiedenroth-technologies-blockforge' ); ?></span>
 							</th>
 							<td><?php echo esc_html( '' !== $form_id ? $form_id : '—' ); ?></td>
 							<td>
 								<div class="<?php echo esc_attr( $ui->cls( 'table__actions' ) ); ?>">
-									<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'Zur Liste', 'wiedenroth-technologies-blockforge' ); ?></a>
-									<a class="<?php echo esc_attr( $ui->cls( 'table__action', 'danger' ) ); ?>" href="<?php echo esc_url( $delete_url ); ?>"><?php esc_html_e( 'Löschen', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'Back to list', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<a class="<?php echo esc_attr( $ui->cls( 'table__action', 'danger' ) ); ?>" href="<?php echo esc_url( $delete_url ); ?>"><?php esc_html_e( 'Delete', 'wiedenroth-technologies-blockforge' ); ?></a>
 								</div>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Betreff', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Subject', 'wiedenroth-technologies-blockforge' ); ?></span>
 							</th>
 							<td><?php echo esc_html( '' !== $subject ? $subject : '—' ); ?></td>
 							<td></td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Empfänger', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Recipient', 'wiedenroth-technologies-blockforge' ); ?></span>
 							</th>
 							<td><?php echo esc_html( '' !== $recipient ? $recipient : '—' ); ?></td>
 							<td></td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Seite', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Page', 'wiedenroth-technologies-blockforge' ); ?></span>
 							</th>
 							<td>
 								<?php if ( $page_id > 0 ) : ?>
@@ -147,30 +147,30 @@ if ( $entry_id > 0 ) {
 							<td>
 								<?php if ( $page_id > 0 ) : ?>
 									<div class="<?php echo esc_attr( $ui->cls( 'table__actions' ) ); ?>">
-										<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( (string) get_edit_post_link( $page_id ) ); ?>"><?php esc_html_e( 'Bearbeiten', 'wiedenroth-technologies-blockforge' ); ?></a>
-										<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( (string) get_permalink( $page_id ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Ansehen', 'wiedenroth-technologies-blockforge' ); ?></a>
+										<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( (string) get_edit_post_link( $page_id ) ); ?>"><?php esc_html_e( 'Edit', 'wiedenroth-technologies-blockforge' ); ?></a>
+										<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( (string) get_permalink( $page_id ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View', 'wiedenroth-technologies-blockforge' ); ?></a>
 									</div>
 								<?php endif; ?>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'E-Mail versendet', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Email sent', 'wiedenroth-technologies-blockforge' ); ?></span>
 							</th>
 							<td>
-								<?php $ui->badge( $mailed ? 'ok' : 'warn', $mailed ? __( 'Ja', 'wiedenroth-technologies-blockforge' ) : __( 'Nein', 'wiedenroth-technologies-blockforge' ) ); ?>
+								<?php $ui->badge( $mailed ? 'ok' : 'warn', $mailed ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' ) ); ?>
 							</td>
 							<td></td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Aufbewahrung', 'wiedenroth-technologies-blockforge' ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php esc_html_e( 'Retention', 'wiedenroth-technologies-blockforge' ); ?></span>
 								<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>">
-									<?php echo esc_html( $retained ? __( 'Keine Auto-Löschung', 'wiedenroth-technologies-blockforge' ) : __( 'Standard: 1 Jahr', 'wiedenroth-technologies-blockforge' ) ); ?>
+									<?php echo esc_html( $retained ? __( 'No automatic deletion', 'wiedenroth-technologies-blockforge' ) : __( 'Default: 1 year', 'wiedenroth-technologies-blockforge' ) ); ?>
 								</span>
 							</th>
 							<td>
-								<?php $ui->badge( $retained ? 'ok' : 'off', $retained ? __( 'Dauerhaft', 'wiedenroth-technologies-blockforge' ) : __( 'Standard', 'wiedenroth-technologies-blockforge' ) ); ?>
+								<?php $ui->badge( $retained ? 'ok' : 'off', $retained ? __( 'Permanent', 'wiedenroth-technologies-blockforge' ) : __( 'Default', 'wiedenroth-technologies-blockforge' ) ); ?>
 							</td>
 							<td></td>
 						</tr>
@@ -209,16 +209,16 @@ if ( $entry_id > 0 ) {
 		</div>
 
 		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
-			<?php $ui->heading( __( 'Felder', 'wiedenroth-technologies-blockforge' ) ); ?>
+			<?php $ui->heading( __( 'Fields', 'wiedenroth-technologies-blockforge' ) ); ?>
 			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
 				<?php if ( array() === $fields ) : ?>
-					<?php BlockForge_Admin::empty_state( $ui, __( 'Keine Felder gespeichert.', 'wiedenroth-technologies-blockforge' ), '', 'list' ); ?>
+					<?php BlockForge_Admin::empty_state( $ui, __( 'No fields saved.', 'wiedenroth-technologies-blockforge' ), '', 'list' ); ?>
 				<?php else : ?>
 					<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 						<thead>
 							<tr>
-								<th scope="col"><?php esc_html_e( 'Feld', 'wiedenroth-technologies-blockforge' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'Wert', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Field', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Value', 'wiedenroth-technologies-blockforge' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -290,8 +290,8 @@ $pages = max( 1, (int) $query->max_num_pages );
 			<?php
 			BlockForge_Admin::empty_state(
 				$ui,
-				__( 'Noch keine Formulareingänge.', 'wiedenroth-technologies-blockforge' ),
-				__( 'Sobald Besucher Formulare absenden, erscheinen die Eingänge hier.', 'wiedenroth-technologies-blockforge' ),
+				__( 'No form submissions yet.', 'wiedenroth-technologies-blockforge' ),
+				__( 'Submissions appear here when visitors submit forms.', 'wiedenroth-technologies-blockforge' ),
 				'inbox'
 			);
 			?>
@@ -299,10 +299,10 @@ $pages = max( 1, (int) $query->max_num_pages );
 			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Eingang', 'wiedenroth-technologies-blockforge' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Versendet', 'wiedenroth-technologies-blockforge' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Datum', 'wiedenroth-technologies-blockforge' ); ?></th>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Aktionen', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<th scope="col"><?php esc_html_e( 'Submission', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Sent', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Date', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'wiedenroth-technologies-blockforge' ); ?></span></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -312,7 +312,7 @@ $pages = max( 1, (int) $query->max_num_pages );
 						$post_id = (int) get_the_ID();
 						$title   = get_the_title();
 						if ( '' === $title ) {
-							$title = __( 'Formulareingang', 'wiedenroth-technologies-blockforge' );
+							$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 						}
 						$row_form_id = (string) get_post_meta( $post_id, '_wtbf_form_id', true );
 						$subject     = (string) get_post_meta( $post_id, '_wtbf_form_subject', true );
@@ -340,7 +340,7 @@ $pages = max( 1, (int) $query->max_num_pages );
 								<?php endif; ?>
 							</th>
 							<td>
-								<?php $ui->badge( $mailed ? 'ok' : 'warn', $mailed ? __( 'Ja', 'wiedenroth-technologies-blockforge' ) : __( 'Nein', 'wiedenroth-technologies-blockforge' ) ); ?>
+								<?php $ui->badge( $mailed ? 'ok' : 'warn', $mailed ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' ) ); ?>
 							</td>
 							<td>
 								<span class="<?php echo esc_attr( $ui->cls( 'table__date' ) ); ?>">
@@ -349,7 +349,7 @@ $pages = max( 1, (int) $query->max_num_pages );
 							</td>
 							<td>
 								<div class="<?php echo esc_attr( $ui->cls( 'table__actions' ) ); ?>">
-									<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( $entry_url ); ?>"><?php esc_html_e( 'Öffnen', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<a class="<?php echo esc_attr( $ui->cls( 'table__action' ) ); ?>" href="<?php echo esc_url( $entry_url ); ?>"><?php esc_html_e( 'Open', 'wiedenroth-technologies-blockforge' ); ?></a>
 								</div>
 							</td>
 						</tr>

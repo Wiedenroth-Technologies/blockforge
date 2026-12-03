@@ -27,8 +27,8 @@ if ( ! $can_edit ) {
 	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 		<?php
 		$ui->heading(
-			__( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' ),
-			__( 'Legen Sie fest, welche mitgelieferten Bausteine beim Bearbeiten einer Seite erscheinen – inklusive Theme-Blöcke und Einbettungen wie YouTube. Ohne eigenes Design in der theme.json sind Bausteine standardmäßig aus. Ausgeblendete Bausteine bleiben in vorhandenen Seiten erhalten.', 'wiedenroth-technologies-blockforge' )
+			__( 'WordPress blocks', 'wiedenroth-technologies-blockforge' ),
+			__( 'Choose which included blocks appear when editing a page, including theme blocks and embeds such as YouTube. Without a custom design in theme.json, blocks are off by default. Hidden blocks remain on existing pages.', 'wiedenroth-technologies-blockforge' )
 		);
 		?>
 
@@ -36,9 +36,9 @@ if ( ! $can_edit ) {
 			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Baustein', 'wiedenroth-technologies-blockforge' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Block', 'wiedenroth-technologies-blockforge' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Aktivieren', 'wiedenroth-technologies-blockforge' ); ?></span></th>
+						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Enable', 'wiedenroth-technologies-blockforge' ); ?></span></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -57,7 +57,7 @@ if ( ! $can_edit ) {
 								<?php
 								$ui->badge(
 									$is_on ? 'ok' : 'off',
-									$is_on ? __( 'Sichtbar', 'wiedenroth-technologies-blockforge' ) : __( 'Ausgeblendet', 'wiedenroth-technologies-blockforge' )
+									$is_on ? __( 'Visible', 'wiedenroth-technologies-blockforge' ) : __( 'Hidden', 'wiedenroth-technologies-blockforge' )
 								);
 								?>
 							</td>
@@ -67,7 +67,7 @@ if ( ! $can_edit ) {
 								$ui->toggle(
 									BLOCKFORGE_OPTION_HIDDEN_CORE . '[' . $name . ']',
 									$is_on,
-									__( 'Im Editor zeigen', 'wiedenroth-technologies-blockforge' ),
+									__( 'Show in editor', 'wiedenroth-technologies-blockforge' ),
 									'blockforge-core-' . sanitize_key( $name )
 								);
 								?>
@@ -79,4 +79,4 @@ if ( ! $can_edit ) {
 		</div>
 	</div>
 </form>
-<?php $ui->render_save_bar( 'blockforge-core-form', __( 'Bausteine speichern', 'wiedenroth-technologies-blockforge' ) ); ?>
+<?php $ui->render_save_bar( 'blockforge-core-form', __( 'Save blocks', 'wiedenroth-technologies-blockforge' ) ); ?>

@@ -1,35 +1,73 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "wt/form-field",
-	"title": "Formularfeld",
-	"category": "wiedenroth-technologies-blockforge",
-	"icon": "editor-textcolor",
-	"description": "Ein Feld in einem Formular.",
-	"parent": [ "wt/form", "wt/form-group" ],
-	"textdomain": "wiedenroth-technologies-blockforge",
-	"usesContext": [ "wt/formFieldGroups" ],
-	"supports": {
-		"html": false,
-		"reusable": false,
-		"customClassName": false,
-		"interactivity": {
-			"clientNavigation": true
-		}
-	},
-	"attributes": {
-		"fieldId": { "type": "string", "default": "" },
-		"type": { "type": "string", "default": "text" },
-		"label": { "type": "string", "default": "" },
-		"placeholder": { "type": "string", "default": "" },
-		"help": { "type": "string", "default": "" },
-		"options": { "type": "string", "default": "" },
-		"required": { "type": "boolean", "default": false },
-		"width": { "type": "string", "default": "full" },
-		"groupId": { "type": "string", "default": "" },
-		"showWhenField": { "type": "string", "default": "" },
-		"showWhenValue": { "type": "string", "default": "" }
-	},
-	"editorScript": "wt-blockforge-editor",
-	"editorStyle": "wt-blockforge-editor-style"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/form-field",
+  "title": "Form field",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "editor-textcolor",
+  "description": "A field in a form.",
+  "parent": [
+    "wt/form",
+    "wt/form-group"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "usesContext": [
+    "wt/formFieldGroups"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "customClassName": false,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "fieldId": {
+      "type": "string",
+      "default": ""
+    },
+    "type": {
+      "type": "string",
+      "default": "text"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "help": {
+      "type": "string",
+      "default": ""
+    },
+    "options": {
+      "type": "string",
+      "default": ""
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "width": {
+      "type": "string",
+      "default": "full"
+    },
+    "groupId": {
+      "type": "string",
+      "default": ""
+    },
+    "showWhenField": {
+      "type": "string",
+      "default": ""
+    },
+    "showWhenValue": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
 }

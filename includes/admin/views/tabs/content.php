@@ -50,10 +50,10 @@ $render_feature_table = static function (
 	echo '<div class="' . esc_attr( $ui->cls( 'table-wrap' ) ) . '">';
 	echo '<table class="' . esc_attr( $ui->cls( 'table' ) ) . '">';
 	echo '<thead><tr>';
-	echo '<th scope="col">' . esc_html__( 'Funktion', 'wiedenroth-technologies-blockforge' ) . '</th>';
+	echo '<th scope="col">' . esc_html__( 'Function', 'wiedenroth-technologies-blockforge' ) . '</th>';
 	echo '<th scope="col">' . esc_html__( 'Status', 'wiedenroth-technologies-blockforge' ) . '</th>';
 	if ( $can_edit ) {
-		echo '<th scope="col"><span class="screen-reader-text">' . esc_html__( 'Aktivieren', 'wiedenroth-technologies-blockforge' ) . '</span></th>';
+		echo '<th scope="col"><span class="screen-reader-text">' . esc_html__( 'Enable', 'wiedenroth-technologies-blockforge' ) . '</span></th>';
 	}
 	echo '</tr></thead><tbody>';
 
@@ -69,7 +69,7 @@ $render_feature_table = static function (
 		echo '<td>';
 		$ui->badge(
 			$is_on ? 'ok' : 'off',
-			$is_on ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
+			$is_on ? __( 'Active', 'wiedenroth-technologies-blockforge' ) : __( 'Off', 'wiedenroth-technologies-blockforge' )
 		);
 		echo '</td>';
 		if ( $can_edit ) {
@@ -96,9 +96,9 @@ $render_feature_table(
 	$can_edit,
 	$features,
 	$content,
-	__( 'Inhalte', 'wiedenroth-technologies-blockforge' ),
-	__( 'Diese Funktionen gelten für die ganze Website – nicht nur für BlockForge-Bausteine. Sie machen Texte, Dateien und Tabellen für Redaktion und Besucher klarer.', 'wiedenroth-technologies-blockforge' ),
-	__( 'Das Theme bleibt für Aussehen zuständig. Hier geht es um Pflichtangaben, maschinenlesbare Daten und bedienbare Tabellen.', 'wiedenroth-technologies-blockforge' )
+	__( 'Content', 'wiedenroth-technologies-blockforge' ),
+	__( 'These features apply across the entire website, not just to BlockForge blocks. They make text, files, and tables clearer for editors and visitors.', 'wiedenroth-technologies-blockforge' ),
+	__( 'The theme controls appearance. These settings cover required information, machine-readable data, and accessible tables.', 'wiedenroth-technologies-blockforge' )
 );
 
 $render_feature_table(
@@ -106,13 +106,13 @@ $render_feature_table(
 	$can_edit,
 	$editorial,
 	$content,
-	__( 'Redaktion', 'wiedenroth-technologies-blockforge' ),
-	__( 'Hilfen in der WordPress-Oberfläche, ohne die Listen durch eigene Tabellen zu ersetzen.', 'wiedenroth-technologies-blockforge' )
+	__( 'Editorial team', 'wiedenroth-technologies-blockforge' ),
+	__( 'Enhancements to the WordPress interface without replacing its lists with custom tables.', 'wiedenroth-technologies-blockforge' )
 );
 ?>
 
 <?php
 if ( $can_edit ) {
 	echo '</form>';
-	$ui->render_save_bar( 'blockforge-content-form', __( 'Inhalt-Einstellungen speichern', 'wiedenroth-technologies-blockforge' ) );
+	$ui->render_save_bar( 'blockforge-content-form', __( 'Save content settings', 'wiedenroth-technologies-blockforge' ) );
 }

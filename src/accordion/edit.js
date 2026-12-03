@@ -20,7 +20,7 @@ function AccordionAppender() {
 	return (
 		<ItemAppender
 			blockName="wt/accordion-item"
-			label={ __( '+ Eintrag hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+			label={ __( '+ Add item', 'wiedenroth-technologies-blockforge' ) }
 			attributes={ { title: '', surface } }
 		/>
 	);
@@ -45,9 +45,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ setSurface }

@@ -115,14 +115,14 @@ class BlockForge_Content_Validity {
 		if ( '' !== $reviewed ) {
 			$parts[] = sprintf(
 				/* translators: %s: formatted date */
-				esc_html__( 'Stand: %s', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Last updated: %s', 'wiedenroth-technologies-blockforge' ),
 				esc_html( $this->format_date( $reviewed ) )
 			);
 		}
 		if ( '' !== $until ) {
 			$parts[] = sprintf(
 				/* translators: %s: formatted date */
-				esc_html__( 'Gültig bis: %s', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Valid until: %s', 'wiedenroth-technologies-blockforge' ),
 				esc_html( $this->format_date( $until ) )
 			);
 		}
@@ -130,7 +130,7 @@ class BlockForge_Content_Validity {
 		$html  = '<aside class="' . esc_attr( $classes ) . '">';
 		$html .= '<p class="wtbf-validity__meta">' . implode( ' · ', $parts ) . '</p>';
 		if ( $expired ) {
-			$html .= '<p class="wtbf-validity__note">' . esc_html__( 'Diese Angaben sind möglicherweise nicht mehr aktuell.', 'wiedenroth-technologies-blockforge' ) . '</p>';
+			$html .= '<p class="wtbf-validity__note">' . esc_html__( 'This information may be out of date.', 'wiedenroth-technologies-blockforge' ) . '</p>';
 		}
 		$html .= '</aside>';
 

@@ -86,11 +86,11 @@ class BlockForge_Image_Optimizer {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$src = isset( $_GET['src'] ) ? wp_unslash( (string) $_GET['src'] ) : '';
+		$src = isset( $_GET['src'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['src'] ) ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$width = isset( $_GET['w'] ) ? (int) $_GET['w'] : 0;
+		$width = isset( $_GET['w'] ) ? absint( $_GET['w'] ) : 0;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$quality = isset( $_GET['q'] ) ? (int) $_GET['q'] : $this->quality();
+		$quality = isset( $_GET['q'] ) ? absint( $_GET['q'] ) : $this->quality();
 
 		$src     = $this->normalize_src( $src );
 		$width   = $this->snap_width( $width );
@@ -864,7 +864,9 @@ class BlockForge_Image_Optimizer {
 			return $original;
 		}
 
-		$accept = strtolower( (string) ( $_SERVER['HTTP_ACCEPT'] ?? '' ) );
+		$accept = isset( $_SERVER['HTTP_ACCEPT'] )
+			? strtolower( sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_ACCEPT'] ) ) )
+			: '';
 
 		if ( str_contains( $accept, 'image/avif' ) && wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) ) ) {
 			return 'image/avif';
@@ -889,7 +891,7 @@ class BlockForge_Image_Optimizer {
 
 		$mtime = (int) filemtime( $path );
 		$etag  = '"' . md5( $path . $mtime . filesize( $path ) ) . '"';
-		$ims   = isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) ? trim( (string) wp_unslash( $_SERVER['HTTP_IF_NONE_MATCH'] ) ) : '';
+		$ims   = isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) ? trim( sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_IF_NONE_MATCH'] ) ) ) : '';
 
 		header( 'Content-Type: ' . $mime );
 		header( 'Cache-Control: public, max-age=31536000, immutable' );
@@ -919,8 +921,8 @@ class BlockForge_Image_Optimizer {
 			return true;
 		}
 
-		$uri  = $_SERVER['REQUEST_URI'] ?? '';
-		$path = wp_parse_url( is_string( $uri ) ? $uri : '', PHP_URL_PATH );
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
+		$path = wp_parse_url( $uri, PHP_URL_PATH );
 		if ( ! is_string( $path ) ) {
 			return false;
 		}

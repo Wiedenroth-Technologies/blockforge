@@ -45,8 +45,8 @@ export default function OptionsEditor( { value, onChange } ) {
 			<div className="wtbf-options-editor-trigger">
 				<Button variant="secondary" onClick={ () => setOpen( true ) }>
 					{ count
-						? __( 'Optionen bearbeiten', 'wiedenroth-technologies-blockforge' ) + ` (${ count })`
-						: __( 'Optionen hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+						? __( 'Edit options', 'wiedenroth-technologies-blockforge' ) + ` (${ count })`
+						: __( 'Add options', 'wiedenroth-technologies-blockforge' ) }
 				</Button>
 				{ count ? (
 					<p className="wtbf-options-editor-preview">
@@ -56,32 +56,32 @@ export default function OptionsEditor( { value, onChange } ) {
 					</p>
 				) : (
 					<p className="wtbf-options-editor-preview">
-						{ __( 'Noch keine Optionen.', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'No options yet.', 'wiedenroth-technologies-blockforge' ) }
 					</p>
 				) }
 			</div>
 			{ open ? (
 				<Modal
-					title={ __( 'Auswahl-Optionen', 'wiedenroth-technologies-blockforge' ) }
+					title={ __( 'Selection options', 'wiedenroth-technologies-blockforge' ) }
 					onRequestClose={ () => setOpen( false ) }
 					className="wtbf-options-editor-modal"
 				>
 					<p className="wtbf-options-editor-help">
-						{ __( 'Beschriftung ist das, was Besucher sehen. Der interne Wert wird automatisch gesetzt.', 'wiedenroth-technologies-blockforge' ) }
+						{ __( 'The label is visible to visitors. The internal value is set automatically.', 'wiedenroth-technologies-blockforge' ) }
 					</p>
 					<div className="wtbf-options-editor-list">
 						{ rows.map( ( row, index ) => (
 							<div className="wtbf-options-editor-row" key={ `opt-${ index }` }>
 								<TextControl
-									label={ __( 'Beschriftung', 'wiedenroth-technologies-blockforge' ) }
+									label={ __( 'Label', 'wiedenroth-technologies-blockforge' ) }
 									value={ row.label }
 									onChange={ ( next ) => updateRow( index, 'label', next ) }
 								/>
 								<TextControl
-									label={ __( 'Wert (technisch)', 'wiedenroth-technologies-blockforge' ) }
+									label={ __( 'Value (technical)', 'wiedenroth-technologies-blockforge' ) }
 									value={ row.value }
 									onChange={ ( next ) => updateRow( index, 'value', next ) }
-									help={ __( 'Nur ändern, wenn du den gespeicherten Wert bewusst steuern willst.', 'wiedenroth-technologies-blockforge' ) }
+									help={ __( 'Change only if you intentionally need to control the stored value.', 'wiedenroth-technologies-blockforge' ) }
 								/>
 								<div className="wtbf-options-editor-row__actions">
 									<Button
@@ -95,7 +95,7 @@ export default function OptionsEditor( { value, onChange } ) {
 											} )
 										}
 									>
-										{ __( 'Hoch', 'wiedenroth-technologies-blockforge' ) }
+										{ __( 'Up', 'wiedenroth-technologies-blockforge' ) }
 									</Button>
 									<Button
 										variant="tertiary"
@@ -108,7 +108,7 @@ export default function OptionsEditor( { value, onChange } ) {
 											} )
 										}
 									>
-										{ __( 'Runter', 'wiedenroth-technologies-blockforge' ) }
+										{ __( 'Down', 'wiedenroth-technologies-blockforge' ) }
 									</Button>
 									<Button
 										isDestructive
@@ -116,7 +116,7 @@ export default function OptionsEditor( { value, onChange } ) {
 										disabled={ rows.length <= 1 }
 										onClick={ () => setRows( ( current ) => current.filter( ( _, i ) => i !== index ) ) }
 									>
-										{ __( 'Entfernen', 'wiedenroth-technologies-blockforge' ) }
+										{ __( 'Remove', 'wiedenroth-technologies-blockforge' ) }
 									</Button>
 								</div>
 							</div>
@@ -131,10 +131,10 @@ export default function OptionsEditor( { value, onChange } ) {
 						</Button>
 						<div className="wtbf-options-editor-footer__right">
 							<Button variant="tertiary" onClick={ () => setOpen( false ) }>
-								{ __( 'Abbrechen', 'wiedenroth-technologies-blockforge' ) }
+								{ __( 'Cancel', 'wiedenroth-technologies-blockforge' ) }
 							</Button>
 							<Button variant="primary" onClick={ save }>
-								{ __( 'Übernehmen', 'wiedenroth-technologies-blockforge' ) }
+								{ __( 'Apply', 'wiedenroth-technologies-blockforge' ) }
 							</Button>
 						</div>
 					</div>

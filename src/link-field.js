@@ -18,7 +18,7 @@ export default function LinkField( {
 	value,
 	onChange,
 	help,
-	searchInputPlaceholder = __( 'Seite oder Beitrag suchen…', 'wiedenroth-technologies-blockforge' ),
+	searchInputPlaceholder = __( 'Search for a page or post…', 'wiedenroth-technologies-blockforge' ),
 } ) {
 	const [ open, setOpen ] = useState( false );
 	const url = typeof value === 'string' ? value : '';
@@ -38,7 +38,7 @@ export default function LinkField( {
 						</code>
 					) : (
 						<span className="wtbf-link-field__empty">
-							{ __( 'Kein Link gesetzt', 'wiedenroth-technologies-blockforge' ) }
+							{ __( 'No link set', 'wiedenroth-technologies-blockforge' ) }
 						</span>
 					) }
 					<div className="wtbf-link-field__actions">
@@ -48,8 +48,8 @@ export default function LinkField( {
 							onClick={ () => setOpen( true ) }
 						>
 							{ url
-								? __( 'Ändern', 'wiedenroth-technologies-blockforge' )
-								: __( 'Link wählen', 'wiedenroth-technologies-blockforge' ) }
+								? __( 'Change', 'wiedenroth-technologies-blockforge' )
+								: __( 'Select link', 'wiedenroth-technologies-blockforge' ) }
 						</Button>
 						{ url ? (
 							<Button
@@ -58,7 +58,7 @@ export default function LinkField( {
 								isDestructive
 								onClick={ () => onChange( '' ) }
 							>
-								{ __( 'Entfernen', 'wiedenroth-technologies-blockforge' ) }
+								{ __( 'Remove', 'wiedenroth-technologies-blockforge' ) }
 							</Button>
 						) : null }
 					</div>
@@ -72,7 +72,7 @@ export default function LinkField( {
 				>
 					<p className="wtbf-link-field-modal__help">
 						{ __(
-							'Suche nach einer Seite oder einem Beitrag, oder gib eine URL ein.',
+							'Search for a page or post, or enter a URL.',
 							'wiedenroth-technologies-blockforge'
 						) }
 					</p>
@@ -98,7 +98,7 @@ export default function LinkField( {
 					</div>
 					<div className="wtbf-link-field-modal__footer">
 						<Button variant="tertiary" onClick={ () => setOpen( false ) }>
-							{ __( 'Schließen', 'wiedenroth-technologies-blockforge' ) }
+							{ __( 'Close', 'wiedenroth-technologies-blockforge' ) }
 						</Button>
 					</div>
 				</Modal>

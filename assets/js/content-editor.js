@@ -78,7 +78,7 @@
 											status: 'warning',
 											isDismissible: false,
 										},
-										__('Kein Alternativtext. Nur leer lassen, wenn das Bild rein dekorativ ist.', 'wiedenroth-technologies-blockforge')
+										__('No alt text. Leave blank only if the image is purely decorative.', 'wiedenroth-technologies-blockforge')
 									)
 								)
 							: null
@@ -103,16 +103,17 @@
 		}, []);
 
 		if (!count) {
-			return el('p', null, __('Alle gesetzten Bilder haben einen Alternativtext – oder sind als Schmuck leer.', 'wiedenroth-technologies-blockforge'));
+			return el('p', null, __('All selected images have alt text or are blank because they are decorative.', 'wiedenroth-technologies-blockforge'));
 		}
 
 		return el(
 			Notice,
 			{ status: 'warning', isDismissible: false },
 			sprintf(
+				/* translators: %d: number of images */
 				_n(
-					'%d Bild ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern.',
-					'%d Bilder ohne Alternativtext. Leer lassen nur bei rein dekorativen Bildern.',
+					'%d image without alt text. Leave blank only for purely decorative images.',
+					'%d images without alt text. Leave blank only for purely decorative images.',
 					count,
 					'wiedenroth-technologies-blockforge'
 				),
@@ -141,21 +142,21 @@
 			null,
 			el(TextControl, {
 				type: 'date',
-				label: __('Zuletzt geprüft', 'wiedenroth-technologies-blockforge'),
+				label: __('Last reviewed', 'wiedenroth-technologies-blockforge'),
 				value: meta.wtbf_reviewed_at || '',
 				onChange: function (value) {
 					setMeta('wtbf_reviewed_at', value);
 				},
-				help: __('Erscheint am Ende der Seite als „Stand“. Leer = nicht anzeigen.', 'wiedenroth-technologies-blockforge'),
+				help: __('Appears at the end of the page as “Last updated.” Leave blank to hide it.', 'wiedenroth-technologies-blockforge'),
 			}),
 			el(TextControl, {
 				type: 'date',
-				label: __('Gültig bis', 'wiedenroth-technologies-blockforge'),
+				label: __('Valid until', 'wiedenroth-technologies-blockforge'),
 				value: meta.wtbf_valid_until || '',
 				onChange: function (value) {
 					setMeta('wtbf_valid_until', value);
 				},
-				help: __('Optional. Nach diesem Tag erscheint ein Hinweis, dass der Inhalt veraltet sein kann.', 'wiedenroth-technologies-blockforge'),
+				help: __('Optional. After this date, a notice indicates that the content may be outdated.', 'wiedenroth-technologies-blockforge'),
 			})
 		);
 	}

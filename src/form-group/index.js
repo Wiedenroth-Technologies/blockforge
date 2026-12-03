@@ -9,6 +9,6 @@ export const settings = {
 	edit: Edit,
 	save,
 	__experimentalLabel( attributes ) {
-		return attributes.label || __( 'Gruppe', 'wiedenroth-technologies-blockforge' );
+		return attributes.label || __( 'Group', 'wiedenroth-technologies-blockforge' );
 	},
 };

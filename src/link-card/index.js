@@ -8,6 +8,6 @@ export const settings = {
 	edit: Edit,
 	save: () => null,
 	__experimentalLabel( attributes ) {
-		return attributes.headline || __( 'Link Card', 'wiedenroth-technologies-blockforge' );
+		return attributes.headline || __( 'Link card', 'wiedenroth-technologies-blockforge' );
 	},
 };

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/hero-banner",
+  "title": "Hero banner",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "format-image",
+  "description": "Full-width photo banner or announcement with a poster over a gradient.",
+  "keywords": [
+    "Banner",
+    "Hero",
+    "Poster",
+    "Home page",
+    "Highlight",
+    "Photo"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true
+    },
+    "interactivity": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "label": {
+      "type": "string",
+      "default": "Highlight"
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style",
+  "viewScriptModule": "file:./view.js"
+}

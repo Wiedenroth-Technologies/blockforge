@@ -3,7 +3,12 @@
   "private": true,
   "scripts": {
     "build": "wp-scripts build",
-    "start": "wp-scripts start"
+    "start": "wp-scripts start",
+    "build:zip": "bash ./bin/build-release-zip.sh",
+    "i18n:pot": "wp i18n make-pot . languages/wiedenroth-technologies-blockforge.pot --domain=wiedenroth-technologies-blockforge --exclude=node_modules,vendor,dist,tests,bin,build,.git",
+    "i18n:json": "wp i18n make-json languages languages --pretty-print --use-map=languages/i18n-map.json",
+    "i18n:mo": "wp i18n make-mo languages",
+    "i18n:php": "wp i18n make-php languages"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.21.0"

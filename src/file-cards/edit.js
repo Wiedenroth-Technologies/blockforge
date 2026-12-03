@@ -28,7 +28,7 @@ function FileCardsAppender() {
 				allowedTypes={ [ 'application/pdf' ] }
 				render={ ( { open } ) => (
 					<button type="button" className="wtbf-editor-add" onClick={ open }>
-						{ __( '+ Datei hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+						{ __( '+ Add file', 'wiedenroth-technologies-blockforge' ) }
 					</button>
 				) }
 			/>
@@ -55,19 +55,19 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<RangeControl
-						label={ __( 'Spalten', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Columns', 'wiedenroth-technologies-blockforge' ) }
 						value={ cols }
 						onChange={ ( value ) => setAttributes( { columns: value } ) }
 						min={ 1 }
 						max={ 4 }
 					/>
 					<ToggleControl
-						label={ __( 'Öffnen und Download', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Open and download', 'wiedenroth-technologies-blockforge' ) }
 						checked={ preview }
 						onChange={ ( value ) => setAttributes( { preview: value } ) }
-						help={ __( 'Aus: nur Cover, ohne Vorschau.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Off: cover only, without preview.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>

@@ -55,14 +55,14 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Datei', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'File', 'wiedenroth-technologies-blockforge' ) }>
 					<MediaUploadCheck>
 						<MediaUpload
 							onSelect={ ( media ) => setAttributes( fileAttrs( media ) ) }
 							allowedTypes={ [ 'application/pdf' ] }
 							render={ ( { open } ) => (
 								<Button variant="secondary" onClick={ open }>
-									{ url ? __( 'Datei ersetzen', 'wiedenroth-technologies-blockforge' ) : __( 'Datei wählen', 'wiedenroth-technologies-blockforge' ) }
+									{ url ? __( 'Replace file', 'wiedenroth-technologies-blockforge' ) : __( 'Select file', 'wiedenroth-technologies-blockforge' ) }
 								</Button>
 							) }
 						/>
@@ -80,7 +80,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							allowedTypes={ [ 'image' ] }
 							render={ ( { open } ) => (
 								<Button variant="secondary" onClick={ open }>
-									{ imageUrl ? __( 'Cover ersetzen', 'wiedenroth-technologies-blockforge' ) : __( 'Cover wählen', 'wiedenroth-technologies-blockforge' ) }
+									{ imageUrl ? __( 'Replace cover', 'wiedenroth-technologies-blockforge' ) : __( 'Select cover', 'wiedenroth-technologies-blockforge' ) }
 								</Button>
 							) }
 						/>
@@ -91,7 +91,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							isDestructive
 							onClick={ () => setAttributes( { imageId: 0, imageUrl: '' } ) }
 						>
-							{ __( 'Cover entfernen', 'wiedenroth-technologies-blockforge' ) }
+							{ __( 'Remove cover', 'wiedenroth-technologies-blockforge' ) }
 						</Button>
 					) : null }
 				</PanelBody>
@@ -125,12 +125,12 @@ export default function Edit( { attributes, setAttributes } ) {
 						className="wtbf-files__label"
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
-						placeholder={ __( 'Titel', 'wiedenroth-technologies-blockforge' ) }
+						placeholder={ __( 'Title', 'wiedenroth-technologies-blockforge' ) }
 						allowedFormats={ [] }
 					/>
 					{ meta ? <p className="wtbf-files__meta">{ meta }</p> : null }
 					<div className="wtbf-files__actions">
-						<span className="wtbf-files__button">{ __( 'Öffnen', 'wiedenroth-technologies-blockforge' ) }</span>
+						<span className="wtbf-files__button">{ __( 'Open', 'wiedenroth-technologies-blockforge' ) }</span>
 						<span className="wtbf-files__button">{ __( 'Download', 'wiedenroth-technologies-blockforge' ) }</span>
 					</div>
 				</div>

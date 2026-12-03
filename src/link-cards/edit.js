@@ -13,7 +13,7 @@ function LinkCardsAppender() {
 	return (
 		<ItemAppender
 			blockName="wt/link-card"
-			label={ __( '+ Karte hinzufügen', 'wiedenroth-technologies-blockforge' ) }
+			label={ __( '+ Add card', 'wiedenroth-technologies-blockforge' ) }
 			attributes={ { icon: 'link', headline: '', text: '', url: '' } }
 		/>
 	);
@@ -39,20 +39,20 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<RangeControl
-						label={ __( 'Karten pro Zeile', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Cards per row', 'wiedenroth-technologies-blockforge' ) }
 						value={ cols }
 						onChange={ ( value ) => setAttributes( { columns: value } ) }
 						min={ 1 }
 						max={ 4 }
-						help={ __( 'Auf schmalen Screens wird automatisch eine Spalte genutzt.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'One column is used automatically on narrow screens.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<ToggleControl
-						label={ __( 'Icons anzeigen', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Show icons', 'wiedenroth-technologies-blockforge' ) }
 						checked={ showIcons }
 						onChange={ ( value ) => setAttributes( { showIcons: value } ) }
-						help={ __( 'Aus: nur Titel und Text, wie die ESC-Jahrgänge.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Off: titles and text only, like the year archives.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 				</PanelBody>
 			</InspectorControls>

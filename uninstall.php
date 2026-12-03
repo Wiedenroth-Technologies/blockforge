@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall – remove BlockForge options.
+ * Uninstall routine – removes all BlockForge data.
  *
  * @package BlockForge
  */
@@ -11,19 +11,72 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'wtbf_enabled_blocks' );
-delete_option( 'wtbf_hidden_core_blocks' );
-delete_option( 'wtbf_hide_core_details' );
-delete_option( 'wtbf_image_optimizer' );
-delete_option( 'wtbf_content' );
-delete_option( 'wtbf_comments' );
-delete_option( 'wtbf_comments_open_rev' );
-delete_option( 'wtbf_core_catalog_rev' );
-delete_site_option( 'wtbf_enabled_blocks' );
-delete_site_option( 'wtbf_hidden_core_blocks' );
-delete_site_option( 'wtbf_hide_core_details' );
-delete_site_option( 'wtbf_image_optimizer' );
-delete_site_option( 'wtbf_content' );
-delete_site_option( 'wtbf_comments' );
-delete_site_option( 'wtbf_comments_open_rev' );
-delete_site_option( 'wtbf_core_catalog_rev' );
+global $wpdb;
+
+$blockforge_options = array(
+	'wtbf_enabled_blocks',
+	'wtbf_hidden_core_blocks',
+	'wtbf_hide_core_details',
+	'wtbf_image_optimizer',
+	'wtbf_content',
+	'wtbf_comments',
+	'wtbf_comments_open_rev',
+	'wtbf_core_catalog_rev',
+	'wtbf_mail',
+	'wtbf_last_folder_page',
+);
+
+foreach ( $blockforge_options as $blockforge_option ) {
+	delete_option( $blockforge_option );
+	delete_site_option( $blockforge_option );
+}
+
+// Form submission CPT posts and meta.
+$blockforge_entries = get_posts(
+	array(
+		'post_type'      => 'wtbf_form_entry',
+		'post_status'    => 'any',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+		'nopaging'       => true,
+	)
+);
+if ( is_array( $blockforge_entries ) ) {
+	foreach ( $blockforge_entries as $blockforge_entry_id ) {
+		wp_delete_post( (int) $blockforge_entry_id, true );
+	}
+}
+
+// Transients (form rate limits and related).
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+$wpdb->query(
+	"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_wtbf\_%' OR option_name LIKE '\_transient\_timeout\_wtbf\_%' OR option_name LIKE '\_transient\_blockforge\_%' OR option_name LIKE '\_transient\_timeout\_blockforge\_%'"
+);
+
+// Image optimizer cache under uploads.
+$blockforge_upload = wp_upload_dir();
+if ( empty( $blockforge_upload['error'] ) && ! empty( $blockforge_upload['basedir'] ) ) {
+	$blockforge_cache = trailingslashit( (string) $blockforge_upload['basedir'] ) . 'wtbf-cache';
+	if ( is_dir( $blockforge_cache ) ) {
+		$blockforge_files = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator( $blockforge_cache, FilesystemIterator::SKIP_DOTS ),
+			RecursiveIteratorIterator::CHILD_FIRST
+		);
+		foreach ( $blockforge_files as $blockforge_file ) {
+			if ( $blockforge_file->isDir() ) {
+				rmdir( $blockforge_file->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+			} else {
+				unlink( $blockforge_file->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+			}
+		}
+		rmdir( $blockforge_cache ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	}
+}
+
+$blockforge_timestamp = wp_next_scheduled( 'blockforge_purge_form_entries' );
+while ( false !== $blockforge_timestamp ) {
+	wp_unschedule_event( $blockforge_timestamp, 'blockforge_purge_form_entries' );
+	$blockforge_timestamp = wp_next_scheduled( 'blockforge_purge_form_entries' );
+}
+
+flush_rewrite_rules();

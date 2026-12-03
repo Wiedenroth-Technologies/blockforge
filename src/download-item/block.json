@@ -1,30 +1,53 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "wt/download-item",
-	"title": "Download",
-	"category": "wiedenroth-technologies-blockforge",
-	"icon": "media-document",
-	"description": "Eine Datei in der Download-Liste.",
-	"parent": [ "wt/downloads-list" ],
-	"textdomain": "wiedenroth-technologies-blockforge",
-	"supports": {
-		"html": false,
-		"reusable": false,
-		"customClassName": false,
-		"interactivity": {
-			"clientNavigation": true
-		}
-	},
-	"attributes": {
-		"id": { "type": "number", "default": 0 },
-		"label": { "type": "string", "default": "" },
-		"description": { "type": "string", "default": "" },
-		"filename": { "type": "string", "default": "" },
-		"mime": { "type": "string", "default": "" },
-		"filesize": { "type": "number", "default": 0 },
-		"url": { "type": "string", "default": "" }
-	},
-	"editorScript": "wt-blockforge-editor",
-	"editorStyle": "wt-blockforge-editor-style"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/download-item",
+  "title": "Download",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "media-document",
+  "description": "A file in the download list.",
+  "parent": [
+    "wt/downloads-list"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "customClassName": false,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "id": {
+      "type": "number",
+      "default": 0
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "filename": {
+      "type": "string",
+      "default": ""
+    },
+    "mime": {
+      "type": "string",
+      "default": ""
+    },
+    "filesize": {
+      "type": "number",
+      "default": 0
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
 }

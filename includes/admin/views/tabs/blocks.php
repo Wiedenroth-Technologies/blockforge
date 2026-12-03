@@ -27,8 +27,8 @@ if ( $can_edit ) {
 <section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php
 	$ui->heading(
-		__( 'Diese Bausteine stehen bereit', 'wiedenroth-technologies-blockforge' ),
-		__( 'Beim Bearbeiten einer Seite finden Sie sie unter „BlockForge“. Alle gewohnten WordPress-Bausteine bleiben verfügbar.', 'wiedenroth-technologies-blockforge' )
+		__( 'Available blocks', 'wiedenroth-technologies-blockforge' ),
+		__( 'When editing a page, you can find them under “BlockForge.” All standard WordPress blocks remain available.', 'wiedenroth-technologies-blockforge' )
 	);
 	?>
 
@@ -46,7 +46,7 @@ if ( $can_edit ) {
 					$ui->toggle(
 						BLOCKFORGE_OPTION_BLOCKS . '[' . $slug . ']',
 						! empty( $enabled[ $slug ] ),
-						__( 'Baustein verwenden', 'wiedenroth-technologies-blockforge' ),
+						__( 'Use block', 'wiedenroth-technologies-blockforge' ),
 						'blockforge-block-' . $slug
 					);
 					?>
@@ -61,5 +61,5 @@ do_action( 'blockforge_blocks_tab_extras', $ui, $can_edit, $enabled );
 
 if ( $can_edit ) {
 	echo '</form>';
-	$ui->render_save_bar( 'blockforge-blocks-form', __( 'Bausteine speichern', 'wiedenroth-technologies-blockforge' ) );
+	$ui->render_save_bar( 'blockforge-blocks-form', __( 'Save blocks', 'wiedenroth-technologies-blockforge' ) );
 }

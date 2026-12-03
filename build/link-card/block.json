@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/link-card",
+  "title": "Link card",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "admin-links",
+  "description": "A card with an icon, heading, text, and link.",
+  "parent": [
+    "wt/link-cards"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "customClassName": false,
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "icon": {
+      "type": "string",
+      "default": "link"
+    },
+    "headline": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "wt/link-cards-show-icons"
+  ],
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
+}

@@ -1,56 +1,92 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "wt/team-member",
-	"title": "Ansprechpartner",
-	"category": "wiedenroth-technologies-blockforge",
-	"icon": "id",
-	"description": "Eine Person mit bis zu drei Fotos, Aufgabe und Kontaktdaten zeigen.",
-	"keywords": [ "Team", "Kontakt" ],
-	"textdomain": "wiedenroth-technologies-blockforge",
-	"supports": {
-		"html": false,
-		"color": {
-			"background": true,
-			"text": true,
-			"link": true
-		},
-		"spacing": {
-			"margin": true,
-			"padding": true
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true
-		},
-		"border": {
-			"radius": true,
-			"color": true,
-			"width": true,
-			"style": true
-		},
-		"interactivity": {
-			"clientNavigation": true
-		}
-	},
-	"attributes": {
-		"images": {
-			"type": "array",
-			"default": []
-		},
-		"imageId": { "type": "number" },
-		"imageUrl": { "type": "string", "default": "" },
-		"imageAlt": { "type": "string", "default": "" },
-		"imageWidth": { "type": "number" },
-		"imageHeight": { "type": "number" },
-		"name": { "type": "string", "default": "" },
-		"role": { "type": "string", "default": "" },
-		"email": { "type": "string", "default": "" },
-		"phone": { "type": "string", "default": "" },
-		"profileUrl": { "type": "string", "default": "" },
-		"surface": { "type": "string", "default": "navy" },
-		"photoSize": { "type": "number", "default": 70 }
-	},
-	"editorScript": "wt-blockforge-editor",
-	"editorStyle": "wt-blockforge-editor-style"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wt/team-member",
+  "title": "Contact person",
+  "category": "wiedenroth-technologies-blockforge",
+  "icon": "id",
+  "description": "Show a person with up to three photos, their role, and contact details.",
+  "keywords": [
+    "Team",
+    "Contact"
+  ],
+  "textdomain": "wiedenroth-technologies-blockforge",
+  "supports": {
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "border": {
+      "radius": true,
+      "color": true,
+      "width": true,
+      "style": true
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "attributes": {
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "imageWidth": {
+      "type": "number"
+    },
+    "imageHeight": {
+      "type": "number"
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "role": {
+      "type": "string",
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": ""
+    },
+    "profileUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "surface": {
+      "type": "string",
+      "default": "navy"
+    },
+    "photoSize": {
+      "type": "number",
+      "default": 70
+    }
+  },
+  "editorScript": "wt-blockforge-editor",
+  "editorStyle": "wt-blockforge-editor-style"
 }

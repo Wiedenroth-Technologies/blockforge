@@ -7,7 +7,7 @@ import { InserterAppender } from '../item-appender';
 import { SURFACE_OPTIONS, surfaceClass } from '../surface';
 
 function AccordionItemAppender() {
-	return <InserterAppender label={ __( '+ Block hinzufügen', 'wiedenroth-technologies-blockforge' ) } />;
+	return <InserterAppender label={ __( '+ Add block', 'wiedenroth-technologies-blockforge' ) } />;
 }
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -28,9 +28,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Hintergrund', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Background', 'wiedenroth-technologies-blockforge' ) }
 						value={ surface || 'navy' }
 						options={ SURFACE_OPTIONS }
 						onChange={ ( value ) => setAttributes( { surface: value } ) }
@@ -43,7 +43,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					className="wtbf-accordion__title"
 					value={ title }
 					onChange={ ( value ) => setAttributes( { title: value } ) }
-					placeholder={ __( 'Frage oder Titel', 'wiedenroth-technologies-blockforge' ) }
+					placeholder={ __( 'Question or title', 'wiedenroth-technologies-blockforge' ) }
 				/>
 				<div className="wtbf-accordion__panel" id={ panelId || instanceId } aria-labelledby={ triggerId }>
 					<InnerBlocks template={ [ [ 'core/paragraph' ] ] } renderAppender={ AccordionItemAppender } />

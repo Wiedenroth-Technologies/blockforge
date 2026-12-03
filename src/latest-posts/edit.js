@@ -15,22 +15,22 @@ import ServerSideRender from '@wordpress/server-side-render';
 import LinkField from '../link-field';
 
 const DESIGN_OPTIONS = [
-	{ label: __( 'Karte Classic', 'wiedenroth-technologies-blockforge' ), value: 'classic' },
-	{ label: __( 'Karte Light', 'wiedenroth-technologies-blockforge' ), value: 'light' },
-	{ label: __( 'Kompakt', 'wiedenroth-technologies-blockforge' ), value: 'cards' },
-	{ label: __( 'Karte Artikel', 'wiedenroth-technologies-blockforge' ), value: 'articles' },
+	{ label: __( 'Classic card', 'wiedenroth-technologies-blockforge' ), value: 'classic' },
+	{ label: __( 'Light card', 'wiedenroth-technologies-blockforge' ), value: 'light' },
+	{ label: __( 'Compact', 'wiedenroth-technologies-blockforge' ), value: 'cards' },
+	{ label: __( 'Article card', 'wiedenroth-technologies-blockforge' ), value: 'articles' },
 ];
 
 const COLUMN_OPTIONS = [
-	{ label: __( '1 Spalte', 'wiedenroth-technologies-blockforge' ), value: '1' },
-	{ label: __( '2 Spalten', 'wiedenroth-technologies-blockforge' ), value: '2' },
-	{ label: __( '3 Spalten', 'wiedenroth-technologies-blockforge' ), value: '3' },
+	{ label: __( '1 column', 'wiedenroth-technologies-blockforge' ), value: '1' },
+	{ label: __( '2 columns', 'wiedenroth-technologies-blockforge' ), value: '2' },
+	{ label: __( '3 columns', 'wiedenroth-technologies-blockforge' ), value: '3' },
 ];
 
 const PARENT_OPTIONS = [
-	{ label: __( 'Alle Beiträge dieses Typs', 'wiedenroth-technologies-blockforge' ), value: 'none' },
-	{ label: __( 'Unterseiten der aktuellen Seite', 'wiedenroth-technologies-blockforge' ), value: 'current' },
-	{ label: __( 'Unterseiten einer bestimmten Seite', 'wiedenroth-technologies-blockforge' ), value: 'page' },
+	{ label: __( 'All posts of this type', 'wiedenroth-technologies-blockforge' ), value: 'none' },
+	{ label: __( 'Child pages of the current page', 'wiedenroth-technologies-blockforge' ), value: 'current' },
+	{ label: __( 'Child pages of a specific page', 'wiedenroth-technologies-blockforge' ), value: 'page' },
 ];
 
 const DESIGN_ALIASES = {
@@ -95,7 +95,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 	const postTypeOptions = useSelect( ( select ) => {
 		const types = select( 'core' ).getPostTypes( { per_page: -1 } );
 		if ( ! Array.isArray( types ) ) {
-			return [ { label: __( 'Beiträge', 'wiedenroth-technologies-blockforge' ), value: 'post' } ];
+			return [ { label: __( 'Posts', 'wiedenroth-technologies-blockforge' ), value: 'post' } ];
 		}
 		return types
 			.filter( ( type ) => type.viewable && type.slug !== 'attachment' )
@@ -157,7 +157,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 				_fields: 'id,name,slug',
 			} );
 			const options = [
-				{ label: __( 'Alle Kategorien', 'wiedenroth-technologies-blockforge' ), value: '' },
+				{ label: __( 'All categories', 'wiedenroth-technologies-blockforge' ), value: '' },
 			];
 			const seen = new Set( [ '' ] );
 			( records || [] ).forEach( ( term ) => {
@@ -181,48 +181,48 @@ export default function Edit( { attributes, setAttributes, context } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Darstellung', 'wiedenroth-technologies-blockforge' ) }>
+				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
 						label={ __( 'Design', 'wiedenroth-technologies-blockforge' ) }
 						value={ layout }
 						options={ DESIGN_OPTIONS }
 						onChange={ ( value ) => setAttributes( { design: value } ) }
-						help={ __( 'Classic: Nächste Events. Light: ESC-News. Kompakt: Clubnews. Artikel: Archivkarten wie News und WienBlog.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Classic: upcoming events. Light: News. Compact: updates. Article: archive cards such as News and Blog.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<SelectControl
-						label={ __( 'Spalten', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Columns', 'wiedenroth-technologies-blockforge' ) }
 						value={ String( cols ) }
 						options={ COLUMN_OPTIONS }
 						onChange={ ( value ) => setAttributes( { columns: parseInt( value, 10 ) } ) }
 					/>
 					<ToggleControl
-						label={ __( 'Textauszug zeigen', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Show excerpt', 'wiedenroth-technologies-blockforge' ) }
 						checked={ false !== showExcerpt }
 						onChange={ ( value ) => setAttributes( { showExcerpt: value } ) }
 					/>
 					<ToggleControl
-						label={ __( 'Überschrift zeigen', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Show heading', 'wiedenroth-technologies-blockforge' ) }
 						checked={ false !== showHeader }
 						onChange={ ( value ) => setAttributes( { showHeader: value } ) }
 					/>
 					{ false !== showHeader ? (
 						<TextControl
-							label={ __( 'Überschrift', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Heading', 'wiedenroth-technologies-blockforge' ) }
 							value={ heading || '' }
 							onChange={ ( value ) => setAttributes( { heading: value } ) }
-							placeholder={ __( 'Letzte Beiträge', 'wiedenroth-technologies-blockforge' ) }
+							placeholder={ __( 'Latest posts', 'wiedenroth-technologies-blockforge' ) }
 						/>
 					) : null }
 				</PanelBody>
-				<PanelBody title={ __( 'Inhalt', 'wiedenroth-technologies-blockforge' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Content', 'wiedenroth-technologies-blockforge' ) } initialOpen={ false }>
 					<ToggleControl
-						label={ __( 'Aktuelles Archiv verwenden', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Use current archive', 'wiedenroth-technologies-blockforge' ) }
 						checked={ archiveMode }
 						onChange={ ( value ) => setAttributes( { queryMode: value ? 'archive' : 'custom' } ) }
-						help={ __( 'Die Liste folgt der geöffneten Archivseite, zum Beispiel News oder WienBlog eines Jahrgangs.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'The list follows the open archive page, such as News or Blog for a given year.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<SelectControl
-						label={ __( 'Inhaltstyp', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'Content type', 'wiedenroth-technologies-blockforge' ) }
 						value={ postType || 'post' }
 						options={ postTypeOptions }
 						onChange={ ( value ) =>
@@ -233,34 +233,34 @@ export default function Edit( { attributes, setAttributes, context } ) {
 						}
 						help={
 							archiveMode
-								? __( 'Nur Vorschau im Editor, wenn kein Archiv geladen ist.', 'wiedenroth-technologies-blockforge' )
+								? __( 'Only preview in the editor if no archive is loaded.', 'wiedenroth-technologies-blockforge' )
 								: undefined
 						}
 					/>
 					{ ! archiveMode && 'post' === ( postType || 'post' ) ? (
 						<ComboboxControl
-							label={ __( 'Kategorie', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Category', 'wiedenroth-technologies-blockforge' ) }
 							value={ categorySlug || '' }
 							options={ categoryOptions }
 							onFilterValueChange={ setCategorySearch }
 							onChange={ ( value ) =>
 								setAttributes( { categorySlug: value || '' } )
 							}
-							help={ __( 'Leer: alle Beiträge. Sonst nur diese Kategorie.', 'wiedenroth-technologies-blockforge' ) }
+							help={ __( 'Blank shows all posts. Otherwise, only the selected category is shown.', 'wiedenroth-technologies-blockforge' ) }
 						/>
 					) : null }
 					{ ! archiveMode && isHierarchical ? (
 						<SelectControl
-							label={ __( 'Einschränkung', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Restriction', 'wiedenroth-technologies-blockforge' ) }
 							value={ parentMode || 'none' }
 							options={ PARENT_OPTIONS }
 							onChange={ ( value ) => setAttributes( { parentMode: value } ) }
-							help={ __( 'Zum Beispiel nur Kindseiten der aktuellen Seite.', 'wiedenroth-technologies-blockforge' ) }
+							help={ __( 'For example, only child pages of the current page.', 'wiedenroth-technologies-blockforge' ) }
 						/>
 					) : null }
 					{ ! archiveMode && isHierarchical && 'page' === parentMode ? (
 						<ComboboxControl
-							label={ __( 'Elternseite', 'wiedenroth-technologies-blockforge' ) }
+							label={ __( 'Parent page', 'wiedenroth-technologies-blockforge' ) }
 							value={ parentId ? String( parentId ) : '' }
 							options={ pageOptions }
 							onFilterValueChange={ setPageSearch }
@@ -270,14 +270,14 @@ export default function Edit( { attributes, setAttributes, context } ) {
 						/>
 					) : null }
 					<ToggleControl
-						label={ __( 'Alle Artikel anzeigen', 'wiedenroth-technologies-blockforge' ) }
+						label={ __( 'View all articles', 'wiedenroth-technologies-blockforge' ) }
 						checked={ ! limited }
 						onChange={ ( value ) => setAttributes( { showAll: value } ) }
 					/>
 					{ limited ? (
 						<>
 							<RangeControl
-								label={ __( 'Maximale Anzahl', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Maximum number', 'wiedenroth-technologies-blockforge' ) }
 								value={ Math.min( 100, Math.max( 1, Number( perPage ) || 4 ) ) }
 								onChange={ ( value ) => setAttributes( { perPage: value } ) }
 								min={ 1 }
@@ -286,33 +286,33 @@ export default function Edit( { attributes, setAttributes, context } ) {
 							{ ! archiveMode ? (
 								<>
 									<TextControl
-										label={ __( 'Link-Text', 'wiedenroth-technologies-blockforge' ) }
+										label={ __( 'Link text', 'wiedenroth-technologies-blockforge' ) }
 										value={ moreLabel || '' }
 										onChange={ ( value ) => setAttributes( { moreLabel: value } ) }
-										placeholder={ __( 'Alle', 'wiedenroth-technologies-blockforge' ) }
-										help={ __( 'Erscheint oben rechts, wenn nicht alle Artikel in der Liste stehen.', 'wiedenroth-technologies-blockforge' ) }
+										placeholder={ __( 'All', 'wiedenroth-technologies-blockforge' ) }
+										help={ __( 'Appears at the top right when the list does not include all articles.', 'wiedenroth-technologies-blockforge' ) }
 									/>
 									<LinkField
-										label={ __( 'Link-Adresse', 'wiedenroth-technologies-blockforge' ) }
+										label={ __( 'Link URL', 'wiedenroth-technologies-blockforge' ) }
 										value={ moreUrl || '' }
 										onChange={ ( value ) => setAttributes( { moreUrl: value } ) }
-										help={ __( 'Leer lassen: WordPress-Archiv des Inhaltstyps bzw. die Elternseite.', 'wiedenroth-technologies-blockforge' ) }
+										help={ __( 'Leave blank to use the WordPress archive for the content type or the parent page.', 'wiedenroth-technologies-blockforge' ) }
 									/>
 								</>
 							) : null }
 							<ToggleControl
-								label={ __( 'Seitenblätterung', 'wiedenroth-technologies-blockforge' ) }
+								label={ __( 'Pagination', 'wiedenroth-technologies-blockforge' ) }
 								checked={ !! paginate }
 								onChange={ ( value ) => setAttributes( { paginate: value } ) }
 							/>
 							{ paginate && ! archiveMode ? (
 								<RangeControl
-									label={ __( 'Listen-Nummer', 'wiedenroth-technologies-blockforge' ) }
+									label={ __( 'List number', 'wiedenroth-technologies-blockforge' ) }
 									value={ Math.min( 99, Math.max( 1, Number( queryId ) || 1 ) ) }
 									onChange={ ( value ) => setAttributes( { queryId: value } ) }
 									min={ 1 }
 									max={ 99 }
-									help={ __( 'Wenn zwei Listen auf einer Seite blättern, unterschiedliche Nummern wählen.', 'wiedenroth-technologies-blockforge' ) }
+									help={ __( 'If two lists use pagination on the same page, choose different numbers.', 'wiedenroth-technologies-blockforge' ) }
 								/>
 							) : null }
 						</>

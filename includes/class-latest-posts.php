@@ -42,7 +42,7 @@ class BlockForge_Latest_Posts {
 		$use_h1       = false;
 
 		if ( '' === $more_label ) {
-			$more_label = __( 'Alle', 'wiedenroth-technologies-blockforge' );
+			$more_label = __( 'All', 'wiedenroth-technologies-blockforge' );
 		}
 		if ( '' !== $page_title ) {
 			$show_header = true;
@@ -72,8 +72,8 @@ class BlockForge_Latest_Posts {
 		);
 
 		$empty = self::is_archive_mode( $attributes )
-			? __( 'Keine Beiträge in dieser Rubrik.', 'wiedenroth-technologies-blockforge' )
-			: __( 'Keine Beiträge.', 'wiedenroth-technologies-blockforge' );
+			? __( 'No posts in this category.', 'wiedenroth-technologies-blockforge' )
+			: __( 'No posts.', 'wiedenroth-technologies-blockforge' );
 
 		ob_start();
 		?>
@@ -589,7 +589,7 @@ class BlockForge_Latest_Posts {
 	}
 
 	private static function city( WP_Post $post ): string {
-		foreach ( array( '_ecg_city', '_wtbf_city', 'city' ) as $key ) {
+		foreach ( array( '_wtbf_city', '_ecg_city', 'city' ) as $key ) {
 			$value = trim( wp_strip_all_tags( (string) get_post_meta( $post->ID, $key, true ) ) );
 			if ( '' !== $value ) {
 				return $value;
@@ -609,7 +609,7 @@ class BlockForge_Latest_Posts {
 			return (string) $object->labels->name;
 		}
 
-		return __( 'Letzte Beiträge', 'wiedenroth-technologies-blockforge' );
+		return __( 'Latest posts', 'wiedenroth-technologies-blockforge' );
 	}
 
 	/**
@@ -709,8 +709,8 @@ class BlockForge_Latest_Posts {
 				'total'     => (int) $query->max_num_pages,
 				'type'      => 'array',
 				'mid_size'  => 1,
-				'prev_text' => __( 'Zurück', 'wiedenroth-technologies-blockforge' ),
-				'next_text' => __( 'Weiter', 'wiedenroth-technologies-blockforge' ),
+				'prev_text' => __( 'Back', 'wiedenroth-technologies-blockforge' ),
+				'next_text' => __( 'Next', 'wiedenroth-technologies-blockforge' ),
 			)
 		);
 		if ( ! is_array( $links ) || array() === $links ) {
@@ -735,7 +735,7 @@ class BlockForge_Latest_Posts {
 			$nums[] = $link;
 		}
 
-		$html  = '<nav class="wp-block-query-pagination wtbf-latest__pagination" aria-label="' . esc_attr__( 'Seiten', 'wiedenroth-technologies-blockforge' ) . '">';
+		$html  = '<nav class="wp-block-query-pagination wtbf-latest__pagination" aria-label="' . esc_attr__( 'Pages', 'wiedenroth-technologies-blockforge' ) . '">';
 		$html .= $prev;
 		if ( array() !== $nums ) {
 			$html .= '<div class="wp-block-query-pagination-numbers">' . implode( '', $nums ) . '</div>';

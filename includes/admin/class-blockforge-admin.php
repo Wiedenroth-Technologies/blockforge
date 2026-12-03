@@ -117,11 +117,7 @@ class BlockForge_Admin {
 
 		foreach ( $tabs as $slug => $label ) {
 			if ( $first ) {
-				// Replace the auto-generated first submenu (same slug as parent).
-				global $submenu;
-				if ( isset( $submenu[ BLOCKFORGE_SLUG ][0][0] ) ) {
-					$submenu[ BLOCKFORGE_SLUG ][0][0] = $label;
-				}
+				// Parent slug is the first tab; label is fixed in rename_parent_submenu_label().
 				$first = false;
 				continue;
 			}
@@ -135,6 +131,38 @@ class BlockForge_Admin {
 				array( $this, 'render_page' )
 			);
 			Wt_Admin_Ui::register_page_hook( $sub_hook );
+		}
+
+		$this->rename_parent_submenu_label();
+	}
+
+	/**
+	 * Rename the auto-generated parent submenu to the first tab label (e.g. Bausteine).
+	 * Matches by menu slug (index 2), not by array index, and runs again late on admin_menu.
+	 */
+	public function rename_parent_submenu_label(): void {
+		global $submenu;
+
+		if ( ! isset( $submenu[ BLOCKFORGE_SLUG ] ) || ! is_array( $submenu[ BLOCKFORGE_SLUG ] ) ) {
+			return;
+		}
+
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return;
+		}
+
+		$label = (string) reset( $tabs );
+
+		foreach ( $submenu[ BLOCKFORGE_SLUG ] as $index => $item ) {
+			if ( ! is_array( $item ) || ! isset( $item[2] ) ) {
+				continue;
+			}
+			if ( BLOCKFORGE_SLUG !== (string) $item[2] ) {
+				continue;
+			}
+			$submenu[ BLOCKFORGE_SLUG ][ $index ][0] = $label;
+			break;
 		}
 	}
 

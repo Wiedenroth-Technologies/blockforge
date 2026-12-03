@@ -95,6 +95,7 @@ final class BlockForge {
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_menu', array( $admin, 'add_menu' ) );
+		add_action( 'admin_menu', array( $admin, 'rename_parent_submenu_label' ), 999 );
 		add_action( 'admin_init', array( $admin, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $admin, 'enqueue_assets' ) );
 		add_action( 'in_admin_footer', array( $admin, 'render_wp_footer_brand' ) );

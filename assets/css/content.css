@@ -1,0 +1,88 @@
+/**
+ * Content infrastructure: tables, file meta, validity, screen-reader notes.
+ */
+
+.wtbf-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wtbf-file-meta {
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.wtbf-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.wtbf-table-scroll:focus {
+	outline: none;
+}
+
+.wtbf-table-scroll:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 0;
+}
+
+.wtbf-table-scroll .wp-block-table,
+.wtbf-table-scroll table {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.wtbf-table-scroll table.has-fixed-layout:not(:has(tbody tr > td:nth-child(2))) {
+	table-layout: fixed;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.wtbf-table-scroll table.has-fixed-layout:not(:has(tbody tr > td:nth-child(2))) td,
+.wtbf-table-scroll table.has-fixed-layout:not(:has(tbody tr > td:nth-child(2))) th {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* Multi-column tables: compact cols shrink to content, text/name col absorbs leftover space.
+   Editor/inline column widths (style="width:…") win — no !important override. */
+.wtbf-table-scroll table:has(tbody tr > td:nth-child(2)) {
+	table-layout: auto;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.wtbf-table-scroll table:has(tbody tr > td:nth-child(2)) > :is(thead, tbody, tfoot) > tr > :is(th, td):not([style*="width"]) {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.wtbf-table-scroll table:has(tbody tr > td:nth-child(2)) > :is(thead, tbody, tfoot) > tr > :is(th, td):nth-child(2):not([style*="width"]) {
+	width: auto;
+	white-space: normal;
+}
+
+.wtbf-validity {
+	margin-top: 2rem;
+	font-size: 0.925em;
+}
+
+.wtbf-validity__meta,
+.wtbf-validity__note {
+	margin: 0;
+}
+
+.wtbf-validity__note {
+	margin-top: 0.4em;
+}

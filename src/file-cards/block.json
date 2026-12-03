@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/file-cards",
+	"title": "Dateikarten",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "format-gallery",
+	"description": "Dateien als Karten mit Cover, Öffnen und Download. Jede Datei ist ein eigener Block.",
+	"keywords": [ "PDF", "Magazin", "Karten", "Dialog" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"interactivity": true
+	},
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"columns": { "type": "number", "default": 4 },
+		"preview": { "type": "boolean", "default": true }
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style",
+	"viewScriptModule": "file:./view.js"
+}

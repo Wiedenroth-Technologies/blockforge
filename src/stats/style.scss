@@ -1,0 +1,60 @@
+.wtbf-stats {
+	--wtbf-stats-columns: 3;
+	--wtbf-stats-gap: 1rem;
+	--wtbf-stats-min: 9.5rem;
+	display: grid;
+	gap: var(--wtbf-stats-gap);
+	margin-block-start: 1.15rem;
+}
+
+.wtbf-stats--row {
+	grid-template-columns: repeat(
+		auto-fit,
+		minmax(
+			min(
+				100%,
+				max(
+					var(--wtbf-stats-min),
+					calc((100% - (var(--wtbf-stats-columns) - 1) * var(--wtbf-stats-gap)) / var(--wtbf-stats-columns))
+				)
+			),
+			1fr
+		)
+	);
+}
+
+.wtbf-stats--stack {
+	grid-template-columns: 1fr;
+}
+
+.wtbf-stats--cols-1 { --wtbf-stats-columns: 1; }
+.wtbf-stats--cols-2 { --wtbf-stats-columns: 2; }
+.wtbf-stats--cols-3 { --wtbf-stats-columns: 3; }
+.wtbf-stats--cols-4 { --wtbf-stats-columns: 4; }
+.wtbf-stats--cols-5 { --wtbf-stats-columns: 5; }
+.wtbf-stats--cols-6 { --wtbf-stats-columns: 6; }
+
+.wtbf-stat {
+	padding: 1.1rem 1.2rem;
+}
+
+.wtbf-stat__data {
+	margin: 0;
+}
+
+.wtbf-stat__value {
+	margin: 0 0 0.2em;
+	font-size: 2em;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.wtbf-stat__label {
+	margin: 0;
+	opacity: 0.72;
+}
+
+.wtbf-stat__icon {
+	margin-bottom: 0.4rem;
+	color: currentColor;
+}

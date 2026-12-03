@@ -1,0 +1,46 @@
+.wtbf-cta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	padding: 1.35rem 1.35rem 1.25rem;
+}
+
+.wtbf-cta__icon {
+	margin-bottom: 0.45rem;
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+}
+
+.wtbf-cta__body {
+	width: 100%;
+}
+
+.wtbf-cta__kicker {
+	margin: 0;
+	font-size: 10px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	font-weight: 600;
+}
+
+.wtbf-cta__title {
+	margin: 0.45rem 0 0;
+	font-size: 1.25rem;
+	line-height: 1.2;
+}
+
+.wtbf-cta__text {
+	margin: 0.55rem 0 0;
+}
+
+.wtbf-cta__button {
+	display: inline-flex;
+	align-items: center;
+	margin-top: 1rem;
+	padding: 0.55em 1.15em;
+	border-radius: inherit;
+	text-decoration: none;
+	font-weight: 600;
+}

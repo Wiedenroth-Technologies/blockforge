@@ -1,0 +1,78 @@
+.wtbf-accordion {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.wtbf-accordion__heading,
+.wtbf-accordion__title {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.wtbf-accordion__title,
+.wtbf-accordion__trigger {
+	padding: 0.9rem 1rem;
+	background: transparent;
+	color: inherit;
+	font-weight: 600;
+}
+
+.wtbf-accordion__trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: none;
+}
+
+.wtbf-accordion__trigger::after {
+	content: "";
+	flex-shrink: 0;
+	width: 0.45em;
+	height: 0.45em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.15s ease;
+}
+
+.wtbf-accordion__trigger[aria-expanded="true"]::after {
+	transform: rotate(-135deg);
+}
+
+.wtbf-accordion__trigger:hover,
+.wtbf-accordion__trigger:focus {
+	background: transparent;
+}
+
+.wtbf-accordion__trigger:hover::after,
+.wtbf-accordion__trigger:focus-visible::after {
+	opacity: 1;
+}
+
+.wtbf-accordion__trigger:focus-visible {
+	outline-offset: -2px;
+}
+
+.wtbf-accordion__panel {
+	padding: 1rem;
+}
+
+.wtbf-accordion.is-ready .wtbf-accordion__panel[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wtbf-accordion__trigger::after {
+		transition: none;
+	}
+}

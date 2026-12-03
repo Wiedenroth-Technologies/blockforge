@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/stats",
+	"title": "Kennzahlen",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "chart-bar",
+	"description": "Wichtige Zahlen übersichtlich darstellen, zum Beispiel Mitgliederzahlen.",
+	"keywords": [ "Statistik", "Zahl" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": false,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"layout": { "type": "string", "default": "row" },
+		"columns": { "type": "number" },
+		"surface": { "type": "string", "default": "navy" }
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style"
+}

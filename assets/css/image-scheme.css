@@ -1,0 +1,105 @@
+/**
+ * Optional dark-scheme image on core/image.
+ */
+.wp-block-image.wtbf-scheme img.wtbf-scheme__dark {
+	display: none;
+}
+
+.wp-block-image.wtbf-scheme img.wtbf-scheme__light {
+	display: block;
+}
+
+html[data-theme="dark"] .wp-block-image.wtbf-scheme img.wtbf-scheme__dark {
+	display: block;
+}
+
+html[data-theme="dark"] .wp-block-image.wtbf-scheme img.wtbf-scheme__light {
+	display: none;
+}
+
+.wp-block-image.wtbf-scheme img {
+	background: transparent;
+}
+
+.wp-block-heading:has(+ .wp-block-wt-downloads-list) {
+	clear: both;
+}
+
+.wtbf-scheme-picker__preview {
+	display: block;
+	width: 100%;
+	max-width: 180px;
+	height: auto;
+	margin: 0 0 8px;
+	padding: 8px;
+	box-sizing: border-box;
+	background: #0a1438;
+	border-radius: 4px;
+}
+
+.wtbf-scheme-picker__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wtbf-caption-align .components-toolbar,
+.wtbf-caption-align .components-toolbar-group {
+	border: 1px solid #ddd;
+}
+
+.wtbf-crop-anchor__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wp-block-gallery.is-cropped .wp-block-image.has-crop-anchor-top img,
+.wp-block-gallery.is-cropped .has-crop-anchor-top img,
+.ecg-guest-row .wp-block-image.has-crop-anchor-top img {
+	object-position: center top;
+}
+
+.wp-block-gallery.is-cropped .wp-block-image.has-crop-anchor-bottom img,
+.wp-block-gallery.is-cropped .has-crop-anchor-bottom img,
+.ecg-guest-row .wp-block-image.has-crop-anchor-bottom img {
+	object-position: center bottom;
+}
+
+.wp-block-image.has-caption-align-center figcaption,
+.wp-block-image figcaption.has-text-align-center,
+.editor-styles-wrapper .wp-block-image.has-caption-align-center figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-center figcaption {
+	text-align: center;
+}
+
+.wp-block-image.has-caption-align-right figcaption,
+.wp-block-image figcaption.has-text-align-right,
+.editor-styles-wrapper .wp-block-image.has-caption-align-right figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-right figcaption {
+	text-align: right;
+}
+
+.wp-block-image.is-style-ecg-card.has-caption-align-center figcaption,
+.wp-block-image.is-style-ecg-card figcaption.has-text-align-center,
+.editor-styles-wrapper .wp-block-image.is-style-ecg-card.has-caption-align-center figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-center .wp-block-image.is-style-ecg-card figcaption {
+	justify-content: center;
+}
+
+.wp-block-image.is-style-ecg-card.has-caption-align-right figcaption,
+.wp-block-image.is-style-ecg-card figcaption.has-text-align-right,
+.editor-styles-wrapper .wp-block-image.is-style-ecg-card.has-caption-align-right figcaption,
+.editor-styles-wrapper .block-editor-block-list__block.has-caption-align-right .wp-block-image.is-style-ecg-card figcaption {
+	justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+	.wp-block-image.alignleft.wtbf-scheme,
+	.wp-block-image.alignright.wtbf-scheme {
+		float: none;
+		margin-left: 0;
+		margin-right: 0;
+		max-width: 16rem;
+	}
+}

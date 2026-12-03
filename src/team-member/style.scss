@@ -1,0 +1,59 @@
+.wtbf-team {
+	--wtbf-team-photo-size: 70px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.25rem;
+}
+
+.wtbf-team__media {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 100%;
+	margin: 0 0 0.9rem;
+}
+
+.wtbf-team__photo,
+.wtbf-team__media-empty {
+	display: block;
+	flex: 0 0 var(--wtbf-team-photo-size, 70px);
+	width: var(--wtbf-team-photo-size, 70px);
+	height: var(--wtbf-team-photo-size, 70px);
+	aspect-ratio: 1 / 1;
+	border-radius: var(--wp--custom--radius--card, 1rem);
+	object-fit: cover;
+	object-position: center;
+}
+
+.wtbf-team__name {
+	margin: 0 0 0.25em;
+	font-size: 1.2em;
+}
+
+.wtbf-team__role {
+	flex: 1 1 auto;
+	margin: 0 0 0.75em;
+}
+
+.wtbf-team__contact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+	margin-top: auto;
+	font-style: normal;
+}
+
+.wtbf-team__contact a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wtbf-team__contact a:hover,
+.wtbf-team__contact a:focus {
+	text-decoration: underline;
+}

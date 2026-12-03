@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/page-nav",
+	"title": "Seiten-Navigation",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "menu",
+	"description": "Hauptseite und Unterseiten als kompakte Navigation. Die aktuelle Seite ist hervorgehoben.",
+	"keywords": [ "Navigation", "Unterseiten", "Seiten", "Regionaltreffen" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"attributes": {
+		"parentMode": { "type": "string", "default": "auto" },
+		"parentId": { "type": "number", "default": 0 },
+		"includeParent": { "type": "boolean", "default": true },
+		"parentLabel": { "type": "string", "default": "" }
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style"
+}

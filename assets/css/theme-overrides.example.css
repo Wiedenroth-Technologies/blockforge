@@ -1,0 +1,28 @@
+/**
+ * BlockForge — Theme-Beispiel
+ *
+ * Die Blöcke verhalten sich wie Core-Blöcke. Im Theme reicht theme.json:
+ *
+ * {
+ *   "styles": {
+ *     "blocks": {
+ *       "wt/cta-banner": {
+ *         "color": {
+ *           "background": "var(--wp--preset--color--base)",
+ *           "text": "var(--wp--preset--color--contrast)"
+ *         },
+ *         "spacing": { "padding": "var(--wp--preset--spacing--40)" },
+ *         "border": { "radius": "4px" }
+ *       },
+ *       "core/button": {
+ *         "color": {
+ *           "background": "var(--wp--preset--color--contrast)",
+ *           "text": "var(--wp--preset--color--base)"
+ *         }
+ *       }
+ *     }
+ *   }
+ * }
+ *
+ * Zusätzlich wirken die globalen Styles im Editor (Farbe, Abstand, Typo, Rahmen).
+ */

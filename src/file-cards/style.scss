@@ -1,0 +1,180 @@
+.wtbf-files__list {
+	display: grid;
+	gap: 1.15rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+	.wtbf-files__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.wtbf-files__list {
+		grid-template-columns: repeat(var(--wtbf-cols, 4), minmax(0, 1fr));
+	}
+}
+
+.wtbf-files__card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	height: 100%;
+}
+
+.wtbf-files__cover-link {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	font: inherit;
+	text-align: inherit;
+}
+
+.wtbf-files__cover {
+	position: relative;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.wtbf-files__cover img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.wtbf-files__placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.55;
+}
+
+.wtbf-files__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.3rem;
+	padding: 0.85rem 1.1rem 1rem;
+}
+
+.wtbf-files__label {
+	margin: 0;
+	font-weight: 700;
+	font-size: 0.95rem;
+	line-height: 1.3;
+}
+
+.wtbf-files__meta {
+	margin: 0;
+	font-size: 0.75rem;
+	line-height: 1.3;
+	font-weight: 400;
+	opacity: 0.72;
+}
+
+.wtbf-files__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.2rem;
+}
+
+.wtbf-files__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0.35rem 0.7rem;
+	border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	border-radius: var(--radius-pill, 0.85rem);
+	background: color-mix(in srgb, currentColor 8%, transparent);
+	color: inherit;
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.wtbf-files__button:hover,
+.wtbf-files__button:focus {
+	background: color-mix(in srgb, currentColor 14%, transparent);
+	text-decoration: none;
+	color: inherit;
+}
+
+.wtbf-files__dialog {
+	width: min(64rem, calc(100vw - 1.5rem));
+	height: min(90vh, 56rem);
+	max-width: 100%;
+	max-height: 90vh;
+	padding: 0;
+	border: 0;
+	color: inherit;
+}
+
+.wtbf-files__dialog::backdrop {
+	background: rgba(8, 12, 32, 0.72);
+}
+
+.wtbf-files__dialog-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+}
+
+.wtbf-files__dialog-title {
+	flex: 1 1 auto;
+	margin: 0;
+	min-width: 0;
+	font-weight: 700;
+}
+
+.wtbf-files__dialog-link,
+.wtbf-files__close {
+	flex-shrink: 0;
+	margin: 0;
+	padding: 0.4rem 0.85rem;
+	border: 0;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wtbf-files__frame {
+	display: block;
+	width: 100%;
+	height: calc(100% - 3.4rem);
+	border: 0;
+	background: #111;
+}
+
+.wtbf-files--covers .wtbf-files__cover {
+	display: block;
+	cursor: default;
+}
+
+.wtbf-files--covers .wtbf-files__actions,
+.wtbf-files--covers .wtbf-files__dialog {
+	display: none;
+}

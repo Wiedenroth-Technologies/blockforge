@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/accordion",
+	"title": "Akkordeon",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "editor-justify",
+	"description": "Inhalte zum Aufklappen, zum Beispiel häufige Fragen.",
+	"keywords": [ "FAQ", "Details" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": {
+			"background": false,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"interactivity": true
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style",
+	"viewScriptModule": "file:./view.js",
+	"attributes": {
+		"surface": { "type": "string", "default": "navy" }
+	}
+}

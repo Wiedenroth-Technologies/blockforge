@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/accordion-item",
+	"title": "Eintrag",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "minus",
+	"parent": [ "wt/accordion" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"background": false,
+			"text": true
+		},
+		"spacing": {
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"interactivity": true
+	},
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"panelId": { "type": "string", "default": "" },
+		"surface": { "type": "string", "default": "navy" }
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style"
+}

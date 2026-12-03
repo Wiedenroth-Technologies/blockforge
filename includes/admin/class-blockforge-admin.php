@@ -1,0 +1,352 @@
+<?php
+/**
+ * Admin menu and Settings API.
+ *
+ * @package BlockForge
+ */
+
+declare(strict_types=1);
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class BlockForge_Admin
+ */
+class BlockForge_Admin {
+
+	/**
+	 * Shared UI helper.
+	 *
+	 * @var Wt_Admin_Ui
+	 */
+	private Wt_Admin_Ui $ui;
+
+	/**
+	 * @param Wt_Admin_Ui $ui UI helper.
+	 */
+	public function __construct( Wt_Admin_Ui $ui ) {
+		$this->ui = $ui;
+	}
+
+	/**
+	 * Info-only dashboard, enabled exclusively via wp-config.php:
+	 * define( 'BLOCKFORGE_LIGHT', true );
+	 */
+	public static function is_light_mode(): bool {
+		return defined( 'BLOCKFORGE_LIGHT' ) && BLOCKFORGE_LIGHT;
+	}
+
+	/**
+	 * Whether the current user may persist BlockForge settings.
+	 */
+	public static function can_save(): bool {
+		return current_user_can( 'manage_options' ) && ! self::is_light_mode();
+	}
+
+	/**
+	 * Add top-level menu.
+	 */
+	public function add_menu(): void {
+		Wt_Admin_Ui::ensure_menu_separator();
+
+		add_menu_page(
+			'BlockForge',
+			'BlockForge',
+			'manage_options',
+			BLOCKFORGE_SLUG,
+			array( $this, 'render_page' ),
+			$this->menu_icon(),
+			Wt_Admin_Ui::MENU_POSITION
+		);
+	}
+
+	/**
+	 * Base64 menu icon from the BlockForge mark.
+	 */
+	private function menu_icon(): string {
+		$path = BLOCKFORGE_PLUGIN_DIR . 'assets/images/icon-menu.svg';
+		if ( ! is_readable( $path ) ) {
+			return 'dashicons-block-default';
+		}
+
+		$svg = file_get_contents( $path );
+		if ( ! is_string( $svg ) || '' === $svg ) {
+			return 'dashicons-block-default';
+		}
+
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
+	}
+
+	/**
+	 * Register settings. Saving is blocked in light mode inside sanitize.
+	 */
+	public function register_settings(): void {
+		register_setting(
+			'blockforge_blocks_group',
+			BLOCKFORGE_OPTION_BLOCKS,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( 'BlockForge_Options', 'sanitize_enabled_blocks' ),
+				'default'           => BlockForge_Options::default_enabled_blocks(),
+				'show_in_rest'      => false,
+			)
+		);
+
+		register_setting(
+			'blockforge_images_group',
+			BLOCKFORGE_OPTION_IMAGES,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( 'BlockForge_Options', 'sanitize_image_settings' ),
+				'default'           => BlockForge_Options::default_image_settings(),
+				'show_in_rest'      => false,
+			)
+		);
+
+		register_setting(
+			'blockforge_content_group',
+			BLOCKFORGE_OPTION_CONTENT,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( 'BlockForge_Options', 'sanitize_content_settings' ),
+				'default'           => BlockForge_Options::default_content_settings(),
+				'show_in_rest'      => false,
+			)
+		);
+
+		register_setting(
+			'blockforge_core_group',
+			BLOCKFORGE_OPTION_HIDDEN_CORE,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( 'BlockForge_Options', 'sanitize_hidden_core_blocks' ),
+				'default'           => array(),
+				'show_in_rest'      => false,
+			)
+		);
+
+		register_setting(
+			'blockforge_comments_group',
+			BlockForge_Comments::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( 'BlockForge_Comments', 'sanitize' ),
+				'default'           => BlockForge_Comments::defaults(),
+				'show_in_rest'      => false,
+			)
+		);
+	}
+
+	/**
+	 * Field row with toggle.
+	 *
+	 * @param Wt_Admin_Ui $ui           UI helper.
+	 * @param string      $name         Input name.
+	 * @param bool        $checked      Current value.
+	 * @param string      $label        Field label.
+	 * @param string      $toggle_label Toggle text.
+	 * @param string      $help         Optional help.
+	 */
+	public static function field_toggle( Wt_Admin_Ui $ui, string $name, bool $checked, string $label, string $toggle_label, string $help = '' ): void {
+		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
+		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $label ) . '</span>';
+		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
+		printf(
+			'<input type="hidden" name="%s" value="0" />',
+			esc_attr( $name )
+		);
+		$ui->toggle( $name, $checked, $toggle_label, 'blockforge-' . sanitize_key( $name ) );
+		if ( '' !== $help ) {
+			$ui->help( $help );
+		}
+		echo '</div></div>';
+	}
+
+	/**
+	 * Field row with number input.
+	 *
+	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param string      $name  Input name.
+	 * @param int         $value Current value.
+	 * @param string      $label Label.
+	 * @param string      $help  Help text.
+	 * @param int         $min   Min.
+	 * @param int         $max   Max.
+	 */
+	public static function field_number( Wt_Admin_Ui $ui, string $name, int $value, string $label, string $help, int $min, int $max ): void {
+		$id = 'blockforge-' . sanitize_key( $name );
+
+		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
+		echo '<label class="' . esc_attr( $ui->cls( 'field__label' ) ) . '" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
+		printf(
+			'<input type="number" class="%1$s" id="%2$s" name="%3$s" value="%4$d" min="%5$d" max="%6$d" />',
+			esc_attr( $ui->cls( 'input', 'narrow' ) ),
+			esc_attr( $id ),
+			esc_attr( $name ),
+			$value,
+			$min,
+			$max
+		);
+		if ( '' !== $help ) {
+			$ui->help( $help );
+		}
+		echo '</div></div>';
+	}
+
+	/**
+	 * Submit row.
+	 *
+	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param string      $label Button label.
+	 */
+	public static function save_actions( Wt_Admin_Ui $ui, string $label = '' ): void {
+		if ( '' === $label ) {
+			$label = __( 'Speichern', 'wiedenroth-technologies-blockforge' );
+		}
+
+		echo '<p class="' . esc_attr( $ui->cls( 'actions' ) ) . '">';
+		$ui->button( $label, 'primary', 'submit' );
+		echo '</p>';
+	}
+
+	/**
+	 * Enqueue assets only on this plugin screen.
+	 *
+	 * @param string $hook Hook suffix.
+	 */
+	public function enqueue_assets( string $hook ): void {
+		if ( ! str_contains( $hook, BLOCKFORGE_SLUG ) ) {
+			return;
+		}
+
+		$this->ui->enqueue();
+		$this->ui->enqueue_extra_css( BLOCKFORGE_PLUGIN_DIR . 'assets/css/blockforge-admin.css' );
+		wp_enqueue_style( 'dashicons' );
+	}
+
+	/**
+	 * Plugin action links.
+	 *
+	 * @param array<int, string> $links Links.
+	 * @return array<int, string>
+	 */
+	public function action_links( array $links ): array {
+		$url = admin_url( 'admin.php?page=' . BLOCKFORGE_SLUG );
+		array_unshift(
+			$links,
+			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Einstellungen', 'wiedenroth-technologies-blockforge' ) . '</a>'
+		);
+		return $links;
+	}
+
+	/**
+	 * Wiedenroth-Footer im WordPress-#wpfooter.
+	 */
+	public function render_wp_footer_brand(): void {
+		if ( ! $this->ui->is_own_screen() ) {
+			return;
+		}
+
+		$product_url = 'https://wiedenroth.tech';
+		$impressum   = 'https://wiedenroth.tech/impressum';
+		$datenschutz = 'https://wiedenroth.tech/datenschutz';
+		$brand_img   = '';
+
+		$avif = BLOCKFORGE_PLUGIN_DIR . 'assets/images/wiedenroth-technologies.avif';
+		$png  = BLOCKFORGE_PLUGIN_DIR . 'assets/images/wiedenroth-technologies.png';
+
+		if ( is_readable( $avif ) ) {
+			$brand_img = BLOCKFORGE_PLUGIN_URL . 'assets/images/wiedenroth-technologies.avif';
+		} elseif ( is_readable( $png ) ) {
+			$brand_img = BLOCKFORGE_PLUGIN_URL . 'assets/images/wiedenroth-technologies.png';
+		}
+
+		$this->ui->footer(
+			array(
+				__( 'Impressum', 'wiedenroth-technologies-blockforge' )   => $impressum,
+				__( 'Datenschutz', 'wiedenroth-technologies-blockforge' ) => $datenschutz,
+				'BlockForge'                         => $product_url,
+			),
+			$product_url,
+			$brand_img
+		);
+	}
+
+	/**
+	 * Render settings page with tabs.
+	 */
+	public function render_page(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$light_mode = self::is_light_mode();
+		$can_edit   = self::can_save();
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'blocks';
+
+		$tabs = array(
+			'blocks' => __( 'Bausteine', 'wiedenroth-technologies-blockforge' ),
+		);
+
+		if ( ! $light_mode ) {
+			$tabs['core'] = __( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' );
+		}
+
+		$tabs['content']  = __( 'Inhalte', 'wiedenroth-technologies-blockforge' );
+		$tabs['comments'] = __( 'Kommentare', 'wiedenroth-technologies-blockforge' );
+		$tabs['images']   = __( 'Bilder', 'wiedenroth-technologies-blockforge' );
+		$tabs['mail']     = __( 'E-Mail', 'wiedenroth-technologies-blockforge' );
+		$tabs['forms']    = __( 'Formulare', 'wiedenroth-technologies-blockforge' );
+
+		/**
+		 * Extra or modified BlockForge admin tabs (slug => label).
+		 *
+		 * @param array<string, string> $tabs       Tabs.
+		 * @param bool                  $light_mode Light dashboard.
+		 */
+		$tabs = apply_filters( 'blockforge_admin_tabs', $tabs, $light_mode );
+		if ( ! is_array( $tabs ) ) {
+			$tabs = array();
+		}
+
+		$form_count = BlockForge_Form_Submissions::published_count();
+		/**
+		 * Adjust the generic forms-tab badge count (e.g. exclude membership).
+		 *
+		 * @param int $form_count Published count.
+		 */
+		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
+		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
+			$tabs['forms'] = __( 'Formulare', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
+		}
+
+		if ( ! isset( $tabs[ $tab ] ) ) {
+			$tab = 'blocks';
+		}
+
+		$ui       = $this->ui;
+		$catalog  = BlockForge_Options::catalog();
+		$enabled  = BlockForge_Options::enabled_blocks();
+		$images   = BlockForge_Options::image_settings();
+		$content  = BlockForge_Options::content_settings();
+		$comments = BlockForge_Comments::settings();
+		$mail     = BlockForge_Mail::settings();
+
+		$core_catalog = array();
+		$core_labels  = array();
+		$hidden_core  = array();
+
+		if ( 'core' === $tab && ! $light_mode ) {
+			$core_catalog = BlockForge_Options::core_catalog_for_admin();
+			$core_labels  = BlockForge_Options::core_category_labels();
+			$hidden_core  = BlockForge_Options::hidden_core_blocks();
+		}
+
+		include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
+	}
+}

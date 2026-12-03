@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wt/form",
+	"title": "Formular",
+	"category": "wiedenroth-technologies-blockforge",
+	"icon": "email-alt",
+	"description": "Formular mit frei kombinierbaren Feldern. Nachrichten gehen per E-Mail raus.",
+	"keywords": [ "Kontakt", "Mail", "Kontaktformular" ],
+	"textdomain": "wiedenroth-technologies-blockforge",
+	"usesContext": [ "postId" ],
+	"providesContext": {
+		"wt/formFieldGroups": "fieldGroups"
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": {
+			"background": false,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"interactivity": true
+	},
+	"editorScript": "wt-blockforge-editor",
+	"editorStyle": "wt-blockforge-editor-style",
+	"viewScriptModule": "file:./view.js",
+	"attributes": {
+		"formId": { "type": "string", "default": "" },
+		"recipient": { "type": "string", "default": "" },
+		"subject": { "type": "string", "default": "" },
+		"mailContent": { "type": "string", "default": "full" },
+		"retainEntries": { "type": "boolean", "default": false },
+		"submitLabel": { "type": "string", "default": "" },
+		"successMessage": { "type": "string", "default": "" },
+		"errorMessage": { "type": "string", "default": "" },
+		"surface": { "type": "string", "default": "navy" },
+		"fieldGroups": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	}
+}

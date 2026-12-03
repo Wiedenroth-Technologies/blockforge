@@ -1,0 +1,114 @@
+/**
+ * Gutenberg-Appender wie BlockForge: Textlink statt Plus-Kreis.
+ */
+
+.block-editor-block-list__block:not(.wp-block-navigation):not(.wp-block-navigation-submenu):not(.wp-block-navigation-item) > .block-list-appender,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-editor-block-list__layout > .block-list-appender,
+.is-root-container > .block-list-appender {
+	position: static !important;
+	inset: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	width: auto !important;
+	max-width: none !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: inherit !important;
+	pointer-events: auto !important;
+}
+
+.block-editor-block-list__block:not(.is-selected) > .block-list-appender:only-child:has(.block-editor-button-block-appender)::after,
+.block-editor-block-list__block:not(.is-selected) > .is-layout-constrained.wp-block-group__inner-container > .block-list-appender:only-child:has(.block-editor-button-block-appender)::after,
+.block-editor-block-list__block:not(.is-selected) > .is-layout-flow.wp-block-group__inner-container > .block-list-appender:only-child:has(.block-editor-button-block-appender)::after {
+	content: none !important;
+	border: 0 !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-inserter,
+.block-editor-block-list__block:not(.is-selected) > .block-list-appender .block-editor-inserter {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-default-block-appender {
+	position: relative !important;
+	height: auto !important;
+	line-height: inherit !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-default-block-appender .block-editor-inserter,
+.is-root-container > .block-list-appender .block-editor-default-block-appender .block-editor-inserter {
+	position: static !important;
+	top: auto !important;
+	right: auto !important;
+	line-height: inherit !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-default-block-appender__content,
+.is-root-container > .block-list-appender .block-editor-default-block-appender__content {
+	display: none !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-button-block-appender,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-inserter__toggle.components-button.has-icon,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-list-appender__toggle,
+.is-root-container > .block-list-appender .block-editor-button-block-appender,
+.is-root-container > .block-list-appender .block-editor-inserter__toggle.components-button.has-icon {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	width: auto !important;
+	min-width: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0.2rem 0 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	color: rgba(17, 21, 54, 0.72) !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	font-size: 0.875rem !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-button-block-appender:hover,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-inserter__toggle.components-button.has-icon:hover,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-list-appender__toggle:hover,
+.is-root-container > .block-list-appender .block-editor-button-block-appender:hover,
+.is-root-container > .block-list-appender .block-editor-inserter__toggle.components-button.has-icon:hover {
+	background: transparent !important;
+	color: rgba(17, 21, 54, 0.92) !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-button-block-appender svg,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-inserter__toggle svg,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-list-appender__toggle svg,
+.is-root-container > .block-list-appender .block-editor-button-block-appender svg,
+.is-root-container > .block-list-appender .block-editor-inserter__toggle svg {
+	display: none !important;
+}
+
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-button-block-appender::after,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-editor-inserter__toggle.components-button.has-icon::after,
+.block-editor-block-list__block:not(.wp-block-navigation) .block-list-appender .block-list-appender__toggle::after,
+.is-root-container > .block-list-appender .block-editor-button-block-appender::after,
+.is-root-container > .block-list-appender .block-editor-inserter__toggle.components-button.has-icon::after {
+	content: "+ " attr(aria-label);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.is-layout-grid > .block-list-appender,
+.block-editor-block-list__layout.is-layout-grid > .block-list-appender,
+.is-style-ecg-card-grid > .block-editor-block-list__layout > .block-list-appender,
+.wp-block-group.is-style-ecg-card-grid > .block-editor-block-list__layout > .block-list-appender {
+	grid-column: 1 / -1;
+}

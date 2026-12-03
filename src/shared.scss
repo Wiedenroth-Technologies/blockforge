@@ -1,0 +1,37 @@
+.wtbf-cta,
+.wtbf-team,
+.wtbf-accordion,
+.wtbf-downloads,
+.wtbf-nav-cards,
+.wtbf-link-cards,
+.wtbf-files,
+.wtbf-stats,
+.wtbf-form {
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.wtbf-cta *,
+.wtbf-team *,
+.wtbf-accordion *,
+.wtbf-downloads *,
+.wtbf-nav-cards *,
+.wtbf-link-cards *,
+.wtbf-files *,
+.wtbf-stats *,
+.wtbf-form * {
+	box-sizing: border-box;
+}
+
+.wtbf-cta :focus-visible,
+.wtbf-team :focus-visible,
+.wtbf-accordion :focus-visible,
+.wtbf-downloads :focus-visible,
+.wtbf-nav-cards :focus-visible,
+.wtbf-link-cards :focus-visible,
+.wtbf-files :focus-visible,
+.wtbf-stats :focus-visible,
+.wtbf-form :focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+}

@@ -198,22 +198,6 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Submit row.
-	 *
-	 * @param Wt_Admin_Ui $ui    UI helper.
-	 * @param string      $label Button label.
-	 */
-	public static function save_actions( Wt_Admin_Ui $ui, string $label = '' ): void {
-		if ( '' === $label ) {
-			$label = __( 'Speichern', 'wiedenroth-technologies-blockforge' );
-		}
-
-		echo '<p class="' . esc_attr( $ui->cls( 'actions' ) ) . '">';
-		$ui->button( $label, 'primary', 'submit' );
-		echo '</p>';
-	}
-
-	/**
 	 * Enqueue assets only on this plugin screen.
 	 *
 	 * @param string $hook Hook suffix.

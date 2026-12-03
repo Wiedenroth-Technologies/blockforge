@@ -15,71 +15,104 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$features   = BlockForge_Options::content_feature_meta();
-$editorial  = BlockForge_Options::editorial_feature_meta();
+$features  = BlockForge_Options::content_feature_meta();
+$editorial = BlockForge_Options::editorial_feature_meta();
 
 if ( $can_edit ) {
-	echo '<form method="post" action="options.php">';
+	echo '<form method="post" action="options.php" ';
+	$ui->mark_save_form( 'blockforge-content-form' );
+	echo '>';
 	settings_fields( 'blockforge_content_group' );
 }
 
 /**
- * One settings card of toggles.
+ * Flush settings table for feature toggles.
  *
- * @param Wt_Admin_Ui                                           $ui       UI helper.
- * @param bool                                                  $can_edit Whether writable.
- * @param array<string, array{label:string,toggle:string,help:string}> $items Features.
- * @param array<string, bool>                                   $content  Current values.
+ * @param Wt_Admin_Ui                                                          $ui       UI helper.
+ * @param bool                                                                 $can_edit Whether writable.
+ * @param array<string, array{label:string,toggle:string,help:string}>         $items    Features.
+ * @param array<string, bool>                                                  $content  Current values.
+ * @param string                                                               $title    Card title.
+ * @param string                                                               $text     Card text.
+ * @param string                                                               $tip      Optional tip.
  */
-$render_toggles = static function ( Wt_Admin_Ui $ui, bool $can_edit, array $items, array $content ): void {
-	foreach ( $items as $key => $meta ) {
-		if ( $can_edit ) {
-			BlockForge_Admin::field_toggle(
-				$ui,
-				BLOCKFORGE_OPTION_CONTENT . '[' . $key . ']',
-				! empty( $content[ $key ] ),
-				$meta['label'],
-				$meta['toggle'],
-				$meta['help']
-			);
-			continue;
-		}
-
-		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
-		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $meta['label'] ) . '</span>';
-		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
-		$ui->badge(
-			! empty( $content[ $key ] ) ? 'ok' : 'off',
-			! empty( $content[ $key ] ) ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
-		);
-		echo '</div></div>';
+$render_feature_table = static function (
+	Wt_Admin_Ui $ui,
+	bool $can_edit,
+	array $items,
+	array $content,
+	string $title,
+	string $text,
+	string $tip = ''
+): void {
+	echo '<div class="' . esc_attr( $ui->cls( 'card', 'flush' ) ) . '">';
+	$ui->heading( $title, $text, $tip );
+	echo '<div class="' . esc_attr( $ui->cls( 'table-wrap' ) ) . '">';
+	echo '<table class="' . esc_attr( $ui->cls( 'table' ) ) . '">';
+	echo '<thead><tr>';
+	echo '<th scope="col">' . esc_html__( 'Funktion', 'wiedenroth-technologies-blockforge' ) . '</th>';
+	echo '<th scope="col">' . esc_html__( 'Status', 'wiedenroth-technologies-blockforge' ) . '</th>';
+	if ( $can_edit ) {
+		echo '<th scope="col"><span class="screen-reader-text">' . esc_html__( 'Aktivieren', 'wiedenroth-technologies-blockforge' ) . '</span></th>';
 	}
+	echo '</tr></thead><tbody>';
+
+	foreach ( $items as $key => $meta ) {
+		$is_on = ! empty( $content[ $key ] );
+		echo '<tr>';
+		echo '<th scope="row">';
+		echo '<span class="' . esc_attr( $ui->cls( 'table__primary' ) ) . '">' . esc_html( $meta['label'] ) . '</span>';
+		if ( '' !== ( $meta['help'] ?? '' ) ) {
+			echo '<span class="' . esc_attr( $ui->cls( 'table__desc' ) ) . '">' . esc_html( $meta['help'] ) . '</span>';
+		}
+		echo '</th>';
+		echo '<td>';
+		$ui->badge(
+			$is_on ? 'ok' : 'off',
+			$is_on ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
+		);
+		echo '</td>';
+		if ( $can_edit ) {
+			echo '<td>';
+			echo '<input type="hidden" name="' . esc_attr( BLOCKFORGE_OPTION_CONTENT . '[' . $key . ']' ) . '" value="0" />';
+			$ui->toggle(
+				BLOCKFORGE_OPTION_CONTENT . '[' . $key . ']',
+				$is_on,
+				$meta['toggle'],
+				'blockforge-content-' . sanitize_key( $key )
+			);
+			echo '</td>';
+		}
+		echo '</tr>';
+	}
+
+	echo '</tbody></table></div></div>';
 };
 ?>
 
-<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php
-	$ui->heading(
-		__( 'Inhalte', 'wiedenroth-technologies-blockforge' ),
-		__( 'Diese Funktionen gelten für die ganze Website – nicht nur für BlockForge-Bausteine. Sie machen Texte, Dateien und Tabellen für Redaktion und Besucher klarer.', 'wiedenroth-technologies-blockforge' ),
-		__( 'Das Theme bleibt für Aussehen zuständig. Hier geht es um Pflichtangaben, maschinenlesbare Daten und bedienbare Tabellen.', 'wiedenroth-technologies-blockforge' )
-	);
-	$render_toggles( $ui, $can_edit, $features, $content );
-	?>
-</section>
+<?php
+$render_feature_table(
+	$ui,
+	$can_edit,
+	$features,
+	$content,
+	__( 'Inhalte', 'wiedenroth-technologies-blockforge' ),
+	__( 'Diese Funktionen gelten für die ganze Website – nicht nur für BlockForge-Bausteine. Sie machen Texte, Dateien und Tabellen für Redaktion und Besucher klarer.', 'wiedenroth-technologies-blockforge' ),
+	__( 'Das Theme bleibt für Aussehen zuständig. Hier geht es um Pflichtangaben, maschinenlesbare Daten und bedienbare Tabellen.', 'wiedenroth-technologies-blockforge' )
+);
 
-<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php
-	$ui->heading(
-		__( 'Redaktion', 'wiedenroth-technologies-blockforge' ),
-		__( 'Hilfen in der WordPress-Oberfläche, ohne die Listen durch eigene Tabellen zu ersetzen.', 'wiedenroth-technologies-blockforge' )
-	);
-	$render_toggles( $ui, $can_edit, $editorial, $content );
-	?>
-</section>
+$render_feature_table(
+	$ui,
+	$can_edit,
+	$editorial,
+	$content,
+	__( 'Redaktion', 'wiedenroth-technologies-blockforge' ),
+	__( 'Hilfen in der WordPress-Oberfläche, ohne die Listen durch eigene Tabellen zu ersetzen.', 'wiedenroth-technologies-blockforge' )
+);
+?>
 
 <?php
 if ( $can_edit ) {
-	BlockForge_Admin::save_actions( $ui, __( 'Inhalt-Einstellungen speichern', 'wiedenroth-technologies-blockforge' ) );
 	echo '</form>';
+	$ui->render_save_bar( 'blockforge-content-form', __( 'Inhalt-Einstellungen speichern', 'wiedenroth-technologies-blockforge' ) );
 }

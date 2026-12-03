@@ -17,8 +17,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: blockforge.php:3
-msgid "BlockForge – Gutenberg Blocks, Forms and Image Optimization"
-msgstr "BlockForge – Gutenberg Blocks, Forms and Image Optimization"
+msgid "BlockForge – Blocks, Forms and Image Optimization"
+msgstr "BlockForge – Blocks, Forms and Image Optimization"
 
 #. Plugin URI of the plugin
 #: blockforge.php:4
@@ -27,8 +27,8 @@ msgstr "https://wiedenroth.tech/software/blockforge"
 
 #. Description of the plugin
 #: blockforge.php:5
-msgid "Focused Gutenberg blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
-msgstr "Focused Gutenberg blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
+msgid "Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
+msgstr "Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required."
 
 #. Author of the plugin
 #: blockforge.php:9

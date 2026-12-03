@@ -93,7 +93,6 @@ final class BlockForge {
 		$fold->register();
 		$fonts->register();
 
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_menu', array( $admin, 'add_menu' ) );
 		add_action( 'admin_menu', array( $admin, 'rename_parent_submenu_label' ), 999 );
 		add_action( 'admin_init', array( $admin, 'register_settings' ) );
@@ -119,13 +118,6 @@ final class BlockForge {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_appender_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( $core, 'enqueue_editor_assets' ) );
 		add_filter( 'allowed_block_types_all', array( $core, 'filter_allowed_blocks' ), 10, 2 );
-	}
-
-	/**
-	 * Load translations.
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain( 'wiedenroth-technologies-blockforge', false, dirname( BLOCKFORGE_PLUGIN_BASENAME ) . '/languages' );
 	}
 
 	/**

@@ -450,7 +450,27 @@ class BlockForge_Admin {
 			$hidden_core  = BlockForge_Options::hidden_core_blocks();
 		}
 
-		include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
+		$blockforge_ctx = compact(
+			'ui',
+			'tab',
+			'tabs',
+			'light_mode',
+			'can_edit',
+			'catalog',
+			'enabled',
+			'images',
+			'content',
+			'comments',
+			'mail',
+			'core_catalog',
+			'core_labels',
+			'hidden_core'
+		);
+
+		$blockforge_render = include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
+		if ( is_callable( $blockforge_render ) ) {
+			$blockforge_render( $blockforge_ctx );
+		}
 	}
 
 	/**

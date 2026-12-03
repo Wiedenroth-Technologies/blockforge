@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       BlockForge – Gutenberg Blocks, Forms and Image Optimization
+ * Plugin Name:       BlockForge – Blocks, Forms and Image Optimization
  * Plugin URI:        https://wiedenroth.tech/software/blockforge
- * Description:       Focused Gutenberg blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required.
+ * Description:       Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required.
  * Version:           1.16.3
  * Requires at least: 6.5
  * Requires PHP:      8.1

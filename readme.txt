@@ -1,6 +1,6 @@
-=== BlockForge – Gutenberg Blocks, Forms and Image Optimization ===
+=== BlockForge – Blocks, Forms and Image Optimization ===
 Contributors: wiedenrothtechnologies
-Tags: blocks, gutenberg, forms, image optimization, smtp
+Tags: blocks, forms, image-optimization, smtp, performance
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -11,11 +11,11 @@ Author: Wiedenroth Technologies GmbH
 Author URI: https://wiedenroth.tech
 Plugin URI: https://wiedenroth.tech/software/blockforge
 
-Focused Gutenberg blocks, forms with an admin inbox, image optimization and SMTP — on your own server, without an account.
+Focused block editor blocks, forms with an admin inbox, image optimization and SMTP — on your own server, without an account.
 
 == Description ==
 
-BlockForge adds a focused set of Gutenberg blocks to WordPress and improves how your site handles images, file links, tables and email. It does not replace core blocks: paragraph, heading, columns, image and the rest keep working. Everything runs on your own server, with no account and no third-party service required by the plugin itself. Optional SMTP uses only the mail server you configure.
+BlockForge adds a focused set of blocks for the WordPress block editor and improves how your site handles images, file links, tables and email. It does not replace core blocks: paragraph, heading, columns, image and the rest keep working. Everything runs on your own server, with no account and no third-party service required by the plugin itself. Optional SMTP uses only the mail server you configure.
 
 = Blocks (each one can be switched off) =
 

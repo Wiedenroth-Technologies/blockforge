@@ -645,7 +645,7 @@ class Wt_Admin_Ui {
 
 		$summary = sprintf(
 			/* translators: 1: first item on page, 2: last item on page, 3: total items */
-			__( '%1$s–%2$s of %3$s entries', 'wiedenroth-technologies-blockforge' ),
+			__( '%1$s–%2$s of %3$s items', 'wiedenroth-technologies-blockforge' ),
 			number_format_i18n( $from ),
 			number_format_i18n( $to ),
 			number_format_i18n( $total_items )
@@ -671,7 +671,7 @@ class Wt_Admin_Ui {
 				'current'   => $current,
 				'total'     => $total_pages,
 				'type'      => 'array',
-				'prev_text' => __( 'Back', 'wiedenroth-technologies-blockforge' ),
+				'prev_text' => __( 'Previous', 'wiedenroth-technologies-blockforge' ),
 				'next_text' => __( 'Next', 'wiedenroth-technologies-blockforge' ),
 				'mid_size'  => 1,
 				'end_size'  => 1,
@@ -707,9 +707,9 @@ class Wt_Admin_Ui {
 	/**
 	 * Leerzustand für Tabellen und Listen.
 	 *
-	 * @param string $title   Kurztitel.
-	 * @param string $text    Erklärung.
-	 * @param string $icon    Optional decorative label for the icon tile (plain text only).
+	 * @param string $title   Short title.
+	 * @param string $text    Optional description.
+	 * @param string $icon    Optional decorative label for the icon tile (plain text only). Empty skips the tile.
 	 */
 	public function empty_state( string $title, string $text = '', string $icon = '' ): void {
 		echo '<div class="' . esc_attr( $this->cls( 'empty' ) ) . '">';

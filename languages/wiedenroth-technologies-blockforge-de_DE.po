@@ -1517,7 +1517,6 @@ msgid "No posts."
 msgstr "Keine Beiträge."
 
 #: includes/class-latest-posts.php:712
-#: includes/class-wt-admin-ui.php:674
 msgid "Back"
 msgstr "Zurück"
 
@@ -1634,7 +1633,7 @@ msgstr "Suchen…"
 #. translators: 1: first item on page, 2: last item on page, 3: total items
 #: includes/class-wt-admin-ui.php:648
 #, php-format
-msgid "%1$s–%2$s of %3$s entries"
+msgid "%1$s–%2$s of %3$s items"
 msgstr "%1$s–%2$s von %3$s Einträgen"
 
 #. translators: %d: total number of pages
@@ -1644,6 +1643,10 @@ msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] "%d Seite"
 msgstr[1] "%d Seiten"
+
+#: includes/class-wt-admin-ui.php:674
+msgid "Previous"
+msgstr "Zurück"
 
 #: includes/class-wt-admin-ui.php:791
 msgid "Review page"

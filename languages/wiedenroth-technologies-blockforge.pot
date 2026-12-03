@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T14:15:02+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:18:30+00:00\n"
 "Project-Id-Version: BlockForge – Gutenberg Blocks, Forms and Image Optimization 1.16.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/workspace\n"
 "X-Domain: wiedenroth-technologies-blockforge\n"
@@ -1516,7 +1516,6 @@ msgid "No posts."
 msgstr ""
 
 #: includes/class-latest-posts.php:712
-#: includes/class-wt-admin-ui.php:674
 msgid "Back"
 msgstr ""
 
@@ -1633,7 +1632,7 @@ msgstr ""
 #. translators: 1: first item on page, 2: last item on page, 3: total items
 #: includes/class-wt-admin-ui.php:648
 #, php-format
-msgid "%1$s–%2$s of %3$s entries"
+msgid "%1$s–%2$s of %3$s items"
 msgstr ""
 
 #. translators: %d: total number of pages
@@ -1643,6 +1642,10 @@ msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/class-wt-admin-ui.php:674
+msgid "Previous"
+msgstr ""
 
 #: includes/class-wt-admin-ui.php:791
 msgid "Review page"

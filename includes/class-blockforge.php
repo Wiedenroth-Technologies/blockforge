@@ -98,6 +98,7 @@ final class BlockForge {
 		add_action( 'admin_init', array( $admin, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $admin, 'enqueue_assets' ) );
 		add_action( 'in_admin_footer', array( $admin, 'render_wp_footer_brand' ) );
+		add_filter( 'submenu_file', array( $admin, 'filter_submenu_file' ) );
 		add_filter( 'plugin_action_links_' . BLOCKFORGE_PLUGIN_BASENAME, array( $admin, 'action_links' ) );
 
 		add_action( 'init', array( 'BlockForge_Options', 'maybe_upgrade_hidden_core' ), 99 );

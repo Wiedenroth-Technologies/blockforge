@@ -15,22 +15,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$notice = isset( $_GET['blockforge_mail'] ) ? sanitize_key( wp_unslash( (string) $_GET['blockforge_mail'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$blockforge_mail_notice = isset( $_GET['blockforge_mail'] ) ? sanitize_key( wp_unslash( (string) $_GET['blockforge_mail'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 ?>
-<?php if ( 'saved' === $notice ) : ?>
+<?php if ( 'saved' === $blockforge_mail_notice ) : ?>
 	<?php $ui->notice( 'success', __( 'Die E-Mail-Einstellungen sind gespeichert.', 'wiedenroth-technologies-blockforge' ) ); ?>
-<?php elseif ( 'tested' === $notice ) : ?>
+<?php elseif ( 'tested' === $blockforge_mail_notice ) : ?>
 	<?php $ui->notice( 'success', __( 'Einstellungen gespeichert. Die Testmail ist an die Administrator-Adresse unterwegs.', 'wiedenroth-technologies-blockforge' ) ); ?>
-<?php elseif ( 'failed' === $notice ) : ?>
+<?php elseif ( 'failed' === $blockforge_mail_notice ) : ?>
 	<?php $ui->notice( 'error', __( 'Einstellungen gespeichert, aber die Testmail konnte nicht gesendet werden. Host, Port und Anmeldung prüfen.', 'wiedenroth-technologies-blockforge' ) ); ?>
 <?php endif; ?>
 
-<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php
-if ( $can_edit ) {
-	echo ' ';
-	$ui->mark_save_form( 'blockforge-mail-form' );
-}
-?>>
+<form
+	method="post"
+	action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+	<?php
+	if ( $can_edit ) {
+		$ui->mark_save_form( 'blockforge-mail-form' );
+	}
+	?>
+>
 	<input type="hidden" name="action" value="blockforge_save_mail" />
 	<input type="hidden" name="blockforge_mail_action" value="save" />
 	<?php wp_nonce_field( 'blockforge_save_mail' ); ?>
@@ -137,15 +140,14 @@ if ( $can_edit ) {
 				</tbody>
 			</table>
 		</div>
+		<?php if ( $can_edit ) : ?>
+			<p class="<?php echo esc_attr( $ui->cls( 'actions' ) ); ?>">
+				<button type="submit" name="blockforge_mail_action" value="test" class="<?php echo esc_attr( $ui->cls( 'btn', 'secondary' ) ); ?>">
+					<?php esc_html_e( 'Testmail senden', 'wiedenroth-technologies-blockforge' ); ?>
+				</button>
+			</p>
+		<?php endif; ?>
 	</div>
-
-	<?php if ( $can_edit ) : ?>
-		<p class="<?php echo esc_attr( $ui->cls( 'actions' ) ); ?>">
-			<button type="submit" name="blockforge_mail_action" value="test" class="<?php echo esc_attr( $ui->cls( 'btn', 'secondary' ) ); ?>">
-				<?php esc_html_e( 'Testmail senden', 'wiedenroth-technologies-blockforge' ); ?>
-			</button>
-		</p>
-	<?php endif; ?>
 </form>
 <?php
 if ( $can_edit ) {

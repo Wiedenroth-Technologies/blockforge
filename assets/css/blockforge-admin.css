@@ -41,3 +41,8 @@
 .__SLUG__-wt-tile .__SLUG__-wt-toggle {
 	margin-top: 6px;
 }
+
+/* Unterer Karten-Innenabstand, wenn Aktionszeile letztes Kind in flush-Card ist. */
+.__SLUG__-wt-card--flush > .__SLUG__-wt-actions:last-child {
+	padding-bottom: 24px;
+}

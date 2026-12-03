@@ -46,7 +46,57 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Add top-level menu.
+	 * Admin tabs in sidebar and page order (slug => label).
+	 *
+	 * @param bool|null $light_mode Light dashboard; null uses current mode.
+	 * @return array<string, string>
+	 */
+	public function get_tabs( ?bool $light_mode = null ): array {
+		if ( null === $light_mode ) {
+			$light_mode = self::is_light_mode();
+		}
+
+		$tabs = array(
+			'blocks' => __( 'Bausteine', 'wiedenroth-technologies-blockforge' ),
+		);
+
+		if ( ! $light_mode ) {
+			$tabs['core'] = __( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' );
+		}
+
+		$tabs['content']  = __( 'Inhalte', 'wiedenroth-technologies-blockforge' );
+		$tabs['comments'] = __( 'Kommentare', 'wiedenroth-technologies-blockforge' );
+		$tabs['images']   = __( 'Bilder', 'wiedenroth-technologies-blockforge' );
+		$tabs['mail']     = __( 'E-Mail', 'wiedenroth-technologies-blockforge' );
+		$tabs['forms']    = __( 'Formulare', 'wiedenroth-technologies-blockforge' );
+
+		/**
+		 * Extra or modified BlockForge admin tabs (slug => label).
+		 *
+		 * @param array<string, string> $tabs       Tabs.
+		 * @param bool                  $light_mode Light dashboard.
+		 */
+		$tabs = apply_filters( 'blockforge_admin_tabs', $tabs, $light_mode );
+		if ( ! is_array( $tabs ) ) {
+			return array();
+		}
+
+		$form_count = BlockForge_Form_Submissions::published_count();
+		/**
+		 * Adjust the generic forms-tab badge count (e.g. exclude membership).
+		 *
+		 * @param int $form_count Published count.
+		 */
+		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
+		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
+			$tabs['forms'] = __( 'Formulare', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
+		}
+
+		return $tabs;
+	}
+
+	/**
+	 * Add top-level menu and one submenu per tab (same labels as the tab bar).
 	 */
 	public function add_menu(): void {
 		Wt_Admin_Ui::ensure_menu_separator();
@@ -61,6 +111,60 @@ class BlockForge_Admin {
 			Wt_Admin_Ui::MENU_POSITION
 		);
 		Wt_Admin_Ui::register_page_hook( $hook );
+
+		$tabs  = $this->get_tabs();
+		$first = true;
+
+		foreach ( $tabs as $slug => $label ) {
+			if ( $first ) {
+				// Replace the auto-generated first submenu (same slug as parent).
+				global $submenu;
+				if ( isset( $submenu[ BLOCKFORGE_SLUG ][0][0] ) ) {
+					$submenu[ BLOCKFORGE_SLUG ][0][0] = $label;
+				}
+				$first = false;
+				continue;
+			}
+
+			$sub_hook = add_submenu_page(
+				BLOCKFORGE_SLUG,
+				$label,
+				$label,
+				'manage_options',
+				BLOCKFORGE_SLUG . '&tab=' . $slug,
+				array( $this, 'render_page' )
+			);
+			Wt_Admin_Ui::register_page_hook( $sub_hook );
+		}
+	}
+
+	/**
+	 * Highlight the matching sidebar submenu for the active tab.
+	 *
+	 * @param string|null $submenu_file Current submenu file.
+	 * @return string|null
+	 */
+	public function filter_submenu_file( $submenu_file ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
+		if ( BLOCKFORGE_SLUG !== $page ) {
+			return $submenu_file;
+		}
+
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return $submenu_file;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab        = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : '';
+		$first_slug = (string) array_key_first( $tabs );
+
+		if ( '' === $tab || $tab === $first_slug || ! isset( $tabs[ $tab ] ) ) {
+			return BLOCKFORGE_SLUG;
+		}
+
+		return BLOCKFORGE_SLUG . '&tab=' . $tab;
 	}
 
 	/**
@@ -183,13 +287,13 @@ class BlockForge_Admin {
 		echo '<label class="' . esc_attr( $ui->cls( 'field__label' ) ) . '" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
 		printf(
-			'<input type="number" class="%1$s" id="%2$s" name="%3$s" value="%4$d" min="%5$d" max="%6$d" />',
+			'<input type="number" class="%1$s" id="%2$s" name="%3$s" value="%4$s" min="%5$s" max="%6$s" />',
 			esc_attr( $ui->cls( 'input', 'narrow' ) ),
 			esc_attr( $id ),
 			esc_attr( $name ),
-			$value,
-			$min,
-			$max
+			esc_attr( (string) $value ),
+			esc_attr( (string) $min ),
+			esc_attr( (string) $max )
 		);
 		if ( '' !== $help ) {
 			$ui->help( $help );
@@ -274,44 +378,9 @@ class BlockForge_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'blocks';
 
-		$tabs = array(
-			'blocks' => __( 'Bausteine', 'wiedenroth-technologies-blockforge' ),
-		);
-
-		if ( ! $light_mode ) {
-			$tabs['core'] = __( 'WordPress-Bausteine', 'wiedenroth-technologies-blockforge' );
-		}
-
-		$tabs['content']  = __( 'Inhalte', 'wiedenroth-technologies-blockforge' );
-		$tabs['comments'] = __( 'Kommentare', 'wiedenroth-technologies-blockforge' );
-		$tabs['images']   = __( 'Bilder', 'wiedenroth-technologies-blockforge' );
-		$tabs['mail']     = __( 'E-Mail', 'wiedenroth-technologies-blockforge' );
-		$tabs['forms']    = __( 'Formulare', 'wiedenroth-technologies-blockforge' );
-
-		/**
-		 * Extra or modified BlockForge admin tabs (slug => label).
-		 *
-		 * @param array<string, string> $tabs       Tabs.
-		 * @param bool                  $light_mode Light dashboard.
-		 */
-		$tabs = apply_filters( 'blockforge_admin_tabs', $tabs, $light_mode );
-		if ( ! is_array( $tabs ) ) {
-			$tabs = array();
-		}
-
-		$form_count = BlockForge_Form_Submissions::published_count();
-		/**
-		 * Adjust the generic forms-tab badge count (e.g. exclude membership).
-		 *
-		 * @param int $form_count Published count.
-		 */
-		$form_count = (int) apply_filters( 'blockforge_admin_forms_badge_count', $form_count );
-		if ( $form_count > 0 && isset( $tabs['forms'] ) ) {
-			$tabs['forms'] = __( 'Formulare', 'wiedenroth-technologies-blockforge' ) . ' (' . (string) $form_count . ')';
-		}
-
+		$tabs = $this->get_tabs( $light_mode );
 		if ( ! isset( $tabs[ $tab ] ) ) {
-			$tab = 'blocks';
+			$tab = (string) ( array_key_first( $tabs ) ?: 'blocks' );
 		}
 
 		$ui       = $this->ui;

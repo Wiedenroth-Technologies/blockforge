@@ -86,7 +86,7 @@ if ( $entry_id > 0 ) {
 			'blockforge_delete_form_entry_' . $entry->ID
 		);
 		?>
-		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+		<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 			<?php
 			$ui->heading(
 				get_the_title( $entry ) ?: __( 'Formulareingang', 'wiedenroth-technologies-blockforge' ),
@@ -238,7 +238,7 @@ if ( array() !== $meta_query ) {
 $query = new WP_Query( $query_args );
 $pages = max( 1, (int) $query->max_num_pages );
 ?>
-<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php $ui->heading( $inbox_heading, $inbox_description ); ?>
 	<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
 		<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">

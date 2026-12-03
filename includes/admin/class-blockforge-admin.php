@@ -51,7 +51,7 @@ class BlockForge_Admin {
 	public function add_menu(): void {
 		Wt_Admin_Ui::ensure_menu_separator();
 
-		add_menu_page(
+		$hook = add_menu_page(
 			'BlockForge',
 			'BlockForge',
 			'manage_options',
@@ -60,6 +60,7 @@ class BlockForge_Admin {
 			$this->menu_icon(),
 			Wt_Admin_Ui::MENU_POSITION
 		);
+		Wt_Admin_Ui::register_page_hook( $hook );
 	}
 
 	/**
@@ -218,7 +219,7 @@ class BlockForge_Admin {
 	 * @param string $hook Hook suffix.
 	 */
 	public function enqueue_assets( string $hook ): void {
-		if ( ! str_contains( $hook, BLOCKFORGE_SLUG ) ) {
+		if ( ! Wt_Admin_Ui::is_registered_page_hook( $hook ) ) {
 			return;
 		}
 

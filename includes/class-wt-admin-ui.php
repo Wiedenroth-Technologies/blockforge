@@ -1,11 +1,11 @@
 <?php
 /**
- * Shared admin UI helper. Copy into product plugins together with wt-admin.css.
+ * Admin-UI-Helfer des Wiedenroth Admin Kits.
+ * Kopie pro Plugin. Platzhalter: __SLUG__, Wt_Admin_Ui, WtAdminUi, wiedenroth-technologies-blockforge.
  *
- * CSS classes: {slug}-wt-{part}
- * CSS source uses the placeholder __SLUG__.
+ * CSS-Klassen: {slug}-wt-{part}
  *
- * @package BlockForge
+ * @package WiedenrothAdminKit
  */
 
 declare(strict_types=1);
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( class_exists( 'Wt_Admin_Ui' ) ) {
+if ( class_exists( 'Wt_Admin_Ui', false ) ) {
 	return;
 }
 
@@ -66,7 +66,14 @@ class Wt_Admin_Ui {
 	private string $captured_notices = '';
 
 	/**
-	 * @param string $slug     Plugin slug, e.g. pluginbase.
+	 * Hook suffixes returned by add_*_page() for this plugin's screens.
+	 *
+	 * @var array<string, true>
+	 */
+	private static array $page_hooks = array();
+
+	/**
+	 * @param string $slug     Plugin-Slug, z. B. mein-plugin.
 	 * @param string $css_path Absolute path to wt-admin.css.
 	 * @param string $js_url   URL to wt-admin.js.
 	 * @param string $version  Asset version.
@@ -76,6 +83,26 @@ class Wt_Admin_Ui {
 		$this->css_path = $css_path;
 		$this->js_url   = $js_url;
 		$this->version  = $version;
+	}
+
+	/**
+	 * Remember a hook suffix from add_menu_page() / add_*_page().
+	 *
+	 * @param string|false $hook Hook suffix, or false when the current user cannot access the page.
+	 */
+	public static function register_page_hook( string|false $hook ): void {
+		if ( is_string( $hook ) && '' !== $hook ) {
+			self::$page_hooks[ $hook ] = true;
+		}
+	}
+
+	/**
+	 * Whether $hook is one of this plugin's registered admin pages.
+	 *
+	 * @param string $hook Hook suffix from admin_enqueue_scripts / screen id.
+	 */
+	public static function is_registered_page_hook( string $hook ): bool {
+		return isset( self::$page_hooks[ $hook ] );
 	}
 
 	/**
@@ -121,26 +148,47 @@ class Wt_Admin_Ui {
 	 */
 	public function register_admin_hooks(): void {
 		add_action( 'admin_notices', array( $this, 'start_notice_capture' ), -1000 );
+		add_action( 'admin_notices', array( $this, 'suppress_core_settings_saved_notice' ), -999 );
 		add_action( 'all_admin_notices', array( $this, 'finish_notice_capture' ), PHP_INT_MAX );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+	}
+
+	/**
+	 * Drop WordPress core “Settings saved.” so only the styled wt-notice remains.
+	 */
+	public function suppress_core_settings_saved_notice(): void {
+		if ( ! $this->is_own_screen() ) {
+			return;
+		}
+
+		// Ensure the settings_errors transient is loaded into $wp_settings_errors.
+		get_settings_errors();
+
+		global $wp_settings_errors;
+		if ( empty( $wp_settings_errors ) || ! is_array( $wp_settings_errors ) ) {
+			return;
+		}
+
+		$wp_settings_errors = array_values(
+			array_filter(
+				$wp_settings_errors,
+				static function ( $error ): bool {
+					return ! ( is_array( $error ) && isset( $error['code'] ) && 'settings_updated' === $error['code'] );
+				}
+			)
+		);
 	}
 
 	/**
 	 * Whether the current request is this plugin's admin screen.
 	 */
 	public function is_own_screen(): bool {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
-		if ( $this->slug === $page || str_starts_with( $page, $this->slug . '-' ) ) {
-			return true;
-		}
-
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;
 		}
 
 		$screen = get_current_screen();
-		return $screen && str_contains( (string) $screen->id, $this->slug );
+		return $screen && self::is_registered_page_hook( (string) $screen->id );
 	}
 
 	/**
@@ -175,9 +223,30 @@ class Wt_Admin_Ui {
 			return;
 		}
 
-		$html                      = ob_get_clean();
-		$this->capturing_notices   = false;
-		$this->captured_notices    = is_string( $html ) ? trim( $html ) : '';
+		$html                    = ob_get_clean();
+		$this->capturing_notices = false;
+		$html                    = is_string( $html ) ? $html : '';
+		$html                    = $this->strip_core_settings_saved_notice_html( $html );
+		$this->captured_notices  = trim( $html );
+	}
+
+	/**
+	 * Remove the core settings_updated notice from captured admin HTML.
+	 *
+	 * @param string $html Captured admin_notices buffer.
+	 */
+	private function strip_core_settings_saved_notice_html( string $html ): string {
+		if ( '' === $html ) {
+			return $html;
+		}
+
+		$stripped = preg_replace(
+			'/<div\b[^>]*\bid=(["\'])setting-error-settings_updated\1[^>]*>.*?<\/div>/is',
+			'',
+			$html
+		);
+
+		return is_string( $stripped ) ? $stripped : $html;
 	}
 
 	/**
@@ -200,10 +269,10 @@ class Wt_Admin_Ui {
 	/**
 	 * Build a prefixed class name.
 	 *
-	 * cls( 'card' )                → pluginbase-wt-card
-	 * cls( 'card__title' )         → pluginbase-wt-card__title
-	 * cls( 'btn', 'primary' )      → pluginbase-wt-btn pluginbase-wt-btn--primary
-	 * cls( 'notice', 'warning' )   → pluginbase-wt-notice pluginbase-wt-notice--warning
+	 * cls( 'card' )                → {slug}-wt-card
+	 * cls( 'card__title' )         → {slug}-wt-card__title
+	 * cls( 'btn', 'primary' )      → {slug}-wt-btn {slug}-wt-btn--primary
+	 * cls( 'notice', 'warning' )   → {slug}-wt-notice {slug}-wt-notice--warning
 	 *
 	 * @param string $part      Block or element, without prefix.
 	 * @param string $modifiers Space-separated modifiers without leading --.
@@ -511,6 +580,30 @@ class Wt_Admin_Ui {
 		}
 
 		echo '</nav>';
+	}
+
+
+	/**
+	 * Ruhiger Tool-Hinweis (z. B. Scanner auf wiedenroth.tech). Ersetzt auffällige CTA-Banner.
+	 *
+	 * @param string $message Hinweistext.
+	 * @param string $url     Link-Ziel.
+	 * @param string $label   Link-Beschriftung.
+	 */
+	public function promo( string $message, string $url, string $label = '' ): void {
+		echo '<aside class="' . esc_attr( $this->cls( 'promo' ) ) . '">';
+		echo '<p class="' . esc_attr( $this->cls( 'promo__text' ) ) . '">';
+		echo esc_html( $message );
+		if ( '' !== $url ) {
+			$label = '' !== $label ? $label : $url;
+			echo ' ';
+			printf(
+				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+				esc_url( $url ),
+				esc_html( $label )
+			);
+		}
+		echo '</p></aside>';
 	}
 
 	/**

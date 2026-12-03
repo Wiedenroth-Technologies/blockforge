@@ -507,7 +507,7 @@ msgid "Date"
 msgstr "Datum"
 
 #: includes/admin/views/tabs/forms.php:352
-#: includes/class-block-loader.php:1359
+#: includes/class-block-loader.php:1435
 #: src/file-card/edit.js:133
 msgid "Open"
 msgstr "Öffnen"
@@ -683,83 +683,100 @@ msgstr "E-Mail-Einstellungen speichern"
 msgid "BlockForge"
 msgstr "BlockForge"
 
-#: includes/class-block-loader.php:317
+#: includes/class-block-loader.php:318
 #: src/cta-banner/edit.js:18
 #: src/form-field/edit.js:145
 #: src/form-group/edit.js:113
 msgid "Notice"
 msgstr "Hinweis"
 
-#: includes/class-block-loader.php:318
+#: includes/class-block-loader.php:319
 #: src/cta-banner/edit.js:11
 #: src/cta-banner/edit.js:19
 #: src/cta-banner/edit.js:45
 msgid "Warning"
 msgstr "Warnung"
 
-#: includes/class-block-loader.php:319
+#: includes/class-block-loader.php:320
 #: src/cta-banner/edit.js:20
 #: src/cta-banner/edit.js:46
 #: src/form/edit.js:140
 msgid "Success"
 msgstr "Erfolg"
 
-#: includes/class-block-loader.php:380
+#: includes/class-block-loader.php:381
 #: src/hero-banner/edit.js:28
 msgid "Highlight"
 msgstr "Highlight"
 
-#: includes/class-block-loader.php:435
+#: includes/class-block-loader.php:436
 msgid "Previous banner"
 msgstr "Vorheriges Banner"
 
 #. translators: %d: slide number
-#: includes/class-block-loader.php:446
+#: includes/class-block-loader.php:447
 #, php-format
 msgid "Show banner %d"
 msgstr "Banner %d anzeigen"
 
-#: includes/class-block-loader.php:450
+#: includes/class-block-loader.php:451
 msgid "Next banner"
 msgstr "Nächstes Banner"
 
-#: includes/class-block-loader.php:759
+#: includes/class-block-loader.php:760
 #: includes/class-comments.php:683
 #: src/team-member/edit.js:271
 msgid "Profile"
 msgstr "Profil"
 
-#: includes/class-block-loader.php:895
-#: includes/class-block-loader.php:1360
-#: includes/class-block-loader.php:1371
+#: includes/class-block-loader.php:896
+#: includes/class-block-loader.php:1436
+#: includes/class-block-loader.php:1447
 #: src/download-item/edit.js:110
 #: src/download-item/index.js:11
 #: src/file-card/edit.js:134
 msgid "Download"
 msgstr "Herunterladen"
 
-#: includes/class-block-loader.php:1011
+#: includes/class-block-loader.php:962
+#: src/nav-cards/edit.js:14
+msgid "— Select —"
+msgstr "— Auswählen —"
+
+#. translators: 1: menu location label, 2: location slug
+#: includes/class-block-loader.php:976
+#, php-format
+msgid "Location: %1$s (%2$s)"
+msgstr "Position: %1$s (%2$s)"
+
+#. translators: %s: navigation menu name
+#: includes/class-block-loader.php:994
+#, php-format
+msgid "Menu: %s"
+msgstr "Menü: %s"
+
+#: includes/class-block-loader.php:1087
 msgid "Sections"
 msgstr "Bereiche"
 
-#: includes/class-block-loader.php:1209
+#: includes/class-block-loader.php:1285
 msgid "Links"
 msgstr "Links"
 
-#: includes/class-block-loader.php:1343
+#: includes/class-block-loader.php:1419
 msgid "PDF"
 msgstr "PDF"
 
-#: includes/class-block-loader.php:1372
+#: includes/class-block-loader.php:1448
 #: src/link-field.js:101
 msgid "Close"
 msgstr "Schließen"
 
-#: includes/class-block-loader.php:1374
+#: includes/class-block-loader.php:1450
 msgid "File preview"
 msgstr "Dateivorschau"
 
-#: includes/class-block-loader.php:1585
+#: includes/class-block-loader.php:1662
 #: src/download-item/edit.js:72
 #: src/file-card/edit.js:58
 #: src/file-card/index.js:11
@@ -1379,7 +1396,7 @@ msgid "All submissions"
 msgstr "Alle Eingänge"
 
 #: includes/class-form-submissions.php:275
-#: includes/class-mail.php:184
+#: includes/class-mail.php:185
 msgid "You do not have permission."
 msgstr "Keine Berechtigung."
 
@@ -1500,23 +1517,26 @@ msgid "No posts."
 msgstr "Keine Beiträge."
 
 #: includes/class-latest-posts.php:712
+#: includes/class-wt-admin-ui.php:674
 msgid "Back"
 msgstr "Zurück"
 
 #: includes/class-latest-posts.php:713
+#: includes/class-wt-admin-ui.php:675
 msgid "Next"
 msgstr "Weiter"
 
 #: includes/class-latest-posts.php:738
+#: includes/class-wt-admin-ui.php:654
 #: src/page-nav/edit.js:64
 msgid "Pages"
 msgstr "Seiten"
 
-#: includes/class-mail.php:225
+#: includes/class-mail.php:226
 msgid "Test email from BlockForge"
 msgstr "Testmail von BlockForge"
 
-#: includes/class-mail.php:226
+#: includes/class-mail.php:227
 msgid "If this email arrives, the website is using the delivery method configured here."
 msgstr "Wenn diese Mail ankommt, nutzt die Website den hier eingestellten Versandweg."
 
@@ -1561,92 +1581,80 @@ msgid "Arrow = open folder"
 msgstr "Pfeil = Ordner öffnen"
 
 #: includes/class-wt-admin-ui.php:261
-msgid "WordPress-Nachrichten"
+msgid "WordPress messages"
 msgstr "WordPress-Nachrichten"
 
 #: includes/class-wt-admin-ui.php:329
-msgid "Klassenname kopiert."
+msgid "Class name copied."
 msgstr "Klassenname kopiert."
 
 #: includes/class-wt-admin-ui.php:330
-msgid "1 Nachricht"
+msgid "1 message"
 msgstr "1 Nachricht"
 
 #. translators: %d: number of admin notices
 #: includes/class-wt-admin-ui.php:332
 #, php-format
-msgid "%d Nachrichten"
+msgid "%d messages"
 msgstr "%d Nachrichten"
 
 #: includes/class-wt-admin-ui.php:333
-#: includes/class-wt-admin-ui.php:751
-msgid "Speichern"
+#: includes/class-wt-admin-ui.php:753
+msgid "Save"
 msgstr "Speichern"
 
 #: includes/class-wt-admin-ui.php:334
-msgid "Wird gespeichert …"
+msgid "Saving…"
 msgstr "Wird gespeichert …"
 
 #: includes/class-wt-admin-ui.php:335
-msgid "Gespeichert"
+msgid "Saved"
 msgstr "Gespeichert"
 
 #: includes/class-wt-admin-ui.php:336
-msgid "Fehler beim Speichern."
+msgid "Could not save."
 msgstr "Fehler beim Speichern."
 
 #: includes/class-wt-admin-ui.php:337
-msgid "Kein Formular gefunden."
+msgid "No form found."
 msgstr "Kein Formular gefunden."
 
 #: includes/class-wt-admin-ui.php:386
-msgid "Tipp:"
+msgid "Tip:"
 msgstr "Tipp:"
 
 #: includes/class-wt-admin-ui.php:604
-msgid "Suche"
+msgid "Search"
 msgstr "Suche"
 
 #: includes/class-wt-admin-ui.php:607
-msgid "Suchen…"
+msgid "Search…"
 msgstr "Suchen…"
 
 #. translators: 1: first item on page, 2: last item on page, 3: total items
 #: includes/class-wt-admin-ui.php:648
 #, php-format
-msgid "%1$s–%2$s von %3$s Einträgen"
+msgid "%1$s–%2$s of %3$s entries"
 msgstr "%1$s–%2$s von %3$s Einträgen"
-
-#: includes/class-wt-admin-ui.php:654
-msgid "Seiten"
-msgstr "Seiten"
 
 #. translators: %d: total number of pages
 #: includes/class-wt-admin-ui.php:661
 #, php-format
-msgid "%d Seite"
-msgid_plural "%d Seiten"
+msgid "%d page"
+msgid_plural "%d pages"
 msgstr[0] "%d Seite"
 msgstr[1] "%d Seiten"
 
-#: includes/class-wt-admin-ui.php:674
-msgid "Zurück"
-msgstr "Zurück"
-
-#: includes/class-wt-admin-ui.php:675
-msgid "Weiter"
-msgstr "Weiter"
-
-#: includes/class-wt-admin-ui.php:789
-msgid "Seite prüfen"
+#: includes/class-wt-admin-ui.php:791
+msgid "Review page"
 msgstr "Seite prüfen"
 
-#: includes/class-wt-admin-ui.php:827
-msgid "Rechtliches"
+#: includes/class-wt-admin-ui.php:829
+msgid "Legal"
 msgstr "Rechtliches"
 
-#: includes/class-wt-admin-ui.php:846
-msgid "Ein Produkt von"
+#: includes/class-wt-admin-ui.php:848
+msgid "A product by"
 msgstr "Ein Produkt von"
 
 #: assets/js/content-editor.js:81
@@ -1776,7 +1784,7 @@ msgstr "+ Block hinzufügen"
 #: src/hero-slide/edit.js:81
 #: src/latest-posts/edit.js:184
 #: src/link-cards/edit.js:42
-#: src/nav-cards/edit.js:23
+#: src/nav-cards/edit.js:37
 #: src/stats/edit.js:40
 #: src/team-member/edit.js:131
 msgid "Layout"
@@ -1882,7 +1890,7 @@ msgstr "+ Datei hinzufügen"
 #: src/downloads-list/edit.js:73
 #: src/file-cards/edit.js:60
 #: src/latest-posts/edit.js:193
-#: src/nav-cards/edit.js:32
+#: src/nav-cards/edit.js:46
 msgid "Columns"
 msgstr "Spalten"
 
@@ -2441,31 +2449,19 @@ msgstr "Link wählen"
 msgid "Search for a page or post, or enter a URL."
 msgstr "Suche nach einer Seite oder einem Beitrag, oder gib eine URL ein."
 
-#: src/nav-cards/edit.js:6
-msgid "Members menu"
-msgstr "Menü für Mitglieder"
-
-#: src/nav-cards/edit.js:7
-msgid "Guests menu"
-msgstr "Menü für Gäste"
-
-#: src/nav-cards/edit.js:8
-msgid "Main menu"
-msgstr "Hauptmenü"
-
-#: src/nav-cards/edit.js:25
-msgid "Menu location"
-msgstr "Menü-Position"
-
-#: src/nav-cards/edit.js:29
-msgid "Items come from Appearance → Menus. The CSS class wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user sets the icon."
-msgstr "Einträge kommen aus Design → Menüs. CSS-Klasse wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzt das Icon."
-
 #: src/nav-cards/edit.js:39
+msgid "Menu"
+msgstr "Menü"
+
+#: src/nav-cards/edit.js:43
+msgid "Choose a theme menu location or an existing menu. Items come from Appearance → Menus. CSS classes wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user set the icon."
+msgstr "Wähle eine Theme-Menüposition oder ein vorhandenes Menü. Einträge kommen unter Design → Menüs. CSS-Klassen wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzen das Icon."
+
+#: src/nav-cards/edit.js:53
 msgid "Exclude current page"
 msgstr "Aktuelle Seite auslassen"
 
-#: src/nav-cards/edit.js:47
+#: src/nav-cards/edit.js:61
 msgid "Cards from the assigned menu. Edit the links under Appearance → Menus."
 msgstr "Karten aus dem zugewiesenen Menü. Änderungen an den Links bitte unter Design → Menüs."
 

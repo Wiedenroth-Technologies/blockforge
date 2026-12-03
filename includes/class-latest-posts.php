@@ -121,7 +121,7 @@ class BlockForge_Latest_Posts {
 					<?php endforeach; ?>
 				</ul>
 			<?php else : ?>
-				<ul class="esc-list">
+				<ul class="wtbf-latest__list">
 					<?php foreach ( $posts as $index => $post ) : ?>
 						<?php if ( $post instanceof WP_Post ) : ?>
 							<li><?php echo self::item_compact( $post, (int) $index, $show_excerpt ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
@@ -519,17 +519,17 @@ class BlockForge_Latest_Posts {
 		$excerpt = $show_excerpt ? self::excerpt( $post ) : '';
 		ob_start();
 		?>
-		<a class="esc-item" href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>">
+		<a class="wtbf-latest__item" href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>">
 			<?php echo self::thumb( $post, $index ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span class="media-body">
 				<?php if ( '' !== $source ) : ?>
-					<p class="esc-source"><?php echo esc_html( $source ); ?></p>
+					<p class="wtbf-latest__source"><?php echo esc_html( $source ); ?></p>
 				<?php endif; ?>
-				<p class="esc-title"><?php echo esc_html( get_the_title( $post ) ); ?></p>
+				<p class="wtbf-latest__title"><?php echo esc_html( get_the_title( $post ) ); ?></p>
 				<?php if ( '' !== $excerpt ) : ?>
 					<p class="news-card-text"><?php echo esc_html( $excerpt ); ?></p>
 				<?php endif; ?>
-				<p class="esc-date"><?php echo esc_html( self::card_date( $post ) ); ?></p>
+				<p class="wtbf-latest__date"><?php echo esc_html( self::card_date( $post ) ); ?></p>
 			</span>
 		</a>
 		<?php

@@ -64,12 +64,13 @@ class BlockForge_Block_Loader {
 			'wt-blockforge-editor',
 			'wtbfEditor',
 			array(
-				'enabled' => array_values(
+				'enabled'         => array_values(
 					array_keys(
 						array_filter( BlockForge_Options::enabled_blocks() )
 					)
 				),
 				'sentrygateForms' => class_exists( 'SentryGate_Form_Challenge' ) && SentryGate_Form_Challenge::is_enabled(),
+				'navMenus'        => self::editor_nav_menu_options(),
 			)
 		);
 
@@ -951,17 +952,92 @@ class BlockForge_Block_Loader {
 	}
 
 	/**
-	 * Cards from a registered menu location.
+	 * Menu choices for the nav-cards block editor (locations + menus).
+	 *
+	 * @return array<int, array{label:string,value:string}>
+	 */
+	public static function editor_nav_menu_options(): array {
+		$options   = array(
+			array(
+				'label' => __( '— Select —', 'wiedenroth-technologies-blockforge' ),
+				'value' => '',
+			),
+		);
+		$locations = get_registered_nav_menus();
+		if ( is_array( $locations ) ) {
+			foreach ( $locations as $slug => $label ) {
+				$slug = sanitize_key( (string) $slug );
+				if ( '' === $slug ) {
+					continue;
+				}
+				$options[] = array(
+					'label' => sprintf(
+						/* translators: 1: menu location label, 2: location slug */
+						__( 'Location: %1$s (%2$s)', 'wiedenroth-technologies-blockforge' ),
+						(string) $label,
+						$slug
+					),
+					'value' => $slug,
+				);
+			}
+		}
+
+		$menus = wp_get_nav_menus();
+		if ( is_array( $menus ) ) {
+			foreach ( $menus as $menu ) {
+				if ( ! $menu instanceof WP_Term ) {
+					continue;
+				}
+				$options[] = array(
+					'label' => sprintf(
+						/* translators: %s: navigation menu name */
+						__( 'Menu: %s', 'wiedenroth-technologies-blockforge' ),
+						(string) $menu->name
+					),
+					'value' => 'menu_' . (int) $menu->term_id,
+				);
+			}
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Resolve a nav-cards location attribute to a menu term ID.
+	 *
+	 * Supports theme locations, menu_<id> values, and legacy location slugs
+	 * (including membergate_* when still registered).
+	 */
+	private function resolve_nav_menu_id( string $location ): int {
+		$location = sanitize_key( $location );
+		if ( '' === $location ) {
+			return 0;
+		}
+
+		if ( str_starts_with( $location, 'menu_' ) ) {
+			$menu_id = absint( substr( $location, 5 ) );
+			return $menu_id > 0 ? $menu_id : 0;
+		}
+
+		$locations = get_nav_menu_locations();
+		if ( isset( $locations[ $location ] ) ) {
+			return (int) $locations[ $location ];
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Cards from a registered menu location or a specific menu.
 	 *
 	 * @param array<string, mixed> $attributes Block attributes.
 	 */
 	public function render_nav_cards( array $attributes, string $content = '', $block = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-		$location     = isset( $attributes['location'] ) ? sanitize_key( (string) $attributes['location'] ) : 'membergate_member';
+		$location     = isset( $attributes['location'] ) ? sanitize_key( (string) $attributes['location'] ) : '';
 		$columns      = isset( $attributes['columns'] ) ? (int) $attributes['columns'] : 3;
 		$columns      = min( 4, max( 1, $columns ) );
 		$skip_current = ! isset( $attributes['skipCurrent'] ) || (bool) $attributes['skipCurrent'];
-		$locations    = get_nav_menu_locations();
-		$menu_id      = ( isset( $locations[ $location ] ) ) ? (int) $locations[ $location ] : 0;
+		$menu_id      = $this->resolve_nav_menu_id( $location );
 		$items        = $menu_id > 0 ? wp_get_nav_menu_items( $menu_id ) : false;
 		$items        = is_array( $items ) ? $items : array();
 		$items        = apply_filters( 'wp_nav_menu_objects', $items, (object) array() );
@@ -1469,8 +1545,9 @@ class BlockForge_Block_Loader {
 			$link = get_permalink();
 			return is_string( $link ) ? $link : '';
 		}
-		if ( get_query_var( 'membergate_account' ) ) {
-			return class_exists( 'MemberGate_Options' ) ? MemberGate_Options::account_url() : '';
+		// Optional membership-plugin account route when present on the same site.
+		if ( get_query_var( 'membergate_account' ) && class_exists( 'MemberGate_Options' ) && method_exists( 'MemberGate_Options', 'account_url' ) ) {
+			return (string) MemberGate_Options::account_url();
 		}
 
 		return '';

@@ -55,6 +55,9 @@
             "Download": [
                 "Herunterladen"
             ],
+            "\u2014 Select \u2014": [
+                "\u2014 Ausw\u00e4hlen \u2014"
+            ],
             "Close": [
                 "Schlie\u00dfen"
             ],
@@ -586,20 +589,11 @@
             "Search for a page or post, or enter a URL.": [
                 "Suche nach einer Seite oder einem Beitrag, oder gib eine URL ein."
             ],
-            "Members menu": [
-                "Men\u00fc f\u00fcr Mitglieder"
+            "Menu": [
+                "Men\u00fc"
             ],
-            "Guests menu": [
-                "Men\u00fc f\u00fcr G\u00e4ste"
-            ],
-            "Main menu": [
-                "Hauptmen\u00fc"
-            ],
-            "Menu location": [
-                "Men\u00fc-Position"
-            ],
-            "Items come from Appearance \u2192 Menus. The CSS class wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user sets the icon.": [
-                "Eintr\u00e4ge kommen aus Design \u2192 Men\u00fcs. CSS-Klasse wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzt das Icon."
+            "Choose a theme menu location or an existing menu. Items come from Appearance \u2192 Menus. CSS classes wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user set the icon.": [
+                "W\u00e4hle eine Theme-Men\u00fcposition oder ein vorhandenes Men\u00fc. Eintr\u00e4ge kommen unter Design \u2192 Men\u00fcs. CSS-Klassen wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag oder wtbf-icon-user setzen das Icon."
             ],
             "Exclude current page": [
                 "Aktuelle Seite auslassen"

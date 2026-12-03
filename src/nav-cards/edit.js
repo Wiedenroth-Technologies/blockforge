@@ -2,11 +2,18 @@ import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, SelectControl, ToggleControl } from '@wordpress/components';
 
-const LOCATION_OPTIONS = [
-	{ label: __( 'Members menu', 'wiedenroth-technologies-blockforge' ), value: 'membergate_member' },
-	{ label: __( 'Guests menu', 'wiedenroth-technologies-blockforge' ), value: 'membergate_guest' },
-	{ label: __( 'Main menu', 'wiedenroth-technologies-blockforge' ), value: 'primary' },
-];
+function navMenuOptions() {
+	const fromPhp = window.wtbfEditor?.navMenus;
+	if ( Array.isArray( fromPhp ) && fromPhp.length > 0 ) {
+		return fromPhp.map( ( option ) => ( {
+			label: option.label || option.value || '',
+			value: option.value || '',
+		} ) );
+	}
+	return [
+		{ label: __( '— Select —', 'wiedenroth-technologies-blockforge' ), value: '' },
+	];
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { location, columns, skipCurrent } = attributes;
@@ -15,18 +22,25 @@ export default function Edit( { attributes, setAttributes } ) {
 		className: 'wtbf-nav-cards',
 		style: { '--wtbf-cols': String( cols ) },
 	} );
-	const known = LOCATION_OPTIONS.some( ( option ) => option.value === location );
+	const options = navMenuOptions();
+	const values = options.map( ( option ) => option.value );
+	// Keep legacy values (e.g. membergate_member) selectable so existing blocks remain editable.
+	const selectOptions =
+		location && ! values.includes( location )
+			? [ ...options, { label: location, value: location } ]
+			: options;
+	const selectValue = values.includes( location ) || ( location && location.length > 0 ) ? location || '' : '';
 
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Layout', 'wiedenroth-technologies-blockforge' ) }>
 					<SelectControl
-						label={ __( 'Menu location', 'wiedenroth-technologies-blockforge' ) }
-						value={ known ? location : 'membergate_member' }
-						options={ LOCATION_OPTIONS }
+						label={ __( 'Menu', 'wiedenroth-technologies-blockforge' ) }
+						value={ selectValue }
+						options={ selectOptions }
 						onChange={ ( value ) => setAttributes( { location: value } ) }
-						help={ __( 'Items come from Appearance → Menus. The CSS class wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user sets the icon.', 'wiedenroth-technologies-blockforge' ) }
+						help={ __( 'Choose a theme menu location or an existing menu. Items come from Appearance → Menus. CSS classes wtbf-icon-news, wtbf-icon-mail, wtbf-icon-book, wtbf-icon-file, wtbf-icon-archive, wtbf-icon-tag, or wtbf-icon-user set the icon.', 'wiedenroth-technologies-blockforge' ) }
 					/>
 					<RangeControl
 						label={ __( 'Columns', 'wiedenroth-technologies-blockforge' ) }

@@ -29,7 +29,7 @@
   "attributes": {
     "location": {
       "type": "string",
-      "default": "membergate_member"
+      "default": ""
     },
     "columns": {
       "type": "number",

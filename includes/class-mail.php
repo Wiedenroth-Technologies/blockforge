@@ -42,9 +42,10 @@ class BlockForge_Mail {
 		$stored = get_option( self::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 
-		$transport = (string) ( $stored['transport'] ?? 'wordpress' );
-		if ( ! in_array( $transport, array( 'wordpress', 'smtp' ), true ) ) {
-			$transport = 'wordpress';
+		// Option slug uses lowercase transport id matching the settings form value.
+		$transport = (string) ( $stored['transport'] ?? 'wordpress' ); // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
+		if ( ! in_array( $transport, array( 'wordpress', 'smtp' ), true ) ) { // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
+			$transport = 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
 		}
 
 		$encryption = (string) ( $stored['encryption'] ?? 'auto' );
@@ -145,9 +146,9 @@ class BlockForge_Mail {
 	private function persist( array $posted ): void {
 		$current = self::settings();
 
-		$transport = isset( $posted['transport'] ) ? sanitize_key( (string) $posted['transport'] ) : 'wordpress';
-		if ( ! in_array( $transport, array( 'wordpress', 'smtp' ), true ) ) {
-			$transport = 'wordpress';
+		$transport = isset( $posted['transport'] ) ? sanitize_key( (string) $posted['transport'] ) : 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
+		if ( ! in_array( $transport, array( 'wordpress', 'smtp' ), true ) ) { // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
+			$transport = 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText
 		}
 
 		$encryption = isset( $posted['encryption'] ) ? sanitize_key( (string) $posted['encryption'] ) : 'auto';

@@ -194,6 +194,8 @@ class BlockForge_Pages_List_Table extends WP_Posts_List_Table {
 			if ( $parent === $page_id ) {
 				$parent            = 0;
 				$page->post_parent = 0;
+				// Self-parent cycles break hierarchical paging; wp_update_post would recurse heavily here.
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cycle repair keyed by ID.
 				$wpdb->update( $wpdb->posts, array( 'post_parent' => 0 ), array( 'ID' => $page_id ) );
 				clean_post_cache( $page_id );
 			}

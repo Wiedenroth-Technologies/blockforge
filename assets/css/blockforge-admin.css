@@ -2,6 +2,16 @@
  * Extra dashboard rules for the BlockForge admin shell.
  */
 
+/*
+ * Fixed save bar overlays the viewport bottom. The kit has-savebar padding
+ * sets #wpbody-content padding-bottom to 110px (below the base 130px), which
+ * leaves the last tiles/cards (e.g. Statistics on tab=blocks) partially hidden
+ * on desktop and narrow widths. Keep clearance above the bar on every tab.
+ */
+body.__SLUG__-wt-screen.__SLUG__-wt-has-savebar #wpbody-content {
+	padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+}
+
 .__SLUG__-wt-header__titles {
 	display: flex;
 	align-items: flex-start;
@@ -42,7 +52,7 @@
 	margin-top: 6px;
 }
 
-/* Unterer Karten-Innenabstand, wenn Aktionszeile letztes Kind in flush-Card ist. */
+/* Unterer Karten-Innenabstand, wenn Aktionszeile letztes Kind ist. */
 .__SLUG__-wt-card--flush > .__SLUG__-wt-actions:last-child {
 	padding-bottom: 24px;
 }

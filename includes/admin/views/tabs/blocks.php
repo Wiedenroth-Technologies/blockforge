@@ -24,7 +24,7 @@ if ( $can_edit ) {
 }
 ?>
 
-<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+<section class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php
 	$ui->heading(
 		__( 'Diese Bausteine stehen bereit', 'wiedenroth-technologies-blockforge' ),
@@ -32,52 +32,29 @@ if ( $can_edit ) {
 	);
 	?>
 
-	<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
-		<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
-			<thead>
-				<tr>
-					<th scope="col"><?php esc_html_e( 'Baustein', 'wiedenroth-technologies-blockforge' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Status', 'wiedenroth-technologies-blockforge' ); ?></th>
-					<?php if ( $can_edit ) : ?>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Aktivieren', 'wiedenroth-technologies-blockforge' ); ?></span></th>
-					<?php endif; ?>
-				</tr>
-			</thead>
-			<tbody>
-				<?php foreach ( $catalog as $slug => $meta ) : ?>
-					<?php $is_on = ! empty( $enabled[ $slug ] ); ?>
-					<tr>
-						<th scope="row">
-							<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php echo esc_html( $meta['title'] ); ?></span>
-							<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php echo esc_html( $meta['description'] ); ?></span>
-						</th>
-						<td>
-							<?php
-							$ui->badge(
-								$is_on ? 'ok' : 'off',
-								$is_on ? __( 'Aktiv', 'wiedenroth-technologies-blockforge' ) : __( 'Aus', 'wiedenroth-technologies-blockforge' )
-							);
-							?>
-						</td>
-						<?php if ( $can_edit ) : ?>
-							<td>
-								<input type="hidden" name="<?php echo esc_attr( BLOCKFORGE_OPTION_BLOCKS ); ?>[<?php echo esc_attr( $slug ); ?>]" value="0" />
-								<?php
-								$ui->toggle(
-									BLOCKFORGE_OPTION_BLOCKS . '[' . $slug . ']',
-									$is_on,
-									__( 'Baustein verwenden', 'wiedenroth-technologies-blockforge' ),
-									'blockforge-block-' . $slug
-								);
-								?>
-							</td>
-						<?php endif; ?>
-					</tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
+	<div class="<?php echo esc_attr( $ui->cls( 'tiles' ) ); ?>">
+		<?php foreach ( $catalog as $slug => $meta ) : ?>
+			<article class="<?php echo esc_attr( $ui->cls( 'tile' ) ); ?>">
+				<span class="<?php echo esc_attr( $ui->cls( 'tile__icon' ) ); ?>" aria-hidden="true">
+					<span class="dashicons dashicons-<?php echo esc_attr( $meta['icon'] ); ?>"></span>
+				</span>
+				<span class="<?php echo esc_attr( $ui->cls( 'tile__title' ) ); ?>"><?php echo esc_html( $meta['title'] ); ?></span>
+				<span class="<?php echo esc_attr( $ui->cls( 'tile__text' ) ); ?>"><?php echo esc_html( $meta['description'] ); ?></span>
+				<?php if ( $can_edit ) : ?>
+					<input type="hidden" name="<?php echo esc_attr( BLOCKFORGE_OPTION_BLOCKS ); ?>[<?php echo esc_attr( $slug ); ?>]" value="0" />
+					<?php
+					$ui->toggle(
+						BLOCKFORGE_OPTION_BLOCKS . '[' . $slug . ']',
+						! empty( $enabled[ $slug ] ),
+						__( 'Baustein verwenden', 'wiedenroth-technologies-blockforge' ),
+						'blockforge-block-' . $slug
+					);
+					?>
+				<?php endif; ?>
+			</article>
+		<?php endforeach; ?>
 	</div>
-</div>
+</section>
 
 <?php
 do_action( 'blockforge_blocks_tab_extras', $ui, $can_edit, $enabled );

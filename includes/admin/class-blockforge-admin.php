@@ -112,13 +112,31 @@ class BlockForge_Admin {
 		);
 		Wt_Admin_Ui::register_page_hook( $hook );
 
-		$tabs  = $this->get_tabs();
-		$first = true;
+		$tabs = $this->get_tabs();
+		if ( array() === $tabs ) {
+			return;
+		}
+
+		$first_slug  = (string) array_key_first( $tabs );
+		$first_label = (string) $tabs[ $first_slug ];
+
+		/*
+		 * Register the parent slug as the first submenu with the first tab label.
+		 * Otherwise the first add_submenu_page() with a different slug copies the
+		 * parent menu title ("BlockForge") into $submenu automatically.
+		 */
+		$first_hook = add_submenu_page(
+			BLOCKFORGE_SLUG,
+			$first_label,
+			$first_label,
+			'manage_options',
+			BLOCKFORGE_SLUG,
+			array( $this, 'render_page' )
+		);
+		Wt_Admin_Ui::register_page_hook( $first_hook );
 
 		foreach ( $tabs as $slug => $label ) {
-			if ( $first ) {
-				// Parent slug is the first tab; label is fixed in rename_parent_submenu_label().
-				$first = false;
+			if ( $slug === $first_slug ) {
 				continue;
 			}
 
@@ -137,8 +155,8 @@ class BlockForge_Admin {
 	}
 
 	/**
-	 * Rename the auto-generated parent submenu to the first tab label (e.g. Bausteine).
-	 * Matches by menu slug (index 2), not by array index, and runs again late on admin_menu.
+	 * Ensure the parent-slug submenu uses the first tab label (e.g. Bausteine).
+	 * Matches by menu slug (index 2). Also hooked late on admin_menu (999).
 	 */
 	public function rename_parent_submenu_label(): void {
 		global $submenu;
@@ -162,6 +180,9 @@ class BlockForge_Admin {
 				continue;
 			}
 			$submenu[ BLOCKFORGE_SLUG ][ $index ][0] = $label;
+			if ( isset( $submenu[ BLOCKFORGE_SLUG ][ $index ][3] ) ) {
+				$submenu[ BLOCKFORGE_SLUG ][ $index ][3] = $label;
+			}
 			break;
 		}
 	}

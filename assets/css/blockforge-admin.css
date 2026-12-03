@@ -46,3 +46,9 @@
 .__SLUG__-wt-card--flush > .__SLUG__-wt-actions:last-child {
 	padding-bottom: 24px;
 }
+
+.__SLUG__-wt-empty__icon svg {
+	display: block;
+	width: 22px;
+	height: 22px;
+}

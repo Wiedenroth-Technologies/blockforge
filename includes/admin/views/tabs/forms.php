@@ -212,7 +212,7 @@ if ( $entry_id > 0 ) {
 			<?php $ui->heading( __( 'Felder', 'wiedenroth-technologies-blockforge' ) ); ?>
 			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
 				<?php if ( array() === $fields ) : ?>
-					<?php $ui->empty_state( __( 'Keine Felder gespeichert.', 'wiedenroth-technologies-blockforge' ) ); ?>
+					<?php BlockForge_Admin::empty_state( $ui, __( 'Keine Felder gespeichert.', 'wiedenroth-technologies-blockforge' ), '', 'list' ); ?>
 				<?php else : ?>
 					<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
 						<thead>
@@ -288,9 +288,11 @@ $pages = max( 1, (int) $query->max_num_pages );
 	<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
 		<?php if ( ! $query->have_posts() ) : ?>
 			<?php
-			$ui->empty_state(
+			BlockForge_Admin::empty_state(
+				$ui,
 				__( 'Noch keine Formulareingänge.', 'wiedenroth-technologies-blockforge' ),
-				__( 'Sobald Besucher Formulare absenden, erscheinen die Eingänge hier.', 'wiedenroth-technologies-blockforge' )
+				__( 'Sobald Besucher Formulare absenden, erscheinen die Eingänge hier.', 'wiedenroth-technologies-blockforge' ),
+				'inbox'
 			);
 			?>
 		<?php else : ?>

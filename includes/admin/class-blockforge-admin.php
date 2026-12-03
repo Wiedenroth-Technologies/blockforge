@@ -452,4 +452,105 @@ class BlockForge_Admin {
 
 		include BLOCKFORGE_PLUGIN_DIR . 'includes/admin/views/page.php';
 	}
+
+	/**
+	 * Allowed HTML for empty-state stroke SVGs.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	private static function empty_svg_allowed_html(): array {
+		return array(
+			'svg'    => array(
+				'xmlns'          => true,
+				'width'          => true,
+				'height'         => true,
+				'viewbox'        => true,
+				'fill'           => true,
+				'stroke'         => true,
+				'stroke-width'   => true,
+				'stroke-linecap' => true,
+				'stroke-linejoin' => true,
+				'aria-hidden'    => true,
+				'focusable'      => true,
+			),
+			'path'   => array(
+				'd'               => true,
+				'fill'            => true,
+				'stroke'          => true,
+				'stroke-width'    => true,
+				'stroke-linecap'  => true,
+				'stroke-linejoin' => true,
+			),
+			'circle' => array(
+				'cx'     => true,
+				'cy'     => true,
+				'r'      => true,
+				'fill'   => true,
+				'stroke' => true,
+			),
+			'rect'   => array(
+				'x'      => true,
+				'y'      => true,
+				'width'  => true,
+				'height' => true,
+				'rx'     => true,
+				'ry'     => true,
+				'fill'   => true,
+				'stroke' => true,
+			),
+			'line'   => array(
+				'x1' => true,
+				'y1' => true,
+				'x2' => true,
+				'y2' => true,
+			),
+		);
+	}
+
+	/**
+	 * Stroke SVG markup for empty states (same style as SentryGate/ConsentGate).
+	 *
+	 * @param string $icon Icon key: inbox|list|mail.
+	 */
+	public static function empty_svg( string $icon ): string {
+		$paths = array(
+			'inbox' => '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+			'mail'  => '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+			'list'  => '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+		);
+
+		$inner = $paths[ $icon ] ?? $paths['inbox'];
+
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+	}
+
+	/**
+	 * Empty-state icon tile with kit class empty__icon.
+	 *
+	 * @param Wt_Admin_Ui $ui   UI helper.
+	 * @param string      $icon Icon key for empty_svg().
+	 */
+	public static function empty_icon( Wt_Admin_Ui $ui, string $icon ): void {
+		echo '<div class="' . esc_attr( $ui->cls( 'empty__icon' ) ) . '" aria-hidden="true">';
+		echo wp_kses( self::empty_svg( $icon ), self::empty_svg_allowed_html() );
+		echo '</div>';
+	}
+
+	/**
+	 * Leerzustand mit SVG-Icon (ersetzt den Kit-Text-Standard ∅ in BlockForge-Views).
+	 *
+	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param string      $title Kurztitel.
+	 * @param string      $text  Erklärung.
+	 * @param string      $icon  Icon key for empty_svg().
+	 */
+	public static function empty_state( Wt_Admin_Ui $ui, string $title, string $text = '', string $icon = 'inbox' ): void {
+		echo '<div class="' . esc_attr( $ui->cls( 'empty' ) ) . '">';
+		self::empty_icon( $ui, $icon );
+		echo '<p class="' . esc_attr( $ui->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		if ( '' !== $text ) {
+			echo '<p class="' . esc_attr( $ui->cls( 'empty__text' ) ) . '">' . esc_html( $text ) . '</p>';
+		}
+		echo '</div>';
+	}
 }

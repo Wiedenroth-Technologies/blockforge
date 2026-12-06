@@ -1,10 +1,10 @@
-=== BlockForge – Blocks, Forms and Image Optimization ===
+=== Wiedenroth Technologies BlockForge ===
 Contributors: wiedenrothtechnologies
 Tags: blocks, forms, image-optimization, smtp, performance
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.16.3
+Stable tag: 1.16.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author: Wiedenroth Technologies GmbH
@@ -87,6 +87,15 @@ BlockForge does not require any Wiedenroth or other vendor cloud API.
 Optional integrations with other plugins installed on the same site (for example a login/membership plugin or a form challenge from a security plugin) stay on your server and are not remote services of BlockForge.
 
 == Changelog ==
+
+= 1.16.4 =
+* Display name set to “Wiedenroth Technologies BlockForge” (slug and text domain unchanged).
+* Sync Admin Kit 1.3.0 (BlockForge_Admin_Ui / BlockForgeAdminUi prefixes, notice output buffering fix).
+* Harden public form REST submissions (publicly viewable posts only, password gate, nonce bound to post and form).
+* Keep original uploads untouched; store optimized images as attachment alternatives under uploads.
+* Stop mass-opening comments on activation or settings save; existing posts keep their comment status.
+* Load admin and front assets only where needed; exclude compiled translation binaries from the release ZIP.
+* Cleaner activation checks for PHP and WordPress versions.
 
 = 1.16.3 =
 * First public release.

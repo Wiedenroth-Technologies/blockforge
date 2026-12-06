@@ -4,7 +4,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui $ui
+ * @var BlockForge_Admin_Ui $ui
  * @var bool        $can_edit
  * @var array{enabled:bool,modern_formats:bool,quality:int,max_dimension:int} $images
  */

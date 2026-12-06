@@ -4,7 +4,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui $ui
+ * @var BlockForge_Admin_Ui $ui
  * @var bool        $can_edit
  * @var array{
  *   enabled:bool,
@@ -144,7 +144,7 @@ return static function ( array $blockforge_ctx ): void {
 		<?php
 		$ui->heading(
 			__( 'Content types', 'wiedenroth-technologies-blockforge' ),
-			__( 'Specifies where comments are available. Saving enables comments on existing posts of these types.', 'wiedenroth-technologies-blockforge' )
+			__( 'Specifies where comments are available for new posts. Existing posts keep their individual comment setting.', 'wiedenroth-technologies-blockforge' )
 		);
 		?>
 		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">

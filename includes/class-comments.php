@@ -26,7 +26,6 @@ class BlockForge_Comments {
 	public function register(): void {
 		self::seed_defaults();
 		add_action( 'init', array( $this, 'add_post_type_support' ), 20 );
-		add_action( 'init', array( $this, 'maybe_open_existing_posts' ), 30 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front' ) );
 		add_action( 'admin_post_wtbf_delete_own_comment', array( $this, 'handle_delete_own_comment' ) );
 		add_filter( 'comments_open', array( $this, 'filter_comments_open' ), 20, 2 );
@@ -434,7 +433,7 @@ JS;
 		}
 		$types = array_values( array_unique( $types ) );
 
-		$out = array(
+		return array(
 			'enabled'               => ! empty( $data['enabled'] ),
 			'logged_in_only'        => ! empty( $data['logged_in_only'] ),
 			'guest_visibility'      => $visibility,
@@ -444,12 +443,6 @@ JS;
 			'close_after_days'      => max( 0, min( 3650, isset( $data['close_after_days'] ) ? (int) $data['close_after_days'] : $defaults['close_after_days'] ) ),
 			'author_delete_minutes' => max( 0, min( 10080, isset( $data['author_delete_minutes'] ) ? (int) $data['author_delete_minutes'] : $defaults['author_delete_minutes'] ) ),
 		);
-
-		if ( $out['enabled'] ) {
-			self::open_comments_on_allowed_posts( $out );
-		}
-
-		return $out;
 	}
 
 	/**
@@ -463,57 +456,6 @@ JS;
 		foreach ( self::allowed_post_types() as $post_type ) {
 			add_post_type_support( $post_type, 'comments' );
 		}
-	}
-
-	/**
-	 * One-time: open comments on existing posts of allowed types.
-	 */
-	public function maybe_open_existing_posts(): void {
-		if ( ! self::is_enabled() ) {
-			return;
-		}
-
-		$rev = (int) get_option( 'wtbf_comments_open_rev', 0 );
-		if ( $rev >= 1 ) {
-			return;
-		}
-
-		self::open_comments_on_allowed_posts( self::settings() );
-		update_option( 'wtbf_comments_open_rev', 1, false );
-	}
-
-	/**
-	 * Set comment_status=open for published (and draft) posts of the enabled types.
-	 *
-	 * @param array<string, mixed> $settings Settings snapshot.
-	 */
-	public static function open_comments_on_allowed_posts( array $settings ): void {
-		global $wpdb;
-
-		$types = array();
-		if ( isset( $settings['post_types'] ) && is_array( $settings['post_types'] ) ) {
-			$types = array_values( array_filter( array_map( 'sanitize_key', $settings['post_types'] ) ) );
-		} else {
-			// Legacy shape during migration.
-			if ( ! empty( $settings['post'] ) ) {
-				$types[] = 'post';
-			}
-			if ( ! empty( $settings['esc_article'] ) ) {
-				$types[] = 'esc_article';
-			}
-		}
-		if ( array() === $types ) {
-			return;
-		}
-
-		$placeholders = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		$wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$wpdb->posts} SET comment_status = 'open' WHERE post_type IN ($placeholders) AND post_status IN ('publish','future','draft','pending','private') AND comment_status <> 'open'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-				...$types
-			)
-		);
 	}
 
 	/**

@@ -19,14 +19,14 @@ class BlockForge_Admin {
 	/**
 	 * Shared UI helper.
 	 *
-	 * @var Wt_Admin_Ui
+	 * @var BlockForge_Admin_Ui
 	 */
-	private Wt_Admin_Ui $ui;
+	private BlockForge_Admin_Ui $ui;
 
 	/**
-	 * @param Wt_Admin_Ui $ui UI helper.
+	 * @param BlockForge_Admin_Ui $ui UI helper.
 	 */
-	public function __construct( Wt_Admin_Ui $ui ) {
+	public function __construct( BlockForge_Admin_Ui $ui ) {
 		$this->ui = $ui;
 	}
 
@@ -99,7 +99,7 @@ class BlockForge_Admin {
 	 * Add top-level menu and one submenu per tab (same labels as the tab bar).
 	 */
 	public function add_menu(): void {
-		Wt_Admin_Ui::ensure_menu_separator();
+		BlockForge_Admin_Ui::ensure_menu_separator();
 
 		$hook = add_menu_page(
 			'BlockForge',
@@ -108,9 +108,9 @@ class BlockForge_Admin {
 			BLOCKFORGE_SLUG,
 			array( $this, 'render_page' ),
 			$this->menu_icon(),
-			Wt_Admin_Ui::MENU_POSITION
+			BlockForge_Admin_Ui::MENU_POSITION
 		);
-		Wt_Admin_Ui::register_page_hook( $hook );
+		BlockForge_Admin_Ui::register_page_hook( $hook );
 
 		$tabs = $this->get_tabs();
 		if ( array() === $tabs ) {
@@ -133,7 +133,7 @@ class BlockForge_Admin {
 			BLOCKFORGE_SLUG,
 			array( $this, 'render_page' )
 		);
-		Wt_Admin_Ui::register_page_hook( $first_hook );
+		BlockForge_Admin_Ui::register_page_hook( $first_hook );
 
 		foreach ( $tabs as $slug => $label ) {
 			if ( $slug === $first_slug ) {
@@ -148,7 +148,7 @@ class BlockForge_Admin {
 				BLOCKFORGE_SLUG . '&tab=' . $slug,
 				array( $this, 'render_page' )
 			);
-			Wt_Admin_Ui::register_page_hook( $sub_hook );
+			BlockForge_Admin_Ui::register_page_hook( $sub_hook );
 		}
 
 		$this->rename_parent_submenu_label();
@@ -296,14 +296,14 @@ class BlockForge_Admin {
 	/**
 	 * Field row with toggle.
 	 *
-	 * @param Wt_Admin_Ui $ui           UI helper.
+	 * @param BlockForge_Admin_Ui $ui           UI helper.
 	 * @param string      $name         Input name.
 	 * @param bool        $checked      Current value.
 	 * @param string      $label        Field label.
 	 * @param string      $toggle_label Toggle text.
 	 * @param string      $help         Optional help.
 	 */
-	public static function field_toggle( Wt_Admin_Ui $ui, string $name, bool $checked, string $label, string $toggle_label, string $help = '' ): void {
+	public static function field_toggle( BlockForge_Admin_Ui $ui, string $name, bool $checked, string $label, string $toggle_label, string $help = '' ): void {
 		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
 		echo '<span class="' . esc_attr( $ui->cls( 'field__label' ) ) . '">' . esc_html( $label ) . '</span>';
 		echo '<div class="' . esc_attr( $ui->cls( 'field__control' ) ) . '">';
@@ -321,7 +321,7 @@ class BlockForge_Admin {
 	/**
 	 * Field row with number input.
 	 *
-	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param BlockForge_Admin_Ui $ui    UI helper.
 	 * @param string      $name  Input name.
 	 * @param int         $value Current value.
 	 * @param string      $label Label.
@@ -329,7 +329,7 @@ class BlockForge_Admin {
 	 * @param int         $min   Min.
 	 * @param int         $max   Max.
 	 */
-	public static function field_number( Wt_Admin_Ui $ui, string $name, int $value, string $label, string $help, int $min, int $max ): void {
+	public static function field_number( BlockForge_Admin_Ui $ui, string $name, int $value, string $label, string $help, int $min, int $max ): void {
 		$id = 'blockforge-' . sanitize_key( $name );
 
 		echo '<div class="' . esc_attr( $ui->cls( 'field' ) ) . '">';
@@ -356,7 +356,7 @@ class BlockForge_Admin {
 	 * @param string $hook Hook suffix.
 	 */
 	public function enqueue_assets( string $hook ): void {
-		if ( ! Wt_Admin_Ui::is_registered_page_hook( $hook ) ) {
+		if ( ! BlockForge_Admin_Ui::is_registered_page_hook( $hook ) ) {
 			return;
 		}
 
@@ -547,10 +547,10 @@ class BlockForge_Admin {
 	/**
 	 * Empty-state icon tile with kit class empty__icon.
 	 *
-	 * @param Wt_Admin_Ui $ui   UI helper.
+	 * @param BlockForge_Admin_Ui $ui   UI helper.
 	 * @param string      $icon Icon key for empty_svg().
 	 */
-	public static function empty_icon( Wt_Admin_Ui $ui, string $icon ): void {
+	public static function empty_icon( BlockForge_Admin_Ui $ui, string $icon ): void {
 		echo '<div class="' . esc_attr( $ui->cls( 'empty__icon' ) ) . '" aria-hidden="true">';
 		echo wp_kses( self::empty_svg( $icon ), self::empty_svg_allowed_html() );
 		echo '</div>';
@@ -559,12 +559,12 @@ class BlockForge_Admin {
 	/**
 	 * Leerzustand mit SVG-Icon (ersetzt den Kit-Text-Standard ∅ in BlockForge-Views).
 	 *
-	 * @param Wt_Admin_Ui $ui    UI helper.
+	 * @param BlockForge_Admin_Ui $ui    UI helper.
 	 * @param string      $title Kurztitel.
 	 * @param string      $text  Erklärung.
 	 * @param string      $icon  Icon key for empty_svg().
 	 */
-	public static function empty_state( Wt_Admin_Ui $ui, string $title, string $text = '', string $icon = 'inbox' ): void {
+	public static function empty_state( BlockForge_Admin_Ui $ui, string $title, string $text = '', string $icon = 'inbox' ): void {
 		echo '<div class="' . esc_attr( $ui->cls( 'empty' ) ) . '">';
 		self::empty_icon( $ui, $icon );
 		echo '<p class="' . esc_attr( $ui->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';

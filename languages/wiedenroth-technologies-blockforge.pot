@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-03T14:18:30+00:00\n"
-"Project-Id-Version: BlockForge – Blocks, Forms and Image Optimization 1.16.3\n"
+"Project-Id-Version: Wiedenroth Technologies BlockForge 1.16.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/workspace\n"
 "X-Domain: wiedenroth-technologies-blockforge\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: blockforge.php:3
-msgid "BlockForge – Blocks, Forms and Image Optimization"
+msgid "Wiedenroth Technologies BlockForge"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -1520,12 +1520,12 @@ msgid "Back"
 msgstr ""
 
 #: includes/class-latest-posts.php:713
-#: includes/class-wt-admin-ui.php:675
+#: includes/class-blockforge-admin-ui.php:675
 msgid "Next"
 msgstr ""
 
 #: includes/class-latest-posts.php:738
-#: includes/class-wt-admin-ui.php:654
+#: includes/class-blockforge-admin-ui.php:654
 #: src/page-nav/edit.js:64
 msgid "Pages"
 msgstr ""
@@ -1578,84 +1578,84 @@ msgstr ""
 msgid "Arrow = open folder"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:261
+#: includes/class-blockforge-admin-ui.php:261
 msgid "WordPress messages"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:329
+#: includes/class-blockforge-admin-ui.php:329
 msgid "Class name copied."
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:330
+#: includes/class-blockforge-admin-ui.php:330
 msgid "1 message"
 msgstr ""
 
 #. translators: %d: number of admin notices
-#: includes/class-wt-admin-ui.php:332
+#: includes/class-blockforge-admin-ui.php:332
 #, php-format
 msgid "%d messages"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:333
-#: includes/class-wt-admin-ui.php:753
+#: includes/class-blockforge-admin-ui.php:333
+#: includes/class-blockforge-admin-ui.php:753
 msgid "Save"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:334
+#: includes/class-blockforge-admin-ui.php:334
 msgid "Saving…"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:335
+#: includes/class-blockforge-admin-ui.php:335
 msgid "Saved"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:336
+#: includes/class-blockforge-admin-ui.php:336
 msgid "Could not save."
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:337
+#: includes/class-blockforge-admin-ui.php:337
 msgid "No form found."
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:386
+#: includes/class-blockforge-admin-ui.php:386
 msgid "Tip:"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:604
+#: includes/class-blockforge-admin-ui.php:604
 msgid "Search"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:607
+#: includes/class-blockforge-admin-ui.php:607
 msgid "Search…"
 msgstr ""
 
 #. translators: 1: first item on page, 2: last item on page, 3: total items
-#: includes/class-wt-admin-ui.php:648
+#: includes/class-blockforge-admin-ui.php:648
 #, php-format
 msgid "%1$s–%2$s of %3$s items"
 msgstr ""
 
 #. translators: %d: total number of pages
-#: includes/class-wt-admin-ui.php:661
+#: includes/class-blockforge-admin-ui.php:661
 #, php-format
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-wt-admin-ui.php:674
+#: includes/class-blockforge-admin-ui.php:674
 msgid "Previous"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:791
+#: includes/class-blockforge-admin-ui.php:791
 msgid "Review page"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:829
+#: includes/class-blockforge-admin-ui.php:829
 msgid "Legal"
 msgstr ""
 
-#: includes/class-wt-admin-ui.php:848
+#: includes/class-blockforge-admin-ui.php:848
 msgid "A product by"
 msgstr ""
 

@@ -53,8 +53,8 @@
 				<element value="BlockForge"/>
 				<element value="BLOCKFORGE"/>
 				<element value="wtbf"/>
-				<element value="Wt_Admin_Ui"/>
-				<element value="WtAdminUi"/>
+				<element value="BlockForge_Admin_Ui"/>
+				<element value="BlockForgeAdminUi"/>
 			</property>
 		</properties>
 	</rule>

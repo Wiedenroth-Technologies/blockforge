@@ -1,7 +1,7 @@
 /**
  * Wiedenroth Admin Kit (kanonisch).
  * Platzhalter __SLUG__ wird beim Enqueue bzw. per sync.sh ersetzt.
- * Version: 1.2.2 (siehe auch KIT_VERSION im Repo-Root).
+ * Version: 1.3.0 (siehe auch KIT_VERSION im Repo-Root).
  */
 
 .__SLUG__-wt-app {
@@ -75,13 +75,24 @@
 	z-index: 30;
 }
 
-body.__SLUG__-wt-screen #wpbody-content > .notice,
+/*
+ * On this plugin's screens only: tuck non-critical third-party notices into the inbox.
+ * Never hide core update nags or error notices (WP.org guideline 11).
+ */
+body.__SLUG__-wt-screen #wpbody-content > .notice:not(.update-nag):not(.notice-error):not(.error),
 body.__SLUG__-wt-screen #wpbody-content > .updated,
-body.__SLUG__-wt-screen #wpbody-content > .error,
-.__SLUG__-wt-app > .notice,
-.__SLUG__-wt-app > .updated,
-.__SLUG__-wt-app > .error {
+.__SLUG__-wt-app > .notice:not(.update-nag):not(.notice-error):not(.error),
+.__SLUG__-wt-app > .updated {
 	display: none !important;
+}
+
+body.__SLUG__-wt-screen #wpbody-content > .update-nag,
+body.__SLUG__-wt-screen #wpbody-content > .notice-error,
+body.__SLUG__-wt-screen #wpbody-content > .error,
+.__SLUG__-wt-app > .update-nag,
+.__SLUG__-wt-app > .notice-error,
+.__SLUG__-wt-app > .error {
+	display: block !important;
 }
 
 .__SLUG__-wt-app > .wp-header-end {
@@ -103,12 +114,12 @@ body.__SLUG__-wt-screen #wpbody-content > .error,
 	background: rgba(28, 36, 48, 0.22);
 }
 
-body.folded .__SLUG__-wt-inbox__backdrop {
+body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	left: 36px;
 }
 
 @media screen and (max-width: 960px) {
-	body.auto-fold .__SLUG__-wt-inbox__backdrop {
+	body.__SLUG__-wt-screen.auto-fold .__SLUG__-wt-inbox__backdrop {
 		left: 36px;
 	}
 }
@@ -2045,7 +2056,7 @@ a.__SLUG__-wt-step:hover .__SLUG__-wt-tile__external {
 	pointer-events: none;
 }
 
-body.folded .__SLUG__-wt-savebar {
+body.__SLUG__-wt-screen.folded .__SLUG__-wt-savebar {
 	left: 36px;
 }
 
@@ -2146,7 +2157,7 @@ body.__SLUG__-wt-screen.__SLUG__-wt-has-savebar #wpbody-content {
 }
 
 @media screen and (max-width: 960px) {
-	body.auto-fold .__SLUG__-wt-savebar {
+	body.__SLUG__-wt-screen.auto-fold .__SLUG__-wt-savebar {
 		left: 36px;
 	}
 }

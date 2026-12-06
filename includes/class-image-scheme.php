@@ -27,7 +27,7 @@ class BlockForge_Image_Scheme {
 		add_filter( 'register_block_type_args', array( $this, 'register_attributes' ), 10, 2 );
 		add_filter( 'render_block_core/image', array( $this, 'render' ), 12, 2 );
 		add_filter( 'render_block_core/gallery', array( $this, 'render_gallery' ), 12, 3 );
-		add_action( 'enqueue_block_assets', array( $this, 'enqueue_style' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front_style' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor' ) );
 	}
 
@@ -79,9 +79,9 @@ class BlockForge_Image_Scheme {
 	}
 
 	/**
-	 * Frontend and editor-canvas CSS.
+	 * Shared stylesheet registration/enqueue.
 	 */
-	public function enqueue_style(): void {
+	private function enqueue_style(): void {
 		$path = BLOCKFORGE_PLUGIN_DIR . 'assets/css/image-scheme.css';
 		if ( ! is_readable( $path ) ) {
 			return;
@@ -93,6 +93,30 @@ class BlockForge_Image_Scheme {
 			array(),
 			(string) filemtime( $path )
 		);
+	}
+
+	/**
+	 * Front end only when the content uses core/image or gallery.
+	 */
+	public function enqueue_front_style(): void {
+		if ( is_admin() || ! is_singular() ) {
+			return;
+		}
+
+		$post = get_post();
+		if ( ! $post instanceof WP_Post ) {
+			return;
+		}
+
+		$content = (string) $post->post_content;
+		if (
+			! str_contains( $content, '<!-- wp:image' )
+			&& ! str_contains( $content, '<!-- wp:gallery' )
+		) {
+			return;
+		}
+
+		$this->enqueue_style();
 	}
 
 	/**

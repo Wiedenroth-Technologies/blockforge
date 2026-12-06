@@ -27,6 +27,10 @@ class BlockForge_Form {
 
 	/**
 	 * POST /wt-blockforge/v1/form
+	 *
+	 * Public on purpose: anonymous visitors must submit contact forms.
+	 * Auth is enforced in handle() via nonce (post+form), public post checks,
+	 * password gate, honeypot/timing, and field validation — not via login.
 	 */
 	public static function register_rest(): void {
 		register_rest_route(
@@ -34,6 +38,10 @@ class BlockForge_Form {
 			'/form',
 			array(
 				'methods'             => 'POST',
+				/*
+				 * Intentionally public: form submissions are visitor-facing.
+				 * Access control lives in handle() (nonce, publishability, content).
+				 */
 				'permission_callback' => '__return_true',
 				'callback'            => array( self::class, 'handle' ),
 				'args'                => array(
@@ -115,7 +123,7 @@ class BlockForge_Form {
 		}
 
 		$rendered = time();
-		$nonce    = wp_create_nonce( self::nonce_action( $form_id ) );
+		$nonce    = wp_create_nonce( self::nonce_action( $post_id, $form_id ) );
 		$wrap     = get_block_wrapper_attributes(
 			array(
 				'class'                   => 'wtbf-form ' . self::surface_class( $attributes ),
@@ -387,7 +395,20 @@ class BlockForge_Form {
 			return self::error( 'wtbf_form_missing', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 400 );
 		}
 
-		if ( ! wp_verify_nonce( $nonce, self::nonce_action( $form_id ) ) ) {
+		$post = get_post( $post_id );
+		if ( ! $post instanceof WP_Post ) {
+			return self::error( 'wtbf_form_unknown', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 404 );
+		}
+
+		if ( ! is_post_publicly_viewable( $post ) ) {
+			return self::error( 'wtbf_form_forbidden', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 403 );
+		}
+
+		if ( post_password_required( $post ) ) {
+			return self::error( 'wtbf_form_forbidden', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 403 );
+		}
+
+		if ( ! wp_verify_nonce( $nonce, self::nonce_action( $post_id, $form_id ) ) ) {
 			return self::error( 'wtbf_form_nonce', __( 'Your session has expired. Please reload the page.', 'wiedenroth-technologies-blockforge' ), 403 );
 		}
 
@@ -1163,8 +1184,12 @@ class BlockForge_Form {
 			: 'wtbf-surface--navy';
 	}
 
-	private static function nonce_action( string $form_id ): string {
-		return 'wtbf_form_' . $form_id;
+	/**
+	 * Nonce action bound to both post and form so a nonce from another post
+	 * with the same form ID cannot authorize submissions.
+	 */
+	private static function nonce_action( int $post_id, string $form_id ): string {
+		return 'wtbf_form_' . $post_id . '_' . $form_id;
 	}
 
 	private static function sentrygate_enabled(): bool {

@@ -4,7 +4,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui                        $ui
+ * @var BlockForge_Admin_Ui                        $ui
  * @var bool                               $can_edit
  * @var array<string,array<string,string>> $catalog
  * @var array<string,bool>                 $enabled

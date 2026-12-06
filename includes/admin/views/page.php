@@ -4,7 +4,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui                        $ui
+ * @var BlockForge_Admin_Ui                        $ui
  * @var string                             $tab
  * @var array<string,string>               $tabs
  * @var bool                               $light_mode

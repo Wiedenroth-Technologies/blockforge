@@ -4,7 +4,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui $ui
+ * @var BlockForge_Admin_Ui $ui
  * @var bool        $can_edit
  * @var array{file_links:bool,external_links:bool,alt_warnings:bool,schema:bool,validity:bool,tables:bool,pages_fold:bool} $content
  */
@@ -32,7 +32,7 @@ return static function ( array $blockforge_ctx ): void {
 	/**
 	 * Flush settings table for feature toggles.
 	 *
-	 * @param Wt_Admin_Ui                                                          $ui       UI helper.
+	 * @param BlockForge_Admin_Ui                                                          $ui       UI helper.
 	 * @param bool                                                                 $can_edit Whether writable.
 	 * @param array<string, array{label:string,toggle:string,help:string}>         $items    Features.
 	 * @param array<string, bool>                                                  $content  Current values.
@@ -41,7 +41,7 @@ return static function ( array $blockforge_ctx ): void {
 	 * @param string                                                               $tip      Optional tip.
 	 */
 	$render_feature_table = static function (
-		Wt_Admin_Ui $ui,
+		BlockForge_Admin_Ui $ui,
 		bool $can_edit,
 		array $items,
 		array $content,

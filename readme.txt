@@ -90,6 +90,7 @@ Optional integrations with other plugins installed on the same site (for example
 
 = 1.16.4 =
 * Display name set to “Wiedenroth Technologies BlockForge” (slug and text domain unchanged).
+* Sync Admin Kit 1.3.0 (BlockForge_Admin_Ui / BlockForgeAdminUi prefixes, notice output buffering fix).
 * Harden public form REST submissions (publicly viewable posts only, password gate, nonce bound to post and form).
 * Keep original uploads untouched; store optimized images as attachment alternatives under uploads.
 * Stop mass-opening comments on activation or settings save; existing posts keep their comment status.

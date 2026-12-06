@@ -75,7 +75,7 @@ function blockforge_load_files(): void {
 	}
 	$loaded = true;
 
-	require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-wt-admin-ui.php';
+	require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-blockforge-admin-ui.php';
 	require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-blockforge-options.php';
 	require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-fonts.php';
 	require_once BLOCKFORGE_PLUGIN_DIR . 'includes/class-block-loader.php';

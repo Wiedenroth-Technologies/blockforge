@@ -26,9 +26,9 @@ final class BlockForge {
 	/**
 	 * Shared admin UI helper.
 	 *
-	 * @var Wt_Admin_Ui
+	 * @var BlockForge_Admin_Ui
 	 */
-	private Wt_Admin_Ui $ui;
+	private BlockForge_Admin_Ui $ui;
 
 	/**
 	 * Get singleton.
@@ -44,7 +44,7 @@ final class BlockForge {
 	 * Constructor.
 	 */
 	private function __construct() {
-		$this->ui = new Wt_Admin_Ui(
+		$this->ui = new BlockForge_Admin_Ui(
 			BLOCKFORGE_SLUG,
 			BLOCKFORGE_PLUGIN_DIR . 'assets/css/wt-admin.css',
 			BLOCKFORGE_PLUGIN_URL . 'assets/js/wt-admin.js',
@@ -141,7 +141,7 @@ final class BlockForge {
 	/**
 	 * Expose the UI helper.
 	 */
-	public function ui(): Wt_Admin_Ui {
+	public function ui(): BlockForge_Admin_Ui {
 		return $this->ui;
 	}
 }

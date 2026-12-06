@@ -11,7 +11,7 @@
  *
  * @package BlockForge
  *
- * @var Wt_Admin_Ui $ui
+ * @var BlockForge_Admin_Ui $ui
  */
 
 declare(strict_types=1);
@@ -197,7 +197,7 @@ return static function ( array $blockforge_ctx ): void {
 				 * @param WP_Post                   $entry  Entry.
 				 * @param list<array<string,mixed>> $fields Stored field rows.
 				 * @param string                    $tab    Active admin tab.
-				 * @param Wt_Admin_Ui               $ui     UI helper.
+				 * @param BlockForge_Admin_Ui               $ui     UI helper.
 				 */
 				do_action( 'blockforge_form_entry_detail_actions', $entry, $fields, $inbox_tab, $ui );
 				/**
@@ -206,7 +206,7 @@ return static function ( array $blockforge_ctx ): void {
 				 * @param WP_Post                   $entry  Entry.
 				 * @param list<array<string,mixed>> $fields Stored field rows.
 				 * @param string                    $tab    Active admin tab.
-				 * @param Wt_Admin_Ui               $ui     UI helper.
+				 * @param BlockForge_Admin_Ui               $ui     UI helper.
 				 */
 				do_action( 'blockforge_form_entry_detail_after_actions', $entry, $fields, $inbox_tab, $ui );
 				?>

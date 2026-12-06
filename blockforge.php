@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       BlockForge – Blocks, Forms and Image Optimization
+ * Plugin Name:       Wiedenroth Technologies BlockForge
  * Plugin URI:        https://wiedenroth.tech/software/blockforge
  * Description:       Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required.
  * Version:           1.16.4

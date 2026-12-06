@@ -1,4 +1,4 @@
-=== BlockForge – Blocks, Forms and Image Optimization ===
+=== Wiedenroth Technologies BlockForge ===
 Contributors: wiedenrothtechnologies
 Tags: blocks, forms, image-optimization, smtp, performance
 Requires at least: 6.5
@@ -89,6 +89,7 @@ Optional integrations with other plugins installed on the same site (for example
 == Changelog ==
 
 = 1.16.4 =
+* Display name set to “Wiedenroth Technologies BlockForge” (slug and text domain unchanged).
 * Harden public form REST submissions (publicly viewable posts only, password gate, nonce bound to post and form).
 * Keep original uploads untouched; store optimized images as attachment alternatives under uploads.
 * Stop mass-opening comments on activation or settings save; existing posts keep their comment status.

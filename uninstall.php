@@ -53,6 +53,31 @@ $wpdb->query(
 	"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_wtbf\_%' OR option_name LIKE '\_transient\_timeout\_wtbf\_%' OR option_name LIKE '\_transient\_blockforge\_%' OR option_name LIKE '\_transient\_timeout\_blockforge\_%'"
 );
 
+// Optimized sidecars referenced on attachments (original uploads stay).
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+$blockforge_opt_meta = $wpdb->get_results(
+	"SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_wtbf_optimized_file'"
+);
+if ( is_array( $blockforge_opt_meta ) ) {
+	$blockforge_upload_for_opt = wp_upload_dir();
+	$blockforge_basedir        = ( empty( $blockforge_upload_for_opt['error'] ) && ! empty( $blockforge_upload_for_opt['basedir'] ) )
+		? trailingslashit( wp_normalize_path( (string) $blockforge_upload_for_opt['basedir'] ) )
+		: '';
+	foreach ( $blockforge_opt_meta as $blockforge_row ) {
+		$blockforge_rel = is_object( $blockforge_row ) ? (string) $blockforge_row->meta_value : '';
+		$blockforge_rel = ltrim( str_replace( '\\', '/', $blockforge_rel ), '/' );
+		if ( '' !== $blockforge_basedir && '' !== $blockforge_rel && ! str_contains( $blockforge_rel, '..' ) ) {
+			$blockforge_opt_path = $blockforge_basedir . $blockforge_rel;
+			if ( is_file( $blockforge_opt_path ) ) {
+				wp_delete_file( $blockforge_opt_path );
+			}
+		}
+		if ( is_object( $blockforge_row ) && isset( $blockforge_row->post_id ) ) {
+			delete_post_meta( (int) $blockforge_row->post_id, '_wtbf_optimized_file' );
+		}
+	}
+}
+
 // Image optimizer cache under uploads.
 $blockforge_upload = wp_upload_dir();
 if ( empty( $blockforge_upload['error'] ) && ! empty( $blockforge_upload['basedir'] ) ) {

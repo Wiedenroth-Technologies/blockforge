@@ -166,13 +166,34 @@ class BlockForge_Block_Loader {
 	}
 
 	/**
-	 * Frontend assets only — the editor stays unstyled.
+	 * Frontend assets only when a BlockForge block is present.
 	 */
 	public function enqueue_front_assets(): void {
+		if ( is_admin() || ! $this->content_has_blockforge_block() ) {
+			return;
+		}
+
 		wp_enqueue_style( 'dashicons' );
 		if ( wp_style_is( 'wt-blockforge-style', 'registered' ) ) {
 			wp_enqueue_style( 'wt-blockforge-style' );
 		}
+	}
+
+	/**
+	 * Whether the main query content includes a wt/* block.
+	 */
+	private function content_has_blockforge_block(): bool {
+		if ( ! is_singular() ) {
+			// Archives / home may still render latest-posts via templates.
+			return true;
+		}
+
+		$post = get_post();
+		if ( ! $post instanceof WP_Post ) {
+			return false;
+		}
+
+		return str_contains( (string) $post->post_content, '<!-- wp:wt/' );
 	}
 
 	/**

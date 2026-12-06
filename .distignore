@@ -53,3 +53,12 @@ Thumbs.db
 *.tar.gz
 *.log
 *.map
+
+# Compiled translations — WordPress.org / translate.wordpress.org supply these.
+# Keep .pot in the ZIP; keep .po/.mo/.l10n.php in the repo only.
+languages/*.po
+languages/*.mo
+languages/*.l10n.php
+*.po
+*.mo
+*.l10n.php

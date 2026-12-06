@@ -41,6 +41,18 @@ class BlockForge_Image_Optimizer {
 	private array $dims = array();
 
 	/**
+	 * Optimized sidecars created during upload, keyed by original absolute path.
+	 *
+	 * @var array<string, array{path:string,width:int,height:int,mime:string,filesize:int}>
+	 */
+	private array $pending_optimized = array();
+
+	/**
+	 * Meta key for the optimized alternative relative to uploads basedir.
+	 */
+	public const OPTIMIZED_META = '_wtbf_optimized_file';
+
+	/**
 	 * Register hooks.
 	 */
 	public function register(): void {
@@ -50,6 +62,7 @@ class BlockForge_Image_Optimizer {
 		add_filter( 'wp_editor_set_quality', array( $this, 'filter_quality' ), 10, 2 );
 		add_filter( 'big_image_size_threshold', array( $this, 'filter_max_dimension' ) );
 		add_filter( 'wp_handle_upload', array( $this, 'optimize_upload' ) );
+		add_filter( 'wp_generate_attachment_metadata', array( $this, 'store_optimized_metadata' ), 20, 2 );
 
 		add_action( 'template_redirect', array( $this, 'register_delivery_hooks' ) );
 	}
@@ -102,6 +115,8 @@ class BlockForge_Image_Optimizer {
 			exit;
 		}
 
+		$path = $this->prefer_optimized_source( $path, $src );
+
 		$source_mime = wp_get_image_mime( $path );
 		if ( ! is_string( $source_mime ) || ! str_starts_with( $source_mime, 'image/' ) ) {
 			status_header( 404 );
@@ -127,13 +142,21 @@ class BlockForge_Image_Optimizer {
 	}
 
 	/**
-	 * Compress and downscale on upload. Keeps the original format as source file.
+	 * Create an optimized alternative beside the upload. Never overwrites the original.
+	 *
+	 * The original path in $upload stays untouched; the sidecar is linked in
+	 * attachment metadata via store_optimized_metadata() (similar to core's
+	 * original_image / intermediate sizes pattern).
 	 *
 	 * @param array<string, mixed> $upload Upload data.
 	 * @return array<string, mixed>
 	 */
 	public function optimize_upload( array $upload ): array {
 		if ( ! $this->uploads_enabled() ) {
+			return $upload;
+		}
+
+		if ( ! $this->image_editor_available() ) {
 			return $upload;
 		}
 
@@ -148,7 +171,18 @@ class BlockForge_Image_Optimizer {
 			return $upload;
 		}
 
-		if ( str_contains( wp_normalize_path( $file ), '/' . self::CACHE_DIR . '/' ) ) {
+		$normalized = wp_normalize_path( $file );
+		if ( str_contains( $normalized, '/' . self::CACHE_DIR . '/' ) ) {
+			return $upload;
+		}
+
+		$uploads = wp_upload_dir();
+		if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) ) {
+			return $upload;
+		}
+
+		$basedir = wp_normalize_path( (string) $uploads['basedir'] );
+		if ( ! str_starts_with( $normalized, trailingslashit( $basedir ) ) ) {
 			return $upload;
 		}
 
@@ -170,11 +204,15 @@ class BlockForge_Image_Optimizer {
 			return $upload;
 		}
 
-		if ( $w > $max || $h > $max ) {
+		$needs_resize = ( $w > $max || $h > $max );
+		if ( $needs_resize ) {
 			$resized = $editor->resize( $max, $max, false );
 			if ( is_wp_error( $resized ) ) {
 				return $upload;
 			}
+			$size = $editor->get_size();
+			$w    = (int) ( $size['width'] ?? $w );
+			$h    = (int) ( $size['height'] ?? $h );
 		}
 
 		if ( $keep_alpha ) {
@@ -183,32 +221,92 @@ class BlockForge_Image_Optimizer {
 
 		$editor->set_quality( $keep_alpha ? 90 : $this->quality() );
 
-		$before = is_readable( $file ) ? (int) filesize( $file ) : 0;
-		$ext    = strtolower( (string) pathinfo( $file, PATHINFO_EXTENSION ) );
-		$ext    = '' !== $ext ? $ext : 'jpg';
-		$tmp    = $file . '.wtbf-opt.' . $ext;
-		$saved  = $editor->save( $tmp, $type );
+		$before  = is_readable( $file ) ? (int) filesize( $file ) : 0;
+		$ext     = strtolower( (string) pathinfo( $file, PATHINFO_EXTENSION ) );
+		$ext     = '' !== $ext ? $ext : 'jpg';
+		$dir     = dirname( $file );
+		$base    = (string) pathinfo( $file, PATHINFO_FILENAME );
+		$unique  = wp_unique_filename( $dir, $base . '-wtbf-opt.' . $ext );
+		$dest    = trailingslashit( $dir ) . $unique;
+		$saved   = $editor->save( $dest, $type );
 
 		if ( is_wp_error( $saved ) || empty( $saved['path'] ) || ! is_readable( $saved['path'] ) ) {
-			$this->unlink_if_exists( $tmp );
+			$this->unlink_if_exists( $dest );
 			return $upload;
 		}
 
-		$after = (int) filesize( $saved['path'] );
-		if ( $after > 0 && ( $before < 1 || $after < $before || $w > $max || $h > $max ) ) {
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename
-			if ( @rename( $saved['path'], $file ) ) {
-				if ( $saved['path'] !== $tmp ) {
-					$this->unlink_if_exists( $tmp );
-				}
-				return $upload;
+		$saved_path = wp_normalize_path( (string) $saved['path'] );
+		$after      = (int) filesize( $saved_path );
+
+		if ( $after < 1 || ( $before > 0 && $after >= $before && ! $needs_resize ) ) {
+			$this->unlink_if_exists( $saved_path );
+			if ( $saved_path !== wp_normalize_path( $dest ) ) {
+				$this->unlink_if_exists( $dest );
 			}
+			return $upload;
 		}
 
-		$this->unlink_if_exists( (string) $saved['path'] );
-		$this->unlink_if_exists( $tmp );
+		$this->pending_optimized[ $normalized ] = array(
+			'path'     => $saved_path,
+			'width'    => isset( $saved['width'] ) ? (int) $saved['width'] : $w,
+			'height'   => isset( $saved['height'] ) ? (int) $saved['height'] : $h,
+			'mime'     => isset( $saved['mime-type'] ) ? (string) $saved['mime-type'] : $type,
+			'filesize' => $after,
+		);
 
 		return $upload;
+	}
+
+	/**
+	 * Persist the optimized sidecar as an intermediate size + meta. Original stays.
+	 *
+	 * @param array<string, mixed> $metadata      Attachment metadata.
+	 * @param int                  $attachment_id Attachment ID.
+	 * @return array<string, mixed>
+	 */
+	public function store_optimized_metadata( array $metadata, int $attachment_id ): array {
+		$file = get_attached_file( $attachment_id );
+		if ( ! is_string( $file ) || '' === $file ) {
+			return $metadata;
+		}
+
+		$key = wp_normalize_path( $file );
+		if ( ! isset( $this->pending_optimized[ $key ] ) ) {
+			return $metadata;
+		}
+
+		$opt = $this->pending_optimized[ $key ];
+		unset( $this->pending_optimized[ $key ] );
+
+		$uploads = wp_get_upload_dir();
+		if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) ) {
+			$this->unlink_if_exists( $opt['path'] );
+			return $metadata;
+		}
+
+		$basedir = trailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) );
+		$opt_path = wp_normalize_path( $opt['path'] );
+		if ( ! str_starts_with( $opt_path, $basedir ) || ! is_readable( $opt_path ) ) {
+			$this->unlink_if_exists( $opt_path );
+			return $metadata;
+		}
+
+		$relative = ltrim( substr( $opt_path, strlen( $basedir ) ), '/' );
+		update_post_meta( $attachment_id, self::OPTIMIZED_META, $relative );
+
+		if ( ! isset( $metadata['sizes'] ) || ! is_array( $metadata['sizes'] ) ) {
+			$metadata['sizes'] = array();
+		}
+
+		$metadata['sizes']['wtbf_optimized'] = array(
+			'file'      => wp_basename( $opt_path ),
+			'width'     => max( 0, (int) $opt['width'] ),
+			'height'    => max( 0, (int) $opt['height'] ),
+			'mime-type' => (string) $opt['mime'],
+			'filesize'  => max( 0, (int) $opt['filesize'] ),
+		);
+
+		return $metadata;
 	}
 
 	/**
@@ -768,6 +866,10 @@ class BlockForge_Image_Optimizer {
 	 * @param string $mime   Output mime.
 	 */
 	private function generate( string $source, string $dest, int $width, int $quality, string $mime ): bool {
+		if ( ! $this->image_editor_available() ) {
+			return false;
+		}
+
 		$dir = dirname( $dest );
 		if ( ! wp_mkdir_p( $dir ) ) {
 			return false;
@@ -1172,6 +1274,57 @@ class BlockForge_Image_Optimizer {
 		if ( is_string( $path ) && '' !== $path && is_file( $path ) ) {
 			wp_delete_file( $path );
 		}
+	}
+
+	/**
+	 * Prefer the optimized sidecar when delivery rewrites a full-size upload.
+	 *
+	 * @param string $path Resolved local path.
+	 * @param string $src  Requested src URL.
+	 */
+	private function prefer_optimized_source( string $path, string $src ): string {
+		$id = $this->attachment_id_from_url( $src );
+		if ( $id < 1 ) {
+			return $path;
+		}
+
+		$relative = get_post_meta( $id, self::OPTIMIZED_META, true );
+		if ( ! is_string( $relative ) || '' === $relative ) {
+			return $path;
+		}
+
+		$uploads = wp_get_upload_dir();
+		if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) ) {
+			return $path;
+		}
+
+		$candidate = wp_normalize_path( trailingslashit( (string) $uploads['basedir'] ) . ltrim( $relative, '/' ) );
+		$basedir   = trailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) );
+		if ( ! str_starts_with( $candidate, $basedir ) || ! is_readable( $candidate ) ) {
+			return $path;
+		}
+
+		$attached = get_attached_file( $id );
+		if ( ! is_string( $attached ) || '' === $attached ) {
+			return $path;
+		}
+
+		// Only swap the full attached file, not cropped intermediates.
+		if ( wp_normalize_path( $path ) !== wp_normalize_path( $attached ) ) {
+			return $path;
+		}
+
+		return $candidate;
+	}
+
+	/**
+	 * GD or Imagick required before image editor use.
+	 */
+	private function image_editor_available(): bool {
+		return (
+			( extension_loaded( 'gd' ) && function_exists( 'imagecreatefromstring' ) )
+			|| extension_loaded( 'imagick' )
+		) && wp_image_editor_supports( array( 'mime_type' => 'image/jpeg' ) );
 	}
 
 	/**

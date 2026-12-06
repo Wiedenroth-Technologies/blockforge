@@ -115,19 +115,16 @@ final class BlockForge {
 		add_filter( 'render_block_wt/stats', array( $loader, 'apply_surface_class' ), 10, 2 );
 		add_filter( 'block_categories_all', array( $loader, 'register_category' ), 10, 2 );
 
-		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_appender_styles' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_appender_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( $core, 'enqueue_editor_assets' ) );
 		add_filter( 'allowed_block_types_all', array( $core, 'filter_allowed_blocks' ), 10, 2 );
 	}
 
 	/**
 	 * Editor: Plus-Kreis als Textlink, auch bei Core-Blöcken.
+	 * Loaded only via enqueue_block_editor_assets (not site-wide admin CSS).
 	 */
 	public function enqueue_editor_appender_styles(): void {
-		if ( ! is_admin() ) {
-			return;
-		}
-
 		$path = BLOCKFORGE_PLUGIN_DIR . 'assets/css/editor-appender.css';
 		if ( ! is_readable( $path ) ) {
 			return;

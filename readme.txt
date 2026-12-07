@@ -4,7 +4,7 @@ Tags: blocks, forms, image-optimization, smtp, performance
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.16.4
+Stable tag: 1.16.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author: Wiedenroth Technologies GmbH
@@ -87,6 +87,9 @@ BlockForge does not require any Wiedenroth or other vendor cloud API.
 Optional integrations with other plugins installed on the same site (for example a login/membership plugin or a form challenge from a security plugin) stay on your server and are not remote services of BlockForge.
 
 == Changelog ==
+
+= 1.16.5 =
+* File card (wt/file-card): new optional “Link instead of file” field (linkUrl) and “Open in new tab” toggle (linkNewTab) in the block sidebar. If a link is set, the cover and the title link to it instead of the file, also in cover-only mode. Empty = unchanged behaviour; existing cards are not affected.
 
 = 1.16.4 =
 * Display name set to “Wiedenroth Technologies BlockForge” (slug and text domain unchanged).

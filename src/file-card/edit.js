@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, MediaUpload, MediaUploadCheck, RichText, useBlockProps } from '@wordpress/block-editor';
-import { Button, PanelBody } from '@wordpress/components';
+import { Button, PanelBody, ToggleControl } from '@wordpress/components';
+import LinkField from '../link-field';
 
 function formatSize( bytes ) {
 	if ( ! bytes ) {
@@ -46,7 +47,7 @@ function fileAttrs( media ) {
 }
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { label, url, imageUrl, filename, mime, filesize } = attributes;
+	const { label, url, imageUrl, filename, mime, filesize, linkUrl, linkNewTab } = attributes;
 	const type = typeLabel( mime, filename, url );
 	const size = formatSize( filesize );
 	const meta = [ type, size ].filter( Boolean ).join( ', ' );
@@ -93,6 +94,28 @@ export default function Edit( { attributes, setAttributes } ) {
 						>
 							{ __( 'Remove cover', 'wiedenroth-technologies-blockforge' ) }
 						</Button>
+					) : null }
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Link', 'wiedenroth-technologies-blockforge' ) }
+					initialOpen={ false }
+				>
+					<LinkField
+						label={ __( 'Link instead of file', 'wiedenroth-technologies-blockforge' ) }
+						value={ linkUrl }
+						onChange={ ( value ) => setAttributes( { linkUrl: value } ) }
+						help={ __(
+							'Optional. If set, the cover and the title link to this address instead of the file.',
+							'wiedenroth-technologies-blockforge'
+						) }
+					/>
+					{ linkUrl ? (
+						<ToggleControl
+							label={ __( 'Open in new tab', 'wiedenroth-technologies-blockforge' ) }
+							checked={ !! linkNewTab }
+							onChange={ ( value ) => setAttributes( { linkNewTab: value } ) }
+							__nextHasNoMarginBottom
+						/>
 					) : null }
 				</PanelBody>
 			</InspectorControls>

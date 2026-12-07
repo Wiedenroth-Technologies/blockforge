@@ -2955,3 +2955,15 @@ msgstr ""
 msgctxt "block keyword"
 msgid "Team"
 msgstr ""
+
+#: src/file-card/edit.js
+msgid "Link instead of file"
+msgstr ""
+
+#: src/file-card/edit.js
+msgid "Optional. If set, the cover and the title link to this address instead of the file."
+msgstr ""
+
+#: src/file-card/edit.js
+msgid "Open in new tab"
+msgstr ""

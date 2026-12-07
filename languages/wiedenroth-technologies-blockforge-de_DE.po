@@ -2957,3 +2957,14 @@ msgctxt "block keyword"
 msgid "Team"
 msgstr "Team"
 
+#: src/file-card/edit.js
+msgid "Link instead of file"
+msgstr "Link statt Datei"
+
+#: src/file-card/edit.js
+msgid "Optional. If set, the cover and the title link to this address instead of the file."
+msgstr "Optional. Wenn gesetzt, verlinken Cover und Titel auf diese Adresse statt auf die Datei."
+
+#: src/file-card/edit.js
+msgid "Open in new tab"
+msgstr "In neuem Tab öffnen"

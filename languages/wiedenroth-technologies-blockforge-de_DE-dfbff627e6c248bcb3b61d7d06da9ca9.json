@@ -687,6 +687,15 @@
             ],
             "Name": [
                 "Name"
+            ],
+            "Link instead of file": [
+                "Link statt Datei"
+            ],
+            "Optional. If set, the cover and the title link to this address instead of the file.": [
+                "Optional. Wenn gesetzt, verlinken Cover und Titel auf diese Adresse statt auf die Datei."
+            ],
+            "Open in new tab": [
+                "In neuem Tab \u00f6ffnen"
             ]
         }
     }

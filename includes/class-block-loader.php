@@ -1394,7 +1394,8 @@ class BlockForge_Block_Loader {
 					esc_attr( $label )
 				);
 			}
-			if ( $preview && '' === $url ) {
+			$link = isset( $item['linkUrl'] ) ? esc_url_raw( trim( (string) $item['linkUrl'] ) ) : '';
+			if ( $preview && '' === $url && '' === $link ) {
 				continue;
 			}
 			if ( ! $preview && '' === $image ) {
@@ -1406,10 +1407,12 @@ class BlockForge_Block_Loader {
 			$size = $id > 0 ? $this->readable_size( $id ) : '';
 			$meta = $preview ? trim( $type . ( '' !== $size ? ', ' . $size : '' ) ) : '';
 			$cards[] = array(
-				'url'   => $url,
-				'label' => $label,
-				'image' => $image,
-				'meta'  => $meta,
+				'url'     => $url,
+				'label'   => $label,
+				'image'   => $image,
+				'meta'    => $meta,
+				'link'    => $link,
+				'new_tab' => ! empty( $item['linkNewTab'] ),
 			);
 		}
 
@@ -1431,7 +1434,17 @@ class BlockForge_Block_Loader {
 			<ul class="wtbf-files__list">
 				<?php foreach ( $cards as $card ) : ?>
 					<li class="wtbf-files__card">
-						<?php if ( $preview ) : ?>
+						<?php if ( $preview && '' !== $card['link'] ) : ?>
+							<a class="wtbf-files__cover-link"<?php echo $this->file_card_link_attrs( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+								<span class="wtbf-files__cover">
+									<?php if ( '' !== $card['image'] ) : ?>
+										<?php echo $card['image']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php else : ?>
+										<span class="wtbf-files__placeholder"><?php esc_html_e( 'PDF', 'wiedenroth-technologies-blockforge' ); ?></span>
+									<?php endif; ?>
+								</span>
+							</a>
+						<?php elseif ( $preview ) : ?>
 							<a class="wtbf-files__cover-link wtbf-files__open" href="<?php echo esc_url( $card['url'] ); ?>" data-file-title="<?php echo esc_attr( $card['label'] ); ?>">
 								<span class="wtbf-files__cover">
 									<?php if ( '' !== $card['image'] ) : ?>
@@ -1441,20 +1454,36 @@ class BlockForge_Block_Loader {
 									<?php endif; ?>
 								</span>
 							</a>
+						<?php elseif ( '' !== $card['link'] ) : ?>
+							<a class="wtbf-files__cover-link"<?php echo $this->file_card_link_attrs( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+								<span class="wtbf-files__cover">
+									<?php echo $card['image']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>
+							</a>
 						<?php else : ?>
 							<span class="wtbf-files__cover">
 								<?php echo $card['image']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</span>
 						<?php endif; ?>
 						<div class="wtbf-files__body">
-							<span class="wtbf-files__label"><?php echo esc_html( $card['label'] ); ?></span>
+							<?php if ( ! $preview && '' !== $card['link'] ) : ?>
+								<a class="wtbf-files__label"<?php echo $this->file_card_link_attrs( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $card['label'] ); ?></a>
+							<?php else : ?>
+								<span class="wtbf-files__label"><?php echo esc_html( $card['label'] ); ?></span>
+							<?php endif; ?>
 							<?php if ( $preview && '' !== $card['meta'] ) : ?>
 								<span class="wtbf-files__meta"><?php echo esc_html( $card['meta'] ); ?></span>
 							<?php endif; ?>
 							<?php if ( $preview ) : ?>
 								<div class="wtbf-files__actions">
-									<a class="wtbf-files__button wtbf-files__open" href="<?php echo esc_url( $card['url'] ); ?>" data-file-title="<?php echo esc_attr( $card['label'] ); ?>"><?php esc_html_e( 'Open', 'wiedenroth-technologies-blockforge' ); ?></a>
-									<a class="wtbf-files__button" href="<?php echo esc_url( $card['url'] ); ?>" download><?php esc_html_e( 'Download', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<?php if ( '' !== $card['link'] ) : ?>
+										<a class="wtbf-files__button"<?php echo $this->file_card_link_attrs( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e( 'Open', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<?php else : ?>
+										<a class="wtbf-files__button wtbf-files__open" href="<?php echo esc_url( $card['url'] ); ?>" data-file-title="<?php echo esc_attr( $card['label'] ); ?>"><?php esc_html_e( 'Open', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<?php endif; ?>
+									<?php if ( '' !== $card['url'] ) : ?>
+										<a class="wtbf-files__button" href="<?php echo esc_url( $card['url'] ); ?>" download><?php esc_html_e( 'Download', 'wiedenroth-technologies-blockforge' ); ?></a>
+									<?php endif; ?>
 								</div>
 							<?php endif; ?>
 						</div>
@@ -1476,6 +1505,19 @@ class BlockForge_Block_Loader {
 		$html = (string) ob_get_clean();
 
 		return $preview ? $this->enhance_file_cards( $html ) : $html;
+	}
+
+	/**
+	 * Attributes (href, optional new tab) for a file card with a custom link.
+	 *
+	 * @param array<string, mixed> $card Card data.
+	 */
+	private function file_card_link_attrs( array $card ): string {
+		$attrs = ' href="' . esc_url( (string) $card['link'] ) . '"';
+		if ( ! empty( $card['new_tab'] ) ) {
+			$attrs .= ' target="_blank" rel="noopener noreferrer"';
+		}
+		return $attrs;
 	}
 
 	/**

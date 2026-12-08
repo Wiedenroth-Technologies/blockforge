@@ -50,6 +50,14 @@
     "filesize": {
       "type": "number",
       "default": 0
+    },
+    "linkUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "linkNewTab": {
+      "type": "boolean",
+      "default": false
     }
   },
   "editorScript": "wt-blockforge-editor",

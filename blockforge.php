@@ -3,7 +3,7 @@
  * Plugin Name:       Wiedenroth Technologies BlockForge
  * Plugin URI:        https://wiedenroth.tech/software/blockforge
  * Description:       Focused block editor blocks, form inbox, image optimization, SMTP and content helpers. Runs on your server with no account required.
- * Version:           1.16.4
+ * Version:           1.16.5
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Wiedenroth Technologies GmbH
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BLOCKFORGE_VERSION', '1.16.4' );
+define( 'BLOCKFORGE_VERSION', '1.16.5' );
 define( 'BLOCKFORGE_PLUGIN_FILE', __FILE__ );
 define( 'BLOCKFORGE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BLOCKFORGE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

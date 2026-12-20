@@ -25,6 +25,8 @@ class BlockForge_Pages_Fold {
 
 	public const FOLDER_PARAM = 'wtbf_folder';
 
+	public const FOLDER_NONCE_ACTION = 'wtbf_pages_folder';
+
 	/**
 	 * Direct child counts for the current list request.
 	 *
@@ -83,21 +85,21 @@ class BlockForge_Pages_Fold {
 	/**
 	 * After editing a page, return to the same folder instead of the overview.
 	 *
-	 * Also remembers the current folder whenever the pages list is viewed so
-	 * the next return from the editor can restore it.
+	 * Remembers the current folder only when the folder-switch request carries
+	 * a valid nonce (links and JS include it via list_url() / folderNonce).
 	 */
 	public function maybe_restore_folder(): void {
 		if ( ! self::should_fold() ) {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only; preference save is nonce-gated below.
 		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( (string) wp_unslash( $_GET['post_type'] ) ) : '';
 		if ( 'page' !== $post_type ) {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only.
 		if ( ! empty( $_REQUEST['s'] ) || ! empty( $_GET['orderby'] ) ) {
 			return;
 		}
@@ -107,7 +109,7 @@ class BlockForge_Pages_Fold {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presence check; save requires nonce.
 		$has_folder_param = isset( $_GET[ self::FOLDER_PARAM ] );
 		$folder           = self::current_folder();
 
@@ -117,6 +119,13 @@ class BlockForge_Pages_Fold {
 				wp_safe_redirect( self::list_url( $last ) );
 				exit;
 			}
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified immediately below.
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::FOLDER_NONCE_ACTION ) ) {
+			return;
 		}
 
 		update_user_option( $user_id, self::LAST_FOLDER_OPTION, $folder );
@@ -168,7 +177,9 @@ class BlockForge_Pages_Fold {
 	/**
 	 * Admin URL for the pages list, optionally focused on a folder.
 	 *
-	 * @param int                  $folder Folder page ID, or 0 for overview.
+	 * Includes a nonce so maybe_restore_folder() can safely persist the choice.
+	 *
+	 * @param int                   $folder Folder page ID, or 0 for overview.
 	 * @param array<string, scalar> $extra  Extra query args to keep.
 	 */
 	public static function list_url( int $folder = 0, array $extra = array() ): string {
@@ -181,9 +192,13 @@ class BlockForge_Pages_Fold {
 
 		if ( $folder > 0 ) {
 			$args[ self::FOLDER_PARAM ] = $folder;
+		} else {
+			$args[ self::FOLDER_PARAM ] = 0;
 		}
 
-		return add_query_arg( $args, admin_url( 'edit.php' ) );
+		$url = add_query_arg( $args, admin_url( 'edit.php' ) );
+
+		return wp_nonce_url( $url, self::FOLDER_NONCE_ACTION );
 	}
 
 	/**
@@ -355,18 +370,19 @@ class BlockForge_Pages_Fold {
 			'wt-blockforge-pages-fold',
 			'wtbfPagesFold',
 			array(
-				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-				'nonce'       => wp_create_nonce( 'wtbf_pages_fold' ),
-				'postType'    => $screen->post_type,
-				'folder'      => $folder,
-				'folderParam' => self::FOLDER_PARAM,
-				'listBase'    => admin_url( 'edit.php?post_type=' . rawurlencode( $screen->post_type ) ),
-				'expanded'    => $folder > 0 ? array( $folder ) : array(),
-				'parentIds'   => $parents,
-				'childCounts' => self::$child_counts,
-				'expand'      => /* translators: %s: page title */
+				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+				'nonce'        => wp_create_nonce( 'wtbf_pages_fold' ),
+				'folderNonce'  => wp_create_nonce( self::FOLDER_NONCE_ACTION ),
+				'postType'     => $screen->post_type,
+				'folder'       => $folder,
+				'folderParam'  => self::FOLDER_PARAM,
+				'listBase'     => admin_url( 'edit.php?post_type=' . rawurlencode( $screen->post_type ) ),
+				'expanded'     => $folder > 0 ? array( $folder ) : array(),
+				'parentIds'    => $parents,
+				'childCounts'  => self::$child_counts,
+				'expand'       => /* translators: %s: page title */
 				__( 'Open “%s” (this page and its content only)', 'wiedenroth-technologies-blockforge' ),
-				'collapse'    => /* translators: %s: page title */
+				'collapse'     => /* translators: %s: page title */
 				__( 'Hide child pages of “%s”', 'wiedenroth-technologies-blockforge' ),
 			)
 		);

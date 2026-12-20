@@ -52,19 +52,20 @@ class BlockForge_Content_Schema {
 			}
 		}
 
+		// Plugins Team: wp_json_encode() without JSON_UNESCAPED_* flags.
 		$json = wp_json_encode(
 			array(
 				'@context' => 'https://schema.org',
 				'@graph'   => $graph,
-			),
-			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+			)
 		);
 
 		if ( ! is_string( $json ) || '' === $json ) {
 			return;
 		}
 
-		echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// JSON-LD must remain valid JSON (esc_html would break quotes). wp_json_encode() already escapes.
+		echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-LD from wp_json_encode().
 	}
 
 	/**

@@ -231,7 +231,8 @@ class BlockForge_Latest_Posts {
 		}
 
 		$post_type = isset( $attributes['postType'] ) ? sanitize_key( (string) $attributes['postType'] ) : 'post';
-		if ( '' === $post_type || ! post_type_exists( $post_type ) ) {
+		// Only publicly viewable types (rejects private CPTs such as form submissions).
+		if ( '' === $post_type || ! post_type_exists( $post_type ) || ! is_post_type_viewable( $post_type ) ) {
 			return null;
 		}
 
@@ -241,8 +242,9 @@ class BlockForge_Latest_Posts {
 		$paginate = ! $show_all && ! empty( $attributes['paginate'] );
 		$page_key = self::page_key( $attributes );
 		$paged    = 1;
+		// Public pagination query arg: sanitized with absint; read-only (no state change).
 		if ( $paginate && isset( $_GET[ $page_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$paged = max( 1, (int) wp_unslash( $_GET[ $page_key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$paged = max( 1, absint( wp_unslash( $_GET[ $page_key ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 
 		$args = array(

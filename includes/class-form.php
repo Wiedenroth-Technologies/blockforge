@@ -160,10 +160,10 @@ class BlockForge_Form {
 			action="#"
 		>
 			<div class="wtbf-form__fields" data-wp-bind--hidden="state.fieldsHidden">
-				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo wp_kses( $content, BlockForge_Kses::form_allowed_html() ); ?>
 				<?php
 				if ( self::sentrygate_enabled() ) {
-					echo SentryGate_Form_Challenge::widget(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget escapes internally.
+					echo wp_kses( SentryGate_Form_Challenge::widget(), BlockForge_Kses::challenge_allowed_html() );
 				}
 				?>
 				<div class="wtbf-form__hp" aria-hidden="true">
@@ -238,7 +238,7 @@ class BlockForge_Form {
 				</div>
 			<?php endif; ?>
 			<div class="wtbf-form-group__fields">
-				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo wp_kses( $content, BlockForge_Kses::form_allowed_html() ); ?>
 			</div>
 		</div>
 		<?php

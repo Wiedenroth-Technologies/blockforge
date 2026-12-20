@@ -450,7 +450,7 @@ class BlockForge_Block_Loader {
 		<section <?php echo $wrap; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<div class="feature-banner-frame">
 				<div class="feature-banner-slides">
-					<?php echo $slides_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses( $slides_html, BlockForge_Kses::slides_allowed_html() ); ?>
 				</div>
 				<?php if ( $is_carousel ) : ?>
 					<div class="feature-banner-nav">

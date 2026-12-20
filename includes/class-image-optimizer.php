@@ -92,18 +92,22 @@ class BlockForge_Image_Optimizer {
 
 	/**
 	 * Serve /wtbf-img/?src=&w=&q= like Next.js /_next/image.
+	 *
+	 * Only public WordPress media attachments are served. Arbitrary readable
+	 * files under uploads/ (private directories, non-attachment paths) are rejected.
+	 * Public GET endpoint: values are sanitized; no state is changed.
 	 */
 	public function maybe_serve( mixed $wp = null ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
 		if ( ! $this->is_endpoint_request() ) {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only image endpoint.
 		$src = isset( $_GET['src'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['src'] ) ) : '';
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$width = isset( $_GET['w'] ) ? absint( $_GET['w'] ) : 0;
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$quality = isset( $_GET['q'] ) ? absint( $_GET['q'] ) : $this->quality();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only image endpoint.
+		$width = isset( $_GET['w'] ) ? absint( wp_unslash( $_GET['w'] ) ) : 0;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only image endpoint.
+		$quality = isset( $_GET['q'] ) ? absint( wp_unslash( $_GET['q'] ) ) : $this->quality();
 
 		$src     = $this->normalize_src( $src );
 		$width   = $this->snap_width( $width );
@@ -111,6 +115,12 @@ class BlockForge_Image_Optimizer {
 
 		$path = $this->url_to_local_path( $src );
 		if ( '' === $path ) {
+			status_header( 404 );
+			exit;
+		}
+
+		$attachment_id = $this->attachment_id_from_url( $src );
+		if ( ! $this->is_publicly_servable_image( $attachment_id, $path ) ) {
 			status_header( 404 );
 			exit;
 		}
@@ -139,6 +149,96 @@ class BlockForge_Image_Optimizer {
 		}
 
 		$this->send_file( $cache, $format );
+	}
+
+	/**
+	 * Whether the path is a publicly viewable image attachment (not private/protected).
+	 */
+	private function is_publicly_servable_image( int $attachment_id, string $path ): bool {
+		if ( $attachment_id < 1 ) {
+			return false;
+		}
+
+		$attachment = get_post( $attachment_id );
+		if ( ! $attachment instanceof WP_Post || 'attachment' !== $attachment->post_type ) {
+			return false;
+		}
+
+		if ( ! wp_attachment_is_image( $attachment_id ) ) {
+			return false;
+		}
+
+		if ( ! in_array( $attachment->post_status, array( 'inherit', 'publish' ), true ) ) {
+			return false;
+		}
+
+		$parent_id = (int) $attachment->post_parent;
+		if ( $parent_id > 0 ) {
+			$parent = get_post( $parent_id );
+			if ( ! $parent instanceof WP_Post ) {
+				return false;
+			}
+			if ( ! is_post_publicly_viewable( $parent ) ) {
+				return false;
+			}
+			if ( '' !== (string) $parent->post_password ) {
+				return false;
+			}
+		}
+
+		return $this->path_belongs_to_attachment( $attachment_id, $path );
+	}
+
+	/**
+	 * Confirm the resolved filesystem path is this attachment (or a known size/sidecar).
+	 */
+	private function path_belongs_to_attachment( int $attachment_id, string $path ): bool {
+		$path = wp_normalize_path( $path );
+
+		$candidates = array();
+		$attached   = get_attached_file( $attachment_id );
+		if ( is_string( $attached ) && '' !== $attached ) {
+			$candidates[] = wp_normalize_path( $attached );
+		}
+		if ( function_exists( 'wp_get_original_image_path' ) ) {
+			$original = wp_get_original_image_path( $attachment_id );
+			if ( is_string( $original ) && '' !== $original ) {
+				$candidates[] = wp_normalize_path( $original );
+			}
+		}
+
+		$meta = wp_get_attachment_metadata( $attachment_id );
+		if ( is_array( $meta ) ) {
+			$uploads = wp_get_upload_dir();
+			$basedir = ! empty( $uploads['basedir'] ) ? trailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) : '';
+			$dir     = '';
+			if ( ! empty( $meta['file'] ) && is_string( $meta['file'] ) ) {
+				$relative_dir = dirname( str_replace( '\\', '/', $meta['file'] ) );
+				if ( '.' !== $relative_dir && '' !== $relative_dir ) {
+					$dir = trailingslashit( $relative_dir );
+				}
+			}
+
+			if ( '' !== $basedir && isset( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
+				foreach ( $meta['sizes'] as $size ) {
+					if ( ! is_array( $size ) || empty( $size['file'] ) || ! is_string( $size['file'] ) ) {
+						continue;
+					}
+					$candidates[] = wp_normalize_path( $basedir . $dir . wp_basename( $size['file'] ) );
+				}
+			}
+		}
+
+		$relative = get_post_meta( $attachment_id, self::OPTIMIZED_META, true );
+		if ( is_string( $relative ) && '' !== $relative ) {
+			$uploads = wp_get_upload_dir();
+			if ( empty( $uploads['error'] ) && ! empty( $uploads['basedir'] ) ) {
+				$candidates[] = wp_normalize_path( trailingslashit( (string) $uploads['basedir'] ) . ltrim( $relative, '/' ) );
+			}
+		}
+
+		$candidates = array_values( array_unique( array_filter( $candidates ) ) );
+		return in_array( $path, $candidates, true );
 	}
 
 	/**

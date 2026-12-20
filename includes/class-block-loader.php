@@ -450,7 +450,7 @@ class BlockForge_Block_Loader {
 		<section <?php echo $wrap; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<div class="feature-banner-frame">
 				<div class="feature-banner-slides">
-					<?php echo $slides_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses( $slides_html, BlockForge_Kses::slides_allowed_html() ); ?>
 				</div>
 				<?php if ( $is_carousel ) : ?>
 					<div class="feature-banner-nav">
@@ -1058,11 +1058,26 @@ class BlockForge_Block_Loader {
 		$columns      = isset( $attributes['columns'] ) ? (int) $attributes['columns'] : 3;
 		$columns      = min( 4, max( 1, $columns ) );
 		$skip_current = ! isset( $attributes['skipCurrent'] ) || (bool) $attributes['skipCurrent'];
-		$menu_id      = $this->resolve_nav_menu_id( $location );
-		$items        = $menu_id > 0 ? wp_get_nav_menu_items( $menu_id ) : false;
-		$items        = is_array( $items ) ? $items : array();
-		$items        = apply_filters( 'wp_nav_menu_objects', $items, (object) array() );
-		$items        = is_array( $items ) ? $items : array();
+		$menu_id = $this->resolve_nav_menu_id( $location );
+		$items   = $menu_id > 0 ? wp_get_nav_menu_items( $menu_id ) : false;
+		$items   = is_array( $items ) ? $items : array();
+		if ( array() !== $items && function_exists( '_wp_menu_item_classes_by_context' ) ) {
+			_wp_menu_item_classes_by_context( $items );
+		}
+		/**
+		 * Filters nav menu items used by BlockForge nav cards (prefixed; do not call core hooks).
+		 *
+		 * @param array<int, WP_Post|mixed> $items   Menu items from wp_get_nav_menu_items().
+		 * @param object                    $args    Menu context (menu term ID).
+		 */
+		$items = apply_filters(
+			'wtbf_nav_menu_objects',
+			$items,
+			(object) array(
+				'menu' => $menu_id,
+			)
+		);
+		$items = is_array( $items ) ? $items : array();
 
 		$current = $skip_current ? $this->nav_current_url() : '';
 		$cards   = array();

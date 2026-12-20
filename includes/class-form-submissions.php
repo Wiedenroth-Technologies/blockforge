@@ -170,10 +170,20 @@ class BlockForge_Form_Submissions {
 				'show_in_rest'        => false,
 				'exclude_from_search' => true,
 				'hierarchical'        => false,
-				'capability_type'     => 'page',
-				'map_meta_cap'        => true,
+				// Inbox is admin-only (BlockForge settings); never map to page editor caps.
+				'capability_type'     => 'wtbf_form_entry',
+				'map_meta_cap'        => false,
 				'capabilities'        => array(
-					'create_posts' => 'do_not_allow',
+					'edit_post'          => 'manage_options',
+					'read_post'          => 'manage_options',
+					'delete_post'        => 'manage_options',
+					'edit_posts'         => 'manage_options',
+					'edit_others_posts'  => 'manage_options',
+					'delete_posts'       => 'manage_options',
+					'delete_others_posts'=> 'manage_options',
+					'publish_posts'      => 'manage_options',
+					'read_private_posts' => 'manage_options',
+					'create_posts'       => 'do_not_allow',
 				),
 				'supports'            => array( 'title' ),
 				'has_archive'         => false,
@@ -236,31 +246,41 @@ class BlockForge_Form_Submissions {
 	}
 
 	/**
-	 * Core CPT screens → BlockForge forms tab.
+	 * Core CPT screens → BlockForge forms tab (admins only).
+	 *
+	 * Non-administrators are denied: the CPT no longer inherits page caps, and
+	 * this guard blocks direct edit.php / post.php access as a second layer.
+	 * $_GET values are sanitized; this is a read-only screen gate (no state change).
 	 */
 	public static function redirect_core_screens(): void {
 		global $pagenow;
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin screen routing.
+		$type = isset( $_GET['post_type'] ) ? sanitize_key( (string) wp_unslash( $_GET['post_type'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin screen routing.
+		$post_id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+
+		$is_list = ( 'edit.php' === $pagenow && self::POST_TYPE === $type );
+		$is_edit = false;
+		if ( 'post.php' === $pagenow && $post_id > 0 && self::POST_TYPE === get_post_type( $post_id ) ) {
+			$is_edit = true;
+		}
+
+		if ( ! $is_list && ! $is_edit ) {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$type = isset( $_GET['post_type'] ) ? sanitize_key( (string) wp_unslash( $_GET['post_type'] ) ) : '';
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die(
+				esc_html__( 'You do not have permission to manage form submissions.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Form submissions', 'wiedenroth-technologies-blockforge' ),
+				array( 'response' => 403 )
+			);
+		}
 
-		if ( 'edit.php' === $pagenow && self::POST_TYPE === $type ) {
+		if ( $is_list ) {
 			wp_safe_redirect( self::admin_url() );
 			exit;
-		}
-
-		if ( 'post.php' !== $pagenow ) {
-			return;
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
-		if ( $post_id < 1 || self::POST_TYPE !== get_post_type( $post_id ) ) {
-			return;
 		}
 
 		wp_safe_redirect( self::admin_url( array( 'entry' => $post_id ) ) );

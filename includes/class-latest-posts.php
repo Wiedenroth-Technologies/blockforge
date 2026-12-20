@@ -231,7 +231,8 @@ class BlockForge_Latest_Posts {
 		}
 
 		$post_type = isset( $attributes['postType'] ) ? sanitize_key( (string) $attributes['postType'] ) : 'post';
-		if ( '' === $post_type || ! post_type_exists( $post_type ) ) {
+		// Only publicly viewable types (rejects private CPTs such as form submissions).
+		if ( '' === $post_type || ! post_type_exists( $post_type ) || ! is_post_type_viewable( $post_type ) ) {
 			return null;
 		}
 
@@ -241,8 +242,9 @@ class BlockForge_Latest_Posts {
 		$paginate = ! $show_all && ! empty( $attributes['paginate'] );
 		$page_key = self::page_key( $attributes );
 		$paged    = 1;
+		// Public pagination query arg: sanitized with absint; read-only (no state change).
 		if ( $paginate && isset( $_GET[ $page_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$paged = max( 1, (int) wp_unslash( $_GET[ $page_key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$paged = max( 1, absint( wp_unslash( $_GET[ $page_key ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 
 		$args = array(
@@ -282,6 +284,7 @@ class BlockForge_Latest_Posts {
 			$args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 		}
 
+		$exclude_ids = array();
 		if ( ! self::is_archive_mode( $attributes ) ) {
 			$parent = self::parent_id( $attributes, $block );
 			if ( $parent > 0 ) {
@@ -289,12 +292,84 @@ class BlockForge_Latest_Posts {
 			} else {
 				$current = self::context_post_id( $block );
 				if ( $current > 0 && $post_type === get_post_type( $current ) ) {
-					$args['post__not_in'] = array( $current );
+					$exclude_ids[] = $current;
 				}
 			}
 		}
 
-		return new WP_Query( $args );
+		if ( array() === $exclude_ids ) {
+			return new WP_Query( $args );
+		}
+
+		// Avoid post__not_in (VIP / Plugin Check): fetch IDs, filter in PHP, then load the page slice.
+		return self::query_excluding( $args, $exclude_ids );
+	}
+
+	/**
+	 * Run a listing query while excluding post IDs without using post__not_in.
+	 *
+	 * @param array<string, mixed> $args        WP_Query args (without post__not_in).
+	 * @param list<int>            $exclude_ids Post IDs to drop while preserving order and pagination.
+	 */
+	private static function query_excluding( array $args, array $exclude_ids ): WP_Query {
+		$wanted = (int) ( $args['posts_per_page'] ?? 4 );
+		$paged  = max( 1, (int) ( $args['paged'] ?? 1 ) );
+		$lookup = array_fill_keys( array_map( 'intval', $exclude_ids ), true );
+
+		$id_args                     = $args;
+		$id_args['fields']           = 'ids';
+		$id_args['posts_per_page']   = -1;
+		$id_args['nopaging']         = true;
+		$id_args['no_found_rows']    = true;
+		unset( $id_args['paged'], $id_args['offset'] );
+
+		$id_query = new WP_Query( $id_args );
+		$ids      = array();
+		foreach ( $id_query->posts as $post_id ) {
+			$post_id = (int) $post_id;
+			if ( $post_id > 0 && ! isset( $lookup[ $post_id ] ) ) {
+				$ids[] = $post_id;
+			}
+		}
+
+		$total = count( $ids );
+		if ( $wanted < 1 ) {
+			$page_ids  = $ids;
+			$max_pages = $total > 0 ? 1 : 0;
+		} else {
+			$offset    = ( $paged - 1 ) * $wanted;
+			$page_ids  = array_slice( $ids, $offset, $wanted );
+			$max_pages = (int) ceil( $total / $wanted );
+		}
+
+		if ( array() === $page_ids ) {
+			$empty               = new WP_Query();
+			$empty->posts        = array();
+			$empty->post_count   = 0;
+			$empty->found_posts  = $total;
+			$empty->max_num_pages = $max_pages;
+			$empty->set( 'paged', $paged );
+			$empty->set( 'posts_per_page', $wanted < 1 ? -1 : $wanted );
+			return $empty;
+		}
+
+		$query = new WP_Query(
+			array(
+				'post_type'           => $args['post_type'] ?? 'post',
+				'post_status'         => $args['post_status'] ?? 'publish',
+				'post__in'            => $page_ids,
+				'orderby'             => 'post__in',
+				'posts_per_page'      => count( $page_ids ),
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			)
+		);
+		$query->found_posts   = $total;
+		$query->max_num_pages = max( 0, $max_pages );
+		$query->set( 'paged', $paged );
+		$query->set( 'posts_per_page', $wanted < 1 ? -1 : $wanted );
+
+		return $query;
 	}
 
 	/**

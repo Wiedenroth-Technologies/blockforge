@@ -776,7 +776,7 @@ JS;
 				<span class="wtbf-comment-composer__chevron" aria-hidden="true"></span>
 			</summary>
 			<div class="wtbf-comment-composer__body">
-				<?php echo $block_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block HTML. ?>
+				<?php echo wp_kses( $block_content, BlockForge_Kses::form_allowed_html() ); ?>
 			</div>
 		</details>
 		<?php
@@ -1017,6 +1017,9 @@ JS;
 
 	/**
 	 * Delete or soft-delete the author's own comment within the time window.
+	 *
+	 * Checks are intentionally separate and fail closed: login → valid ID →
+	 * nonce → ownership/capability. No short-circuit that skips the nonce.
 	 */
 	public function handle_delete_own_comment(): void {
 		if ( ! is_user_logged_in() ) {
@@ -1024,10 +1027,20 @@ JS;
 			exit;
 		}
 
-		$comment_id = isset( $_GET['comment_id'] ) ? (int) $_GET['comment_id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$nonce      = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( (string) wp_unslash( $_GET['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce verified below after sanitizing inputs.
+		$comment_id = isset( $_GET['comment_id'] ) ? absint( wp_unslash( $_GET['comment_id'] ) ) : 0;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce verified below after sanitizing inputs.
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ) : '';
 
-		if ( $comment_id < 1 || ! wp_verify_nonce( $nonce, 'wtbf_delete_own_comment_' . $comment_id ) ) {
+		if ( $comment_id < 1 ) {
+			wp_die(
+				esc_html__( 'Security check failed.', 'wiedenroth-technologies-blockforge' ),
+				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		if ( ! wp_verify_nonce( $nonce, 'wtbf_delete_own_comment_' . $comment_id ) ) {
 			wp_die(
 				esc_html__( 'Security check failed.', 'wiedenroth-technologies-blockforge' ),
 				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),

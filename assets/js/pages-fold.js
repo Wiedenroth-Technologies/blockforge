@@ -56,6 +56,9 @@
 		var url = new window.URL(cfg.listBase || window.location.href, window.location.origin);
 		url.searchParams.set('post_type', cfg.postType);
 		url.searchParams.set(folderParam, String(id));
+		if (cfg.folderNonce) {
+			url.searchParams.set('_wpnonce', String(cfg.folderNonce));
+		}
 		// Drop paging when entering a folder.
 		url.searchParams.delete('paged');
 		return url.toString();

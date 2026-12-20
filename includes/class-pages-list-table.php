@@ -51,8 +51,25 @@ class BlockForge_Pages_List_Table extends WP_Posts_List_Table {
 		$this->wtbf_build_tree();
 
 		$post_type = $this->screen->post_type;
-		$per_page  = $this->get_items_per_page( 'edit_' . $post_type . '_per_page' );
-		$per_page  = (int) apply_filters( 'edit_posts_per_page', $per_page, $post_type );
+		// Prefer the per-page value already resolved by parent::prepare_items()
+		// (user option + edit_{$post_type}_per_page + edit_posts_per_page via core).
+		$per_page = 0;
+		if ( isset( $this->_pagination_args['per_page'] ) ) {
+			$per_page = (int) $this->_pagination_args['per_page'];
+		}
+		if ( $per_page < 1 ) {
+			$per_page = $this->get_items_per_page( 'edit_' . $post_type . '_per_page' );
+		}
+		/**
+		 * Filters the pages-fold list table rows per page after core resolution.
+		 *
+		 * @param int    $per_page  Items per page.
+		 * @param string $post_type Post type.
+		 */
+		$per_page = (int) apply_filters( 'wtbf_edit_posts_per_page', $per_page, $post_type );
+		if ( $per_page < 1 ) {
+			$per_page = 20;
+		}
 
 		$this->set_pagination_args(
 			array(

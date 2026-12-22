@@ -32,6 +32,7 @@ class BlockForge_Form_Submissions {
 		add_action( self::CRON_HOOK, array( self::class, 'purge_expired' ) );
 		add_action( 'admin_init', array( self::class, 'redirect_core_screens' ) );
 		add_action( 'admin_post_blockforge_delete_form_entry', array( self::class, 'handle_delete' ) );
+		add_action( 'admin_post_blockforge_export_form_entries', array( self::class, 'handle_export' ) );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( self::class, 'columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( self::class, 'column_content' ), 10, 2 );
 		add_filter( 'bulk_actions-edit-' . self::POST_TYPE, array( self::class, 'bulk_actions' ) );
@@ -504,5 +505,529 @@ class BlockForge_Form_Submissions {
 
 		$formatted = mysql2date( $format, $mysql, true );
 		return is_string( $formatted ) ? $formatted : '';
+	}
+
+	/**
+	 * Distinct forms present in the inbox (optionally excluding IDs).
+	 *
+	 * @param list<string> $exclude Form IDs to skip.
+	 * @return list<array{id:string,label:string,count:int}>
+	 */
+	public static function list_forms( array $exclude = array() ): array {
+		$exclude = array_values( array_filter( array_map( 'sanitize_key', $exclude ) ) );
+		$ids     = self::query_entry_ids( '', '', '', $exclude );
+		$forms   = array();
+
+		foreach ( $ids as $entry_id ) {
+			$form_id = sanitize_key( (string) get_post_meta( $entry_id, '_wtbf_form_id', true ) );
+			if ( '' === $form_id ) {
+				$form_id = '_unknown';
+			}
+			if ( ! isset( $forms[ $form_id ] ) ) {
+				$subject = trim( (string) get_post_meta( $entry_id, '_wtbf_form_subject', true ) );
+				$forms[ $form_id ] = array(
+					'id'    => $form_id,
+					'label' => '' !== $subject ? $subject : ( '_unknown' === $form_id ? __( 'Unknown form', 'wiedenroth-technologies-blockforge' ) : $form_id ),
+					'count' => 0,
+				);
+			}
+			++$forms[ $form_id ]['count'];
+		}
+
+		$out = array_values( $forms );
+		usort(
+			$out,
+			static function ( array $a, array $b ): int {
+				return strcasecmp( (string) $a['label'], (string) $b['label'] );
+			}
+		);
+
+		return $out;
+	}
+
+	/**
+	 * Field catalog for a form, derived from stored submissions.
+	 *
+	 * @return list<array{id:string,label:string,type:string,values:list<string>}>
+	 */
+	public static function list_form_fields( string $form_id ): array {
+		$form_id = sanitize_key( $form_id );
+		if ( '' === $form_id ) {
+			return array();
+		}
+
+		$fields = array();
+		foreach ( self::query_entry_ids( $form_id ) as $entry_id ) {
+			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+			if ( ! is_array( $rows ) ) {
+				continue;
+			}
+			foreach ( $rows as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$id   = sanitize_key( (string) ( $row['id'] ?? '' ) );
+				$type = sanitize_key( (string) ( $row['type'] ?? 'text' ) );
+				if ( '' === $id || 'heading' === $type ) {
+					continue;
+				}
+				$label = trim( wp_strip_all_tags( (string) ( $row['label'] ?? $id ) ) );
+				$value = trim( (string) ( $row['value'] ?? '' ) );
+				if ( ! isset( $fields[ $id ] ) ) {
+					$fields[ $id ] = array(
+						'id'     => $id,
+						'label'  => '' !== $label ? $label : $id,
+						'type'   => $type,
+						'values' => array(),
+					);
+				}
+				if ( '' !== $label && $fields[ $id ]['label'] === $id ) {
+					$fields[ $id ]['label'] = $label;
+				}
+				if ( self::is_choice_field_type( $type ) && '' !== $value ) {
+					foreach ( self::split_field_values( $value ) as $part ) {
+						$fields[ $id ]['values'][ $part ] = $part;
+					}
+				}
+			}
+		}
+
+		$out = array();
+		foreach ( $fields as $field ) {
+			$values = array_values( $field['values'] );
+			natcasesort( $values );
+			$field['values'] = array_values( $values );
+			$out[]           = $field;
+		}
+
+		usort(
+			$out,
+			static function ( array $a, array $b ): int {
+				return strcasecmp( (string) $a['label'], (string) $b['label'] );
+			}
+		);
+
+		return $out;
+	}
+
+	/**
+	 * Choice-type fields used for evaluation grouping.
+	 */
+	public static function is_choice_field_type( string $type ): bool {
+		return in_array( sanitize_key( $type ), array( 'select', 'radio', 'checkbox' ), true );
+	}
+
+	/**
+	 * Split multi-value field payloads (comma-separated) into option tokens.
+	 *
+	 * @return list<string>
+	 */
+	public static function split_field_values( string $value ): array {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return array();
+		}
+		if ( ! str_contains( $value, ',' ) ) {
+			return array( $value );
+		}
+		$parts = array_map( 'trim', explode( ',', $value ) );
+		return array_values( array_filter( $parts, static fn( string $part ): bool => '' !== $part ) );
+	}
+
+	/**
+	 * Human label for an inbox entry (name → email → title).
+	 */
+	public static function entry_display_name( int $entry_id ): string {
+		if ( $entry_id < 1 ) {
+			return '';
+		}
+		$name = trim( (string) get_post_meta( $entry_id, '_wtbf_form_name', true ) );
+		if ( '' !== $name ) {
+			return $name;
+		}
+		$email = trim( (string) get_post_meta( $entry_id, '_wtbf_form_email', true ) );
+		if ( '' !== $email ) {
+			return $email;
+		}
+		$title = trim( (string) get_the_title( $entry_id ) );
+		return '' !== $title ? $title : sprintf(
+			/* translators: %d: entry ID */
+			__( 'Entry #%d', 'wiedenroth-technologies-blockforge' ),
+			$entry_id
+		);
+	}
+
+	/**
+	 * Whether a stored field row matches a filter value.
+	 *
+	 * @param array<string, mixed> $row Field row.
+	 */
+	public static function entry_field_matches( array $row, string $field_id, string $field_value ): bool {
+		$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
+		if ( $id !== $field_id ) {
+			return false;
+		}
+		$raw = trim( (string) ( $row['value'] ?? '' ) );
+		if ( $raw === $field_value ) {
+			return true;
+		}
+		return in_array( $field_value, self::split_field_values( $raw ), true );
+	}
+
+	/**
+	 * Entry IDs for a form / field filter (newest first).
+	 *
+	 * @param list<string> $exclude Form IDs to exclude when $form_id is empty.
+	 * @return list<int>
+	 */
+	public static function query_entry_ids( string $form_id = '', string $field_id = '', string $field_value = '', array $exclude = array() ): array {
+		$form_id     = sanitize_key( $form_id );
+		$field_id    = sanitize_key( $field_id );
+		$field_value = (string) $field_value;
+		$exclude     = array_values( array_filter( array_map( 'sanitize_key', $exclude ) ) );
+
+		$query_args = array(
+			'post_type'              => self::POST_TYPE,
+			'post_status'            => 'publish',
+			'posts_per_page'         => -1,
+			'fields'                 => 'ids',
+			'orderby'                => 'date',
+			'order'                  => 'DESC',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => true,
+			'update_post_term_cache' => false,
+		);
+
+		$meta_query = array();
+		if ( '' !== $form_id ) {
+			$meta_query[] = array(
+				'key'   => '_wtbf_form_id',
+				'value' => $form_id,
+			);
+		} elseif ( array() !== $exclude ) {
+			foreach ( $exclude as $exclude_id ) {
+				$meta_query[] = array(
+					'key'     => '_wtbf_form_id',
+					'value'   => $exclude_id,
+					'compare' => '!=',
+				);
+			}
+		}
+		if ( array() !== $meta_query ) {
+			if ( count( $meta_query ) > 1 ) {
+				$meta_query['relation'] = 'AND';
+			}
+			$query_args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		}
+
+		$query = new WP_Query( $query_args );
+		$ids   = is_array( $query->posts ) ? array_map( 'intval', $query->posts ) : array();
+
+		if ( '' === $field_id || '' === $field_value ) {
+			return $ids;
+		}
+
+		$matched = array();
+		foreach ( $ids as $entry_id ) {
+			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+			if ( ! is_array( $rows ) ) {
+				continue;
+			}
+			foreach ( $rows as $row ) {
+				if ( is_array( $row ) && self::entry_field_matches( $row, $field_id, $field_value ) ) {
+					$matched[] = $entry_id;
+					break;
+				}
+			}
+		}
+
+		return $matched;
+	}
+
+	/**
+	 * Evaluation summary for choice fields of one form.
+	 *
+	 * @return array{total:int,fields:list<array{id:string,label:string,type:string,options:list<array{value:string,label:string,count:int,percent:float,names:list<string>}>}>}
+	 */
+	public static function evaluation_for_form( string $form_id ): array {
+		$form_id = sanitize_key( $form_id );
+		$empty   = array(
+			'total'  => 0,
+			'fields' => array(),
+		);
+		if ( '' === $form_id ) {
+			return $empty;
+		}
+
+		$entry_ids = self::query_entry_ids( $form_id );
+		$total     = count( $entry_ids );
+		if ( 0 === $total ) {
+			return $empty;
+		}
+
+		/** @var array<string, array{id:string,label:string,type:string,options:array<string, array{value:string,label:string,count:int,names:list<string>}>}> $fields */
+		$fields = array();
+
+		foreach ( $entry_ids as $entry_id ) {
+			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+			if ( ! is_array( $rows ) ) {
+				continue;
+			}
+			$display = self::entry_display_name( $entry_id );
+			foreach ( $rows as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$type = sanitize_key( (string) ( $row['type'] ?? '' ) );
+				if ( ! self::is_choice_field_type( $type ) ) {
+					continue;
+				}
+				$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
+				if ( '' === $id ) {
+					continue;
+				}
+				$label = trim( wp_strip_all_tags( (string) ( $row['label'] ?? $id ) ) );
+				if ( ! isset( $fields[ $id ] ) ) {
+					$fields[ $id ] = array(
+						'id'      => $id,
+						'label'   => '' !== $label ? $label : $id,
+						'type'    => $type,
+						'options' => array(),
+					);
+				}
+				$raw = trim( (string) ( $row['value'] ?? '' ) );
+				if ( '' === $raw ) {
+					continue;
+				}
+				foreach ( self::split_field_values( $raw ) as $option_value ) {
+					if ( ! isset( $fields[ $id ]['options'][ $option_value ] ) ) {
+						$fields[ $id ]['options'][ $option_value ] = array(
+							'value' => $option_value,
+							'label' => $option_value,
+							'count' => 0,
+							'names' => array(),
+						);
+					}
+					++$fields[ $id ]['options'][ $option_value ]['count'];
+					if ( '' !== $display && ! in_array( $display, $fields[ $id ]['options'][ $option_value ]['names'], true ) ) {
+						$fields[ $id ]['options'][ $option_value ]['names'][] = $display;
+					}
+				}
+			}
+		}
+
+		$out_fields = array();
+		foreach ( $fields as $field ) {
+			$options = array_values( $field['options'] );
+			usort(
+				$options,
+				static function ( array $a, array $b ): int {
+					if ( $a['count'] === $b['count'] ) {
+						return strcasecmp( (string) $a['label'], (string) $b['label'] );
+					}
+					return $b['count'] <=> $a['count'];
+				}
+			);
+			$mapped = array();
+			foreach ( $options as $option ) {
+				$mapped[] = array(
+					'value'   => (string) $option['value'],
+					'label'   => (string) $option['label'],
+					'count'   => (int) $option['count'],
+					'percent' => $total > 0 ? round( ( (int) $option['count'] / $total ) * 100, 1 ) : 0.0,
+					'names'   => array_values( $option['names'] ),
+				);
+			}
+			if ( array() === $mapped ) {
+				continue;
+			}
+			$out_fields[] = array(
+				'id'      => (string) $field['id'],
+				'label'   => (string) $field['label'],
+				'type'    => (string) $field['type'],
+				'options' => $mapped,
+			);
+		}
+
+		return array(
+			'total'  => $total,
+			'fields' => $out_fields,
+		);
+	}
+
+	/**
+	 * CSV export of filtered form submissions.
+	 */
+	public static function handle_export(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission.', 'wiedenroth-technologies-blockforge' ) );
+		}
+
+		check_admin_referer( 'blockforge_export_form_entries' );
+
+		$form_id     = isset( $_REQUEST['form'] ) ? sanitize_key( (string) wp_unslash( $_REQUEST['form'] ) ) : '';
+		$field_id    = isset( $_REQUEST['field'] ) ? sanitize_key( (string) wp_unslash( $_REQUEST['field'] ) ) : '';
+		$field_value = isset( $_REQUEST['value'] ) ? sanitize_text_field( (string) wp_unslash( $_REQUEST['value'] ) ) : '';
+		$tab         = isset( $_REQUEST['tab'] ) ? sanitize_key( (string) wp_unslash( $_REQUEST['tab'] ) ) : 'forms';
+		$exclude     = array();
+
+		/**
+		 * Exclude form IDs from the generic forms inbox export.
+		 *
+		 * @param list<string> $exclude Form IDs.
+		 * @param string       $tab     Active tab.
+		 */
+		if ( 'forms' === $tab && '' === $form_id ) {
+			$filtered = apply_filters( 'blockforge_form_inbox_exclude_form_ids', $exclude, $tab );
+			if ( is_array( $filtered ) ) {
+				$exclude = array_values( array_filter( array_map( 'sanitize_key', $filtered ) ) );
+			}
+		}
+
+		$entry_ids = self::query_entry_ids( $form_id, $field_id, $field_value, $exclude );
+		$columns   = array(
+			'entry_id' => __( 'Entry ID', 'wiedenroth-technologies-blockforge' ),
+			'submitted'=> __( 'Submitted', 'wiedenroth-technologies-blockforge' ),
+			'form_id'  => __( 'Form ID', 'wiedenroth-technologies-blockforge' ),
+			'subject'  => __( 'Subject', 'wiedenroth-technologies-blockforge' ),
+			'email'    => __( 'Email', 'wiedenroth-technologies-blockforge' ),
+			'name'     => __( 'Name', 'wiedenroth-technologies-blockforge' ),
+		);
+		$field_cols = array();
+
+		foreach ( $entry_ids as $entry_id ) {
+			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+			if ( ! is_array( $rows ) ) {
+				continue;
+			}
+			foreach ( $rows as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$id   = sanitize_key( (string) ( $row['id'] ?? '' ) );
+				$type = sanitize_key( (string) ( $row['type'] ?? 'text' ) );
+				if ( '' === $id || 'heading' === $type || isset( $field_cols[ $id ] ) ) {
+					continue;
+				}
+				$label = trim( wp_strip_all_tags( (string) ( $row['label'] ?? $id ) ) );
+				$field_cols[ $id ] = '' !== $label ? $label : $id;
+			}
+		}
+
+		foreach ( $field_cols as $id => $label ) {
+			$columns[ 'field_' . $id ] = $label;
+		}
+
+		$filename = 'blockforge-form-entries';
+		if ( '' !== $form_id ) {
+			$filename .= '-' . $form_id;
+		}
+		$filename .= '-' . gmdate( 'Ymd-His' ) . '.csv';
+
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming download to php://output.
+		$out = fopen( 'php://output', 'w' );
+		if ( false === $out ) {
+			wp_die( esc_html__( 'The export could not be started.', 'wiedenroth-technologies-blockforge' ) );
+		}
+
+		// UTF-8 BOM for Excel.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- binary BOM streamed to php://output for CSV download.
+		fwrite( $out, "\xEF\xBB\xBF" );
+		self::csv_put_row( $out, array_values( $columns ) );
+
+		foreach ( $entry_ids as $entry_id ) {
+			$post = get_post( $entry_id );
+			if ( ! $post instanceof WP_Post ) {
+				continue;
+			}
+			$values = array_fill_keys( array_keys( $columns ), '' );
+			$values['entry_id']  = (string) $entry_id;
+			$values['submitted'] = self::format_datetime( (string) $post->post_date );
+			$values['form_id']   = (string) get_post_meta( $entry_id, '_wtbf_form_id', true );
+			$values['subject']   = (string) get_post_meta( $entry_id, '_wtbf_form_subject', true );
+			$values['email']     = (string) get_post_meta( $entry_id, '_wtbf_form_email', true );
+			$values['name']      = (string) get_post_meta( $entry_id, '_wtbf_form_name', true );
+
+			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+			if ( is_array( $rows ) ) {
+				foreach ( $rows as $row ) {
+					if ( ! is_array( $row ) ) {
+						continue;
+					}
+					$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
+					if ( '' === $id || ! isset( $field_cols[ $id ] ) ) {
+						continue;
+					}
+					$values[ 'field_' . $id ] = (string) ( $row['value'] ?? '' );
+				}
+			}
+
+			$line = array();
+			foreach ( array_keys( $columns ) as $key ) {
+				$line[] = self::csv_neutralize( (string) ( $values[ $key ] ?? '' ) );
+			}
+			self::csv_put_row( $out, $line );
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		fclose( $out );
+		exit;
+	}
+
+	/**
+	 * Write one CSV row with semicolon delimiter and RFC-4180 escaping.
+	 *
+	 * @param resource             $handle Output handle.
+	 * @param list<string>         $fields Row values.
+	 */
+	private static function csv_put_row( $handle, array $fields ): void {
+		$escaped = array();
+		foreach ( $fields as $field ) {
+			$field     = (string) $field;
+			$needs_q   = str_contains( $field, ';' ) || str_contains( $field, '"' ) || str_contains( $field, "\n" ) || str_contains( $field, "\r" );
+			$field     = str_replace( '"', '""', $field );
+			$escaped[] = $needs_q ? '"' . $field . '"' : $field;
+		}
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CSV download stream to php://output.
+		fwrite( $handle, implode( ';', $escaped ) . "\r\n" );
+	}
+
+	/**
+	 * Neutralize CSV formula injection for spreadsheet apps.
+	 */
+	private static function csv_neutralize( string $value ): string {
+		if ( '' === $value ) {
+			return $value;
+		}
+		$first = $value[0];
+		if ( in_array( $first, array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+			return "'" . $value;
+		}
+		return $value;
+	}
+
+	/**
+	 * Admin URL for CSV export with current filters.
+	 *
+	 * @param array<string, scalar> $args Query args (form, field, value, tab).
+	 */
+	public static function export_url( array $args = array() ): string {
+		$args = array_merge(
+			array(
+				'action' => 'blockforge_export_form_entries',
+				'tab'    => 'forms',
+			),
+			$args
+		);
+
+		return wp_nonce_url(
+			add_query_arg( $args, admin_url( 'admin-post.php' ) ),
+			'blockforge_export_form_entries'
+		);
 	}
 }

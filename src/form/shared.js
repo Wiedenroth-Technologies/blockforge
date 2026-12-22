@@ -73,7 +73,7 @@ export function controllerOptionsFor( siblings, showWhenField ) {
 	if ( ! controller ) {
 		return [];
 	}
-	if ( controller.type === 'select' ) {
+	if ( controller.type === 'select' || controller.type === 'radio' ) {
 		return optionLines( controller.options );
 	}
 	if ( controller.type === 'checkbox' ) {

@@ -278,6 +278,9 @@ class BlockForge_Form {
 		if ( 'checkbox' === $type ) {
 			$classes .= ' wtbf-form-field--checkbox';
 		}
+		if ( 'radio' === $type ) {
+			$classes .= ' wtbf-form-field--radio';
+		}
 		if ( $conditional ) {
 			$classes .= ' wtbf-form-field--conditional';
 		}
@@ -319,6 +322,35 @@ class BlockForge_Form {
 						<?php endif; ?>
 					</span>
 				</label>
+			<?php elseif ( 'radio' === $type ) : ?>
+				<fieldset class="wtbf-form-field__radios"<?php echo $desc; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<legend class="wtbf-form-field__label">
+						<?php echo esc_html( '' !== $label ? $label : $field_id ); ?>
+						<?php if ( $required ) : ?>
+							<span class="wtbf-form-field__req" aria-hidden="true">*</span>
+						<?php endif; ?>
+					</legend>
+					<?php
+					$radio_index = 0;
+					foreach ( self::select_options( (string) ( $attributes['options'] ?? '' ) ) as $option ) {
+						$option_id   = $input_id . '-' . $radio_index;
+						$radio_req   = ( 0 === $radio_index ) ? $req : '';
+						$radio_aria  = ( 0 === $radio_index ) ? $aria : '';
+						$radio_need  = ( 0 === $radio_index ) ? $need : '';
+						printf(
+							'<label class="wtbf-form-field__radio" for="%1$s"><input id="%1$s" name="%2$s" type="radio" value="%3$s"%4$s%5$s%6$s><span>%7$s</span></label>',
+							esc_attr( $option_id ),
+							esc_attr( $field_id ),
+							esc_attr( $option['value'] ),
+							$radio_req, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$radio_aria, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$radio_need, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							esc_html( $option['label'] )
+						);
+						++$radio_index;
+					}
+					?>
+				</fieldset>
 			<?php else : ?>
 				<label class="wtbf-form-field__label" for="<?php echo esc_attr( $input_id ); ?>">
 					<?php echo esc_html( '' !== $label ? $label : $field_id ); ?>
@@ -703,7 +735,7 @@ class BlockForge_Form {
 				return self::error( 'wtbf_form_number', __( 'Please enter a number.', 'wiedenroth-technologies-blockforge' ), 400 );
 			}
 
-			if ( 'select' === $type ) {
+			if ( 'select' === $type || 'radio' === $type ) {
 				$allowed = array();
 				foreach ( self::select_options( (string) ( $field['options'] ?? '' ) ) as $option ) {
 					$allowed[] = $option['value'];
@@ -802,7 +834,7 @@ class BlockForge_Form {
 				$value = $clean[ $id ] ?? '';
 				if ( 'checkbox' === $type ) {
 					$value = '' !== $value ? __( 'Yes', 'wiedenroth-technologies-blockforge' ) : __( 'No', 'wiedenroth-technologies-blockforge' );
-				} elseif ( 'select' === $type && '' !== $value ) {
+				} elseif ( ( 'select' === $type || 'radio' === $type ) && '' !== $value ) {
 					foreach ( self::select_options( (string) ( $field['options'] ?? '' ) ) as $option ) {
 						if ( $option['value'] === $value ) {
 							$value = $option['label'];
@@ -1138,7 +1170,7 @@ class BlockForge_Form {
 	 */
 	private static function field_type( array $attributes ): string {
 		$type    = isset( $attributes['type'] ) ? sanitize_key( (string) $attributes['type'] ) : 'text';
-		$allowed = array( 'text', 'email', 'tel', 'url', 'number', 'textarea', 'select', 'checkbox', 'heading' );
+		$allowed = array( 'text', 'email', 'tel', 'url', 'number', 'textarea', 'select', 'radio', 'checkbox', 'heading' );
 		return in_array( $type, $allowed, true ) ? $type : 'text';
 	}
 

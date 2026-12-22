@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T14:18:30+00:00\n"
-"Project-Id-Version: Wiedenroth Technologies BlockForge 1.16.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/workspace\n"
+"POT-Creation-Date: 2026-12-22T11:21:30+00:00\n"
+"Project-Id-Version: Wiedenroth Technologies BlockForge 1.16.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blockforge\n"
 "X-Domain: wiedenroth-technologies-blockforge\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -39,41 +39,55 @@ msgstr ""
 msgid "https://wiedenroth.tech"
 msgstr ""
 
+#: blockforge.php:61
+msgid "BlockForge requires PHP 8.1+ and WordPress 6.5+. The plugin cannot run on this site."
+msgstr ""
+
+#: blockforge.php:109
+msgid "BlockForge requires PHP 8.1+ and WordPress 6.5+."
+msgstr ""
+
+#: blockforge.php:113
+msgid "Plugin activation failed"
+msgstr ""
+
 #: includes/admin/class-blockforge-admin.php:60
 msgid "Blocks"
 msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:64
-#: includes/admin/views/tabs/core.php:30
+#: includes/admin/views/tabs/core.php:34
 msgid "WordPress blocks"
 msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:67
-#: includes/admin/views/tabs/content.php:99
+#: includes/admin/views/tabs/content.php:103
 #: src/latest-posts/edit.js:217
 msgid "Content"
 msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:68
-#: includes/admin/views/tabs/comments.php:40
-#: includes/admin/views/tabs/comments.php:59
-#: includes/class-comments.php:786
-#: includes/class-comments.php:883
-#: includes/class-comments.php:893
-#: includes/class-comments.php:901
-#: includes/class-comments.php:1091
-#: includes/class-comments.php:1100
+#: includes/admin/views/tabs/comments.php:44
+#: includes/admin/views/tabs/comments.php:63
+#: includes/class-comments.php:728
+#: includes/class-comments.php:825
+#: includes/class-comments.php:835
+#: includes/class-comments.php:843
+#: includes/class-comments.php:1038
+#: includes/class-comments.php:1046
+#: includes/class-comments.php:1055
 #: src/link-cards/icons.js:24
 msgid "Comments"
 msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:69
-#: includes/admin/views/tabs/images.php:29
+#: includes/admin/views/tabs/images.php:33
 msgid "Images"
 msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:70
-#: includes/class-form-submissions.php:434
+#: includes/class-form-submissions.php:455
+#: includes/class-form-submissions.php:893
 #: src/form-field/edit.js:18
 #: src/link-cards/icons.js:18
 #: src/team-member/edit.js:205
@@ -82,8 +96,8 @@ msgstr ""
 
 #: includes/admin/class-blockforge-admin.php:71
 #: includes/admin/class-blockforge-admin.php:92
-#: includes/admin/views/tabs/forms.php:25
-#: includes/class-form-submissions.php:159
+#: includes/admin/views/tabs/forms.php:29
+#: includes/class-form-submissions.php:160
 msgid "Forms"
 msgstr ""
 
@@ -99,581 +113,670 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin/views/page.php:43
+#: includes/admin/views/page.php:47
 msgid "Ready-made blocks for notices, banners, contacts, forms, downloads, and statistics."
 msgstr ""
 
-#: includes/admin/views/page.php:52
+#: includes/admin/views/page.php:56
 msgid "BlockForge sections"
 msgstr ""
 
-#: includes/admin/views/page.php:67
+#: includes/admin/views/page.php:71
 msgid "Changes saved."
 msgstr ""
 
-#: includes/admin/views/page.php:81
+#: includes/admin/views/page.php:88
 msgid "Section not found."
 msgstr ""
 
-#: includes/admin/views/tabs/blocks.php:30
+#: includes/admin/views/tabs/blocks.php:34
 msgid "Available blocks"
 msgstr ""
 
-#: includes/admin/views/tabs/blocks.php:31
+#: includes/admin/views/tabs/blocks.php:35
 msgid "When editing a page, you can find them under “BlockForge.” All standard WordPress blocks remain available."
 msgstr ""
 
-#: includes/admin/views/tabs/blocks.php:49
+#: includes/admin/views/tabs/blocks.php:53
 msgid "Use block"
 msgstr ""
 
-#: includes/admin/views/tabs/blocks.php:64
-#: includes/admin/views/tabs/core.php:82
+#: includes/admin/views/tabs/blocks.php:68
+#: includes/admin/views/tabs/core.php:86
 msgid "Save blocks"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:41
+#: includes/admin/views/tabs/comments.php:45
 msgid "Master toggle for discussions below posts. Pages remain comment-free."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:42
+#: includes/admin/views/tabs/comments.php:46
 msgid "Recommended: logged-in members only. Pair with your membership or login plugin if accounts are required."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:49
-#: includes/admin/views/tabs/comments.php:222
-#: includes/admin/views/tabs/images.php:39
-#: includes/admin/views/tabs/mail.php:52
+#: includes/admin/views/tabs/comments.php:53
+#: includes/admin/views/tabs/comments.php:226
+#: includes/admin/views/tabs/images.php:43
+#: includes/admin/views/tabs/mail.php:56
 msgid "Setting"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:50
-#: includes/admin/views/tabs/comments.php:151
-#: includes/admin/views/tabs/comments.php:223
-#: includes/admin/views/tabs/content.php:54
-#: includes/admin/views/tabs/core.php:40
-#: includes/admin/views/tabs/images.php:40
+#: includes/admin/views/tabs/comments.php:54
+#: includes/admin/views/tabs/comments.php:155
+#: includes/admin/views/tabs/comments.php:227
+#: includes/admin/views/tabs/content.php:58
+#: includes/admin/views/tabs/core.php:44
+#: includes/admin/views/tabs/images.php:44
 msgid "Status"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:52
-#: includes/admin/views/tabs/comments.php:225
-#: includes/admin/views/tabs/images.php:42
+#: includes/admin/views/tabs/comments.php:56
+#: includes/admin/views/tabs/comments.php:229
+#: includes/admin/views/tabs/images.php:46
 msgid "Control"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:60
+#: includes/admin/views/tabs/comments.php:64
 msgid "Off: comments and forms do not appear below any posts."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:66
-#: includes/admin/views/tabs/comments.php:93
-#: includes/admin/views/tabs/comments.php:187
-#: includes/admin/views/tabs/comments.php:239
-#: includes/admin/views/tabs/comments.php:266
-#: includes/admin/views/tabs/content.php:72
-#: includes/admin/views/tabs/images.php:56
-#: includes/admin/views/tabs/images.php:83
+#: includes/admin/views/tabs/comments.php:70
+#: includes/admin/views/tabs/comments.php:97
+#: includes/admin/views/tabs/comments.php:191
+#: includes/admin/views/tabs/comments.php:243
+#: includes/admin/views/tabs/comments.php:270
+#: includes/admin/views/tabs/content.php:76
+#: includes/admin/views/tabs/images.php:60
+#: includes/admin/views/tabs/images.php:87
 msgid "Active"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:66
-#: includes/admin/views/tabs/comments.php:93
-#: includes/admin/views/tabs/comments.php:187
-#: includes/admin/views/tabs/comments.php:239
-#: includes/admin/views/tabs/comments.php:266
-#: includes/admin/views/tabs/comments.php:332
-#: includes/admin/views/tabs/content.php:72
-#: includes/admin/views/tabs/images.php:56
-#: includes/admin/views/tabs/images.php:83
+#: includes/admin/views/tabs/comments.php:70
+#: includes/admin/views/tabs/comments.php:97
+#: includes/admin/views/tabs/comments.php:191
+#: includes/admin/views/tabs/comments.php:243
+#: includes/admin/views/tabs/comments.php:270
+#: includes/admin/views/tabs/comments.php:336
+#: includes/admin/views/tabs/content.php:76
+#: includes/admin/views/tabs/images.php:60
+#: includes/admin/views/tabs/images.php:87
 msgid "Off"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:77
+#: includes/admin/views/tabs/comments.php:81
 msgid "Allow comments on the website"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:86
+#: includes/admin/views/tabs/comments.php:90
 msgid "Members only"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:87
+#: includes/admin/views/tabs/comments.php:91
 msgid "This applies regardless of what guests may see below the post."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:104
+#: includes/admin/views/tabs/comments.php:108
 msgid "Only logged-in users can comment"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:117
+#: includes/admin/views/tabs/comments.php:121
 msgid "Guest visibility"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:118
+#: includes/admin/views/tabs/comments.php:122
 msgid "Controls what logged-out visitors see below the post."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:142
+#: includes/admin/views/tabs/comments.php:146
 msgid "Content types"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:143
-msgid "Specifies where comments are available. Saving enables comments on existing posts of these types."
+#: includes/admin/views/tabs/comments.php:147
+msgid "Specifies where comments are available for new posts. Existing posts keep their individual comment setting."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:150
-#: src/form-field/edit.js:127
+#: includes/admin/views/tabs/comments.php:154
+#: src/form-field/edit.js:130
 msgid "Type"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:153
-#: includes/admin/views/tabs/content.php:56
-#: includes/admin/views/tabs/core.php:41
+#: includes/admin/views/tabs/comments.php:157
+#: includes/admin/views/tabs/content.php:60
+#: includes/admin/views/tabs/core.php:45
 msgid "Enable"
 msgstr ""
 
 #. translators: %s: post type slug
-#: includes/admin/views/tabs/comments.php:174
+#: includes/admin/views/tabs/comments.php:178
 #, php-format
 msgid "Post type: %s"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:214
+#: includes/admin/views/tabs/comments.php:218
 msgid "Behavior"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:215
+#: includes/admin/views/tabs/comments.php:219
 msgid "Moderation, replies, and automatic closing."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:232
+#: includes/admin/views/tabs/comments.php:236
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:233
-#: includes/admin/views/tabs/comments.php:250
+#: includes/admin/views/tabs/comments.php:237
+#: includes/admin/views/tabs/comments.php:254
 msgid "Allow nested replies"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:259
+#: includes/admin/views/tabs/comments.php:263
 msgid "Approval"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:260
+#: includes/admin/views/tabs/comments.php:264
 msgid "Every comment requires editorial approval."
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:277
+#: includes/admin/views/tabs/comments.php:281
 msgid "Review new comments before publishing"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:286
+#: includes/admin/views/tabs/comments.php:290
 msgid "Close automatically"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:287
+#: includes/admin/views/tabs/comments.php:291
 msgid "Days after publication. 0 = never close."
 msgstr ""
 
 #. translators: %d: days
-#: includes/admin/views/tabs/comments.php:296
+#: includes/admin/views/tabs/comments.php:300
 #, php-format
 msgid "%d days"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:299
+#: includes/admin/views/tabs/comments.php:303
 msgid "Never"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:319
+#: includes/admin/views/tabs/comments.php:323
 msgid "Delete your comment"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:320
+#: includes/admin/views/tabs/comments.php:324
 msgid "Minutes for authors. 0 = off."
 msgstr ""
 
 #. translators: %d: minutes
-#: includes/admin/views/tabs/comments.php:329
+#: includes/admin/views/tabs/comments.php:333
 #, php-format
 msgid "%d minutes"
 msgstr ""
 
-#: includes/admin/views/tabs/comments.php:358
+#: includes/admin/views/tabs/comments.php:362
 msgid "Save comment settings"
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:53
+#: includes/admin/views/tabs/content.php:57
 #: src/team-member/edit.js:262
 msgid "Function"
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:100
+#: includes/admin/views/tabs/content.php:104
 msgid "These features apply across the entire website, not just to BlockForge blocks. They make text, files, and tables clearer for editors and visitors."
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:101
+#: includes/admin/views/tabs/content.php:105
 msgid "The theme controls appearance. These settings cover required information, machine-readable data, and accessible tables."
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:109
+#: includes/admin/views/tabs/content.php:113
 msgid "Editorial team"
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:110
+#: includes/admin/views/tabs/content.php:114
 msgid "Enhancements to the WordPress interface without replacing its lists with custom tables."
 msgstr ""
 
-#: includes/admin/views/tabs/content.php:117
+#: includes/admin/views/tabs/content.php:121
 msgid "Save content settings"
 msgstr ""
 
-#: includes/admin/views/tabs/core.php:31
+#: includes/admin/views/tabs/core.php:35
 msgid "Choose which included blocks appear when editing a page, including theme blocks and embeds such as YouTube. Without a custom design in theme.json, blocks are off by default. Hidden blocks remain on existing pages."
 msgstr ""
 
-#: includes/admin/views/tabs/core.php:39
+#: includes/admin/views/tabs/core.php:43
 msgid "Block"
 msgstr ""
 
-#: includes/admin/views/tabs/core.php:60
+#: includes/admin/views/tabs/core.php:64
 msgid "Visible"
 msgstr ""
 
-#: includes/admin/views/tabs/core.php:60
+#: includes/admin/views/tabs/core.php:64
 msgid "Hidden"
 msgstr ""
 
-#: includes/admin/views/tabs/core.php:70
+#: includes/admin/views/tabs/core.php:74
 msgid "Show in editor"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:26
+#: includes/admin/views/tabs/forms.php:30
 msgid "Submissions from form blocks on the website. Notifications are still sent by email. Saved submissions are automatically deleted after one year unless marked as permanent."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:52
+#: includes/admin/views/tabs/forms.php:67
 msgid "Submission deleted."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:58
+#: includes/admin/views/tabs/forms.php:73
 msgid "This submission no longer exists."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:63
+#: includes/admin/views/tabs/forms.php:78
 msgid "This submission does not belong to this section."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:66
+#: includes/admin/views/tabs/forms.php:81
 msgid "This submission is displayed in a separate section."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:90
-#: includes/admin/views/tabs/forms.php:315
-#: includes/class-form-submissions.php:158
-#: includes/class-form-submissions.php:349
+#: includes/admin/views/tabs/forms.php:105
+#: includes/admin/views/tabs/forms.php:498
+#: includes/class-form-submissions.php:159
+#: includes/class-form-submissions.php:370
 msgid "Form submission"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:104
+#: includes/admin/views/tabs/forms.php:119
 msgid "Information"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:105
-#: includes/admin/views/tabs/forms.php:221
-#: includes/admin/views/tabs/mail.php:53
+#: includes/admin/views/tabs/forms.php:120
+#: includes/admin/views/tabs/forms.php:236
+#: includes/admin/views/tabs/forms.php:436
+#: includes/admin/views/tabs/forms.php:446
+#: includes/admin/views/tabs/mail.php:57
 msgid "Value"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:106
-#: includes/admin/views/tabs/forms.php:305
+#: includes/admin/views/tabs/forms.php:121
+#: includes/admin/views/tabs/forms.php:485
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:112
+#: includes/admin/views/tabs/forms.php:127
+#: includes/class-form-submissions.php:891
 msgid "Form ID"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:117
+#: includes/admin/views/tabs/forms.php:132
 msgid "Back to list"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:118
-#: includes/class-comments.php:1015
+#: includes/admin/views/tabs/forms.php:133
+#: includes/class-comments.php:957
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:124
+#: includes/admin/views/tabs/forms.php:139
+#: includes/class-form-submissions.php:892
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:131
+#: includes/admin/views/tabs/forms.php:146
 #: src/form/edit.js:97
 msgid "Recipient"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:138
+#: includes/admin/views/tabs/forms.php:153
 msgid "Page"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:150
+#: includes/admin/views/tabs/forms.php:165
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:151
+#: includes/admin/views/tabs/forms.php:166
 msgid "View"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:158
+#: includes/admin/views/tabs/forms.php:173
 msgid "Email sent"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:161
-#: includes/admin/views/tabs/forms.php:343
-#: includes/class-form-submissions.php:374
-#: includes/class-form-submissions.php:458
-#: includes/class-form.php:783
+#: includes/admin/views/tabs/forms.php:176
+#: includes/admin/views/tabs/forms.php:526
+#: includes/class-form-submissions.php:395
+#: includes/class-form-submissions.php:479
+#: includes/class-form.php:836
 msgid "Yes"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:161
-#: includes/admin/views/tabs/forms.php:343
-#: includes/class-form-submissions.php:374
-#: includes/class-form-submissions.php:458
-#: includes/class-form.php:783
+#: includes/admin/views/tabs/forms.php:176
+#: includes/admin/views/tabs/forms.php:526
+#: includes/class-form-submissions.php:395
+#: includes/class-form-submissions.php:479
+#: includes/class-form.php:836
 msgid "No"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:167
+#: includes/admin/views/tabs/forms.php:182
 msgid "Retention"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:169
+#: includes/admin/views/tabs/forms.php:184
 msgid "No automatic deletion"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:169
+#: includes/admin/views/tabs/forms.php:184
 msgid "Default: 1 year"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:173
+#: includes/admin/views/tabs/forms.php:188
 msgid "Permanent"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:173
+#: includes/admin/views/tabs/forms.php:188
 msgid "Default"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:180
+#: includes/admin/views/tabs/forms.php:195
 msgid "IP"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:212
+#: includes/admin/views/tabs/forms.php:227
 msgid "Fields"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:215
+#: includes/admin/views/tabs/forms.php:230
 msgid "No fields saved."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:220
-#: src/form-field/edit.js:125
+#: includes/admin/views/tabs/forms.php:235
+#: includes/admin/views/tabs/forms.php:423
+#: src/form-field/edit.js:128
 #: src/form-field/index.js:11
 msgid "Field"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:293
+#: includes/admin/views/tabs/forms.php:325
+msgid "Form evaluation"
+msgstr ""
+
+#. translators: %d: number of submissions
+#: includes/admin/views/tabs/forms.php:328
+#, php-format
+msgid "%d submission for this form."
+msgid_plural "%d submissions for this form."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/tabs/forms.php:338
+msgid "No choice fields to evaluate yet."
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:339
+msgid "Select, radio, and checkbox answers appear here with counts once submissions exist."
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:353
+#: src/form-field/edit.js:219
+msgid "Option"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:354
+msgid "Count"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:355
+msgid "Share"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:356
+msgid "Submitters"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:400
+#: includes/class-blockforge-options.php:128
+#: includes/class-form-submissions.php:364
+#: includes/class-form-submissions.php:454
+#: src/form/index.js:12
+msgid "Form"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:402
+msgid "All forms"
+msgstr ""
+
+#. translators: 1: form label, 2: submission count
+#: includes/admin/views/tabs/forms.php:409
+#, php-format
+msgid "%1$s (%2$d)"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:425
+msgid "All fields"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:438
+msgid "All values"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:453
+msgid "Field value"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:459
+msgid "Apply filter"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:461
+msgid "Reset"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:463
+msgid "Export CSV"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:471
 msgid "No form submissions yet."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:294
+#: includes/admin/views/tabs/forms.php:473
+msgid "No submissions match the current filter."
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php:474
 msgid "Submissions appear here when visitors submit forms."
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:302
-#: includes/class-form-submissions.php:432
+#: includes/admin/views/tabs/forms.php:482
+#: includes/class-form-submissions.php:453
 msgid "Submission"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:303
-#: includes/class-form-submissions.php:435
+#: includes/admin/views/tabs/forms.php:483
+#: includes/class-form-submissions.php:456
 msgid "Sent"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:304
-#: includes/class-form-submissions.php:436
+#: includes/admin/views/tabs/forms.php:484
+#: includes/class-form-submissions.php:457
 msgid "Date"
 msgstr ""
 
-#: includes/admin/views/tabs/forms.php:352
-#: includes/class-block-loader.php:1435
-#: src/file-card/edit.js:133
+#: includes/admin/views/tabs/forms.php:535
+#: includes/class-block-loader.php:1495
+#: includes/class-block-loader.php:1497
+#: src/file-card/edit.js:156
 msgid "Open"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:30
+#: includes/admin/views/tabs/images.php:34
 msgid "Uploaded images are resized and delivered at the appropriate width as WebP or AVIF, similar to image optimization in Next.js."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:31
+#: includes/admin/views/tabs/images.php:35
 msgid "SVG files, animated GIFs, and files outside the Media Library remain unchanged."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:49
+#: includes/admin/views/tabs/images.php:53
 msgid "Optimization"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:50
+#: includes/admin/views/tabs/images.php:54
 msgid "Oversized images are resized and compressed during upload."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:67
+#: includes/admin/views/tabs/images.php:71
 msgid "Optimize uploads and delivery"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:76
+#: includes/admin/views/tabs/images.php:80
 msgid "Modern formats"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:77
+#: includes/admin/views/tabs/images.php:81
 msgid "WebP and AVIF. Transparent PNG and WebP images remain unchanged."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:94
+#: includes/admin/views/tabs/images.php:98
 msgid "Use WebP and AVIF"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:103
+#: includes/admin/views/tabs/images.php:107
 msgid "Quality"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:104
+#: includes/admin/views/tabs/images.php:108
 msgid "1–100. 75 is the Next.js default."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:124
+#: includes/admin/views/tabs/images.php:128
 msgid "Maximum edge length"
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:125
+#: includes/admin/views/tabs/images.php:129
 msgid "Pixels. Larger uploads are resized (default: 2560)."
 msgstr ""
 
-#: includes/admin/views/tabs/images.php:151
+#: includes/admin/views/tabs/images.php:155
 msgid "Save image settings"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:21
+#: includes/admin/views/tabs/mail.php:25
 msgid "Email settings saved."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:23
+#: includes/admin/views/tabs/mail.php:27
 msgid "Settings saved. The test email is being sent to the administrator address."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:25
+#: includes/admin/views/tabs/mail.php:29
 msgid "Settings saved, but the test email could not be sent. Check the host, port, and login details."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:44
+#: includes/admin/views/tabs/mail.php:48
 msgid "Delivery method"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:45
+#: includes/admin/views/tabs/mail.php:49
 msgid "Applies to the entire website, including forms and the newsletter. WordPress uses the server’s PHP mailer. SMTP sends through a mail server."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:59
+#: includes/admin/views/tabs/mail.php:63
 msgid "Path"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:64
+#: includes/admin/views/tabs/mail.php:68
 msgid "WordPress default"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:69
+#: includes/admin/views/tabs/mail.php:73
 msgid "SMTP"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:75
+#: includes/admin/views/tabs/mail.php:79
 msgid "SMTP host"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:76
+#: includes/admin/views/tabs/mail.php:80
 msgid "For example, smtp.example.com."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:84
+#: includes/admin/views/tabs/mail.php:88
 msgid "Port"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:85
+#: includes/admin/views/tabs/mail.php:89
 msgid "Common values: 465 or 587."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:93
+#: includes/admin/views/tabs/mail.php:97
 msgid "Encryption"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:94
+#: includes/admin/views/tabs/mail.php:98
 msgid "In Automatic mode, the port determines the protocol (465 SSL, 587 TLS)."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:98
+#: includes/admin/views/tabs/mail.php:102
 msgid "Automatic (SSL, otherwise TLS)"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:99
+#: includes/admin/views/tabs/mail.php:103
 msgid "SSL"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:100
+#: includes/admin/views/tabs/mail.php:104
 msgid "TLS"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:101
+#: includes/admin/views/tabs/mail.php:105
 #: src/cta-banner/edit.js:8
 #: src/stat-item/edit.js:6
 msgid "None"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:107
+#: includes/admin/views/tabs/mail.php:111
 msgid "Username"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:108
+#: includes/admin/views/tabs/mail.php:112
 msgid "Leave blank if the server does not require a login."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:116
+#: includes/admin/views/tabs/mail.php:120
 msgid "Password"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:119
+#: includes/admin/views/tabs/mail.php:123
 msgid "Saved. Enter a new value to change it."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:124
+#: includes/admin/views/tabs/mail.php:128
 msgid "From name"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:125
+#: includes/admin/views/tabs/mail.php:129
 msgid "Leave blank to use the WordPress default."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:133
+#: includes/admin/views/tabs/mail.php:137
 msgid "From address"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:134
+#: includes/admin/views/tabs/mail.php:138
 msgid "Leave blank to use the WordPress address."
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:146
+#: includes/admin/views/tabs/mail.php:150
 msgid "Send test email"
 msgstr ""
 
-#: includes/admin/views/tabs/mail.php:154
+#: includes/admin/views/tabs/mail.php:158
 msgid "Save email settings"
 msgstr ""
 
@@ -682,105 +785,198 @@ msgstr ""
 msgid "BlockForge"
 msgstr ""
 
-#: includes/class-block-loader.php:318
+#: includes/class-block-loader.php:339
 #: src/cta-banner/edit.js:18
-#: src/form-field/edit.js:145
+#: src/form-field/edit.js:148
 #: src/form-group/edit.js:113
 msgid "Notice"
 msgstr ""
 
-#: includes/class-block-loader.php:319
+#: includes/class-block-loader.php:340
 #: src/cta-banner/edit.js:11
 #: src/cta-banner/edit.js:19
 #: src/cta-banner/edit.js:45
 msgid "Warning"
 msgstr ""
 
-#: includes/class-block-loader.php:320
+#: includes/class-block-loader.php:341
 #: src/cta-banner/edit.js:20
 #: src/cta-banner/edit.js:46
 #: src/form/edit.js:140
 msgid "Success"
 msgstr ""
 
-#: includes/class-block-loader.php:381
+#: includes/class-block-loader.php:402
 #: src/hero-banner/edit.js:28
 msgid "Highlight"
 msgstr ""
 
-#: includes/class-block-loader.php:436
+#: includes/class-block-loader.php:457
 msgid "Previous banner"
 msgstr ""
 
 #. translators: %d: slide number
-#: includes/class-block-loader.php:447
+#: includes/class-block-loader.php:468
 #, php-format
 msgid "Show banner %d"
 msgstr ""
 
-#: includes/class-block-loader.php:451
+#: includes/class-block-loader.php:472
 msgid "Next banner"
 msgstr ""
 
-#: includes/class-block-loader.php:760
-#: includes/class-comments.php:683
+#: includes/class-block-loader.php:781
+#: includes/class-comments.php:625
 #: src/team-member/edit.js:271
 msgid "Profile"
 msgstr ""
 
-#: includes/class-block-loader.php:896
-#: includes/class-block-loader.php:1436
-#: includes/class-block-loader.php:1447
+#: includes/class-block-loader.php:917
+#: includes/class-block-loader.php:1500
+#: includes/class-block-loader.php:1512
 #: src/download-item/edit.js:110
 #: src/download-item/index.js:11
-#: src/file-card/edit.js:134
+#: src/file-card/edit.js:157
 msgid "Download"
 msgstr ""
 
-#: includes/class-block-loader.php:962
+#: includes/class-block-loader.php:983
 #: src/nav-cards/edit.js:14
 msgid "— Select —"
 msgstr ""
 
 #. translators: 1: menu location label, 2: location slug
-#: includes/class-block-loader.php:976
+#: includes/class-block-loader.php:997
 #, php-format
 msgid "Location: %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: navigation menu name
-#: includes/class-block-loader.php:994
+#: includes/class-block-loader.php:1015
 #, php-format
 msgid "Menu: %s"
 msgstr ""
 
-#: includes/class-block-loader.php:1087
+#: includes/class-block-loader.php:1123
 msgid "Sections"
 msgstr ""
 
-#: includes/class-block-loader.php:1285
+#: includes/class-block-loader.php:1321
 msgid "Links"
 msgstr ""
 
-#: includes/class-block-loader.php:1419
+#: includes/class-block-loader.php:1458
+#: includes/class-block-loader.php:1468
 msgid "PDF"
 msgstr ""
 
-#: includes/class-block-loader.php:1448
+#: includes/class-block-loader.php:1513
 #: src/link-field.js:101
 msgid "Close"
 msgstr ""
 
-#: includes/class-block-loader.php:1450
+#: includes/class-block-loader.php:1515
 msgid "File preview"
 msgstr ""
 
-#: includes/class-block-loader.php:1662
+#: includes/class-block-loader.php:1740
 #: src/download-item/edit.js:72
-#: src/file-card/edit.js:58
+#: src/file-card/edit.js:59
 #: src/file-card/index.js:11
 #: src/link-cards/icons.js:20
 msgid "File"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:280
+msgid "WordPress messages"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:349
+msgid "Class name copied."
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:350
+msgid "1 message"
+msgstr ""
+
+#. translators: %d: number of admin notices
+#: includes/class-blockforge-admin-ui.php:352
+#, php-format
+msgid "%d messages"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:353
+#: includes/class-blockforge-admin-ui.php:774
+msgid "Save"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:354
+msgid "Saving…"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:355
+msgid "Saved"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:356
+msgid "Could not save."
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:357
+msgid "No form found."
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:407
+msgid "Tip:"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:625
+msgid "Search"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:628
+msgid "Search…"
+msgstr ""
+
+#. translators: 1: first item on page, 2: last item on page, 3: total items
+#: includes/class-blockforge-admin-ui.php:669
+#, php-format
+msgid "%1$s–%2$s of %3$s items"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:675
+#: includes/class-latest-posts.php:813
+#: src/page-nav/edit.js:64
+msgid "Pages"
+msgstr ""
+
+#. translators: %d: total number of pages
+#: includes/class-blockforge-admin-ui.php:682
+#, php-format
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-blockforge-admin-ui.php:695
+msgid "Previous"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:696
+#: includes/class-latest-posts.php:788
+msgid "Next"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:812
+msgid "Review page"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:850
+msgid "Legal"
+msgstr ""
+
+#: includes/class-blockforge-admin-ui.php:869
+msgid "A product by"
 msgstr ""
 
 #: includes/class-blockforge-options.php:62
@@ -856,7 +1052,7 @@ msgid "Files displayed as cards with a cover, open link, and download. Each file
 msgstr ""
 
 #: includes/class-blockforge-options.php:116
-#: includes/class-latest-posts.php:612
+#: includes/class-latest-posts.php:687
 #: src/latest-posts/edit.js:213
 #: src/latest-posts/index.js:8
 #: src/latest-posts/index.js:11
@@ -873,13 +1069,6 @@ msgstr ""
 
 #: includes/class-blockforge-options.php:123
 msgid "Clearly display key figures, such as member counts."
-msgstr ""
-
-#: includes/class-blockforge-options.php:128
-#: includes/class-form-submissions.php:343
-#: includes/class-form-submissions.php:433
-#: src/form/index.js:12
-msgid "Form"
 msgstr ""
 
 #: includes/class-blockforge-options.php:129
@@ -1239,106 +1428,107 @@ msgstr ""
 msgid "Embeds"
 msgstr ""
 
-#: includes/class-comments.php:73
+#: includes/class-comments.php:72
 msgid "Really delete this comment?"
 msgstr ""
 
 #. translators: %s: comment author name
-#: includes/class-comments.php:75
-#: includes/class-comments.php:655
+#: includes/class-comments.php:74
+#: includes/class-comments.php:597
 #, php-format
 msgid "Reply to %s"
 msgstr ""
 
-#: includes/class-comments.php:76
+#: includes/class-comments.php:75
 msgid "Write a reply"
 msgstr ""
 
-#: includes/class-comments.php:256
+#: includes/class-comments.php:255
 msgid "Visible only to logged-in users"
 msgstr ""
 
-#: includes/class-comments.php:257
+#: includes/class-comments.php:256
 msgid "Show comments, notice, and login link"
 msgstr ""
 
-#: includes/class-comments.php:258
+#: includes/class-comments.php:257
 msgid "Notice and login link only (without comment list)"
 msgstr ""
 
-#: includes/class-comments.php:660
+#: includes/class-comments.php:602
 #: src/form/options-editor.js:134
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-comments.php:661
-#: includes/class-form.php:108
+#: includes/class-comments.php:603
+#: includes/class-form.php:116
 #: src/form/edit.js:137
 #: src/form/edit.js:169
 msgid "Send"
 msgstr ""
 
-#: includes/class-comments.php:668
+#: includes/class-comments.php:610
 msgid "Comment"
 msgstr ""
 
-#: includes/class-comments.php:669
+#: includes/class-comments.php:611
 msgid "Your comment…"
 msgstr ""
 
 #. translators: %s: display name
-#: includes/class-comments.php:678
+#: includes/class-comments.php:620
 #, php-format
 msgid "As %s"
 msgstr ""
 
-#: includes/class-comments.php:685
+#: includes/class-comments.php:627
 msgid "Log out"
 msgstr ""
 
-#: includes/class-comments.php:772
+#: includes/class-comments.php:714
 msgid "Join the discussion"
 msgstr ""
 
-#: includes/class-comments.php:773
+#: includes/class-comments.php:715
 msgid "Only members can comment."
 msgstr ""
 
-#: includes/class-comments.php:776
+#: includes/class-comments.php:718
 msgid "Log in"
 msgstr ""
 
 #. translators: %s: display name
-#: includes/class-comments.php:817
+#: includes/class-comments.php:759
 #, php-format
 msgid "as %s"
 msgstr ""
 
-#: includes/class-comments.php:822
+#: includes/class-comments.php:764
 msgid "Write a comment"
 msgstr ""
 
-#: includes/class-comments.php:882
+#: includes/class-comments.php:824
 msgid "Comments are currently disabled."
 msgstr ""
 
-#: includes/class-comments.php:892
+#: includes/class-comments.php:834
 msgid "No comments are possible on this post."
 msgstr ""
 
-#: includes/class-comments.php:900
+#: includes/class-comments.php:842
 msgid "Please log in to comment."
 msgstr ""
 
-#: includes/class-comments.php:1057
+#: includes/class-comments.php:999
 msgid "This comment has been deleted."
 msgstr ""
 
-#: includes/class-comments.php:1090
+#: includes/class-comments.php:1037
+#: includes/class-comments.php:1045
 msgid "Security check failed."
 msgstr ""
 
-#: includes/class-comments.php:1099
+#: includes/class-comments.php:1054
 msgid "This comment can no longer be deleted."
 msgstr ""
 
@@ -1370,135 +1560,171 @@ msgstr ""
 msgid "External website"
 msgstr ""
 
-#: includes/class-form-submissions.php:157
+#: includes/class-form-submissions.php:158
+#: includes/class-form-submissions.php:277
 msgid "Form submissions"
 msgstr ""
 
-#: includes/class-form-submissions.php:160
+#: includes/class-form-submissions.php:161
 msgid "Search submissions"
 msgstr ""
 
-#: includes/class-form-submissions.php:161
+#: includes/class-form-submissions.php:162
 msgid "No submissions found."
 msgstr ""
 
-#: includes/class-form-submissions.php:162
+#: includes/class-form-submissions.php:163
 msgid "No submissions in the Trash."
 msgstr ""
 
-#: includes/class-form-submissions.php:163
+#: includes/class-form-submissions.php:164
 msgid "View submission"
 msgstr ""
 
-#: includes/class-form-submissions.php:164
+#: includes/class-form-submissions.php:165
 msgid "All submissions"
 msgstr ""
 
-#: includes/class-form-submissions.php:275
+#: includes/class-form-submissions.php:276
+msgid "You do not have permission to manage form submissions."
+msgstr ""
+
+#: includes/class-form-submissions.php:296
+#: includes/class-form-submissions.php:863
 #: includes/class-mail.php:185
 msgid "You do not have permission."
 msgstr ""
 
-#: includes/class-form.php:111
-#: includes/class-form.php:402
+#: includes/class-form-submissions.php:530
+msgid "Unknown form"
+msgstr ""
+
+#. translators: %d: entry ID
+#: includes/class-form-submissions.php:655
+#, php-format
+msgid "Entry #%d"
+msgstr ""
+
+#: includes/class-form-submissions.php:889
+msgid "Entry ID"
+msgstr ""
+
+#: includes/class-form-submissions.php:890
+msgid "Submitted"
+msgstr ""
+
+#: includes/class-form-submissions.php:894
+#: src/team-member/edit.js:255
+msgid "Name"
+msgstr ""
+
+#: includes/class-form-submissions.php:935
+msgid "The export could not be started."
+msgstr ""
+
+#: includes/class-form.php:119
+#: includes/class-form.php:455
 #: src/form/edit.js:143
 msgid "Thank you. We received your message."
 msgstr ""
 
-#: includes/class-form.php:114
-#: includes/class-form.php:722
-#: includes/class-form.php:848
+#: includes/class-form.php:122
+#: includes/class-form.php:775
+#: includes/class-form.php:901
 #: src/form/edit.js:149
 msgid "The message could not be sent. Please try again later."
 msgstr ""
 
-#: includes/class-form.php:162
+#: includes/class-form.php:170
 msgid "Website"
 msgstr ""
 
-#: includes/class-form.php:308
+#: includes/class-form.php:319
 msgid "I agree"
 msgstr ""
 
-#: includes/class-form.php:335
-#: src/form-field/edit.js:211
+#: includes/class-form.php:375
+#: src/form-field/edit.js:235
 msgid "Select"
 msgstr ""
 
-#: includes/class-form.php:387
-#: includes/class-form.php:396
+#: includes/class-form.php:427
+#: includes/class-form.php:432
+#: includes/class-form.php:436
+#: includes/class-form.php:440
+#: includes/class-form.php:449
 msgid "The form could not be found."
 msgstr ""
 
-#: includes/class-form.php:391
+#: includes/class-form.php:444
 msgid "Your session has expired. Please reload the page."
 msgstr ""
 
-#: includes/class-form.php:417
+#: includes/class-form.php:470
 msgid "Please wait a moment, then submit the form again."
 msgstr ""
 
-#: includes/class-form.php:436
+#: includes/class-form.php:489
 msgid "Too many messages. Please try again later."
 msgstr ""
 
-#: includes/class-form.php:441
+#: includes/class-form.php:494
 msgid "The form has no fields."
 msgstr ""
 
 #. translators: %s: field label
-#: includes/class-form.php:657
+#: includes/class-form.php:710
 #, php-format
 msgid "Please fill in the field “%s”."
 msgstr ""
 
-#: includes/class-form.php:670
+#: includes/class-form.php:723
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-form.php:676
+#: includes/class-form.php:729
 msgid "Please enter a valid address."
 msgstr ""
 
-#: includes/class-form.php:682
+#: includes/class-form.php:735
 msgid "Please enter a number."
 msgstr ""
 
-#: includes/class-form.php:691
+#: includes/class-form.php:744
 msgid "Please select a valid option."
 msgstr ""
 
-#: includes/class-form.php:727
+#: includes/class-form.php:780
 #: src/form/edit.js:107
 msgid "Message from the website"
 msgstr ""
 
-#: includes/class-form.php:742
+#: includes/class-form.php:795
 msgid "A new form message has arrived."
 msgstr ""
 
-#: includes/class-form.php:743
+#: includes/class-form.php:796
 msgid "Form:"
 msgstr ""
 
-#: includes/class-form.php:746
-#: includes/class-form.php:816
+#: includes/class-form.php:799
+#: includes/class-form.php:869
 msgid "Page:"
 msgstr ""
 
-#: includes/class-form.php:750
+#: includes/class-form.php:803
 msgid "Open submission in the dashboard"
 msgstr ""
 
-#: includes/class-form.php:752
+#: includes/class-form.php:805
 msgid "For privacy, this email does not contain form data. Email is generally unencrypted."
 msgstr ""
 
-#: includes/class-form.php:812
+#: includes/class-form.php:865
 msgid "New message from the website form:"
 msgstr ""
 
-#: includes/class-form.php:826
+#: includes/class-form.php:879
 msgid "Open in the dashboard"
 msgstr ""
 
@@ -1515,19 +1741,8 @@ msgstr ""
 msgid "No posts."
 msgstr ""
 
-#: includes/class-latest-posts.php:712
+#: includes/class-latest-posts.php:787
 msgid "Back"
-msgstr ""
-
-#: includes/class-latest-posts.php:713
-#: includes/class-blockforge-admin-ui.php:675
-msgid "Next"
-msgstr ""
-
-#: includes/class-latest-posts.php:738
-#: includes/class-blockforge-admin-ui.php:654
-#: src/page-nav/edit.js:64
-msgid "Pages"
 msgstr ""
 
 #: includes/class-mail.php:226
@@ -1538,125 +1753,44 @@ msgstr ""
 msgid "If this email arrives, the website is using the delivery method configured here."
 msgstr ""
 
-#: includes/class-pages-fold.php:263
+#: includes/class-pages-fold.php:278
 msgid "Overview: Only top-level pages are shown. Use the arrow to open a page and view only that page and its content."
 msgstr ""
 
-#: includes/class-pages-fold.php:287
+#: includes/class-pages-fold.php:302
 msgid "Folder view:"
 msgstr ""
 
-#: includes/class-pages-fold.php:291
+#: includes/class-pages-fold.php:306
 msgid "All pages"
 msgstr ""
 
-#: includes/class-pages-fold.php:311
+#: includes/class-pages-fold.php:326
 msgid "Only this page and its content. Arrow opens the next folder."
 msgstr ""
 
 #. translators: %s: page title
-#: includes/class-pages-fold.php:368
+#: includes/class-pages-fold.php:384
 #, php-format
 msgid "Open “%s” (this page and its content only)"
 msgstr ""
 
 #. translators: %s: page title
-#: includes/class-pages-fold.php:370
+#: includes/class-pages-fold.php:386
 #, php-format
 msgid "Hide child pages of “%s”"
 msgstr ""
 
-#: includes/class-pages-fold.php:392
+#: includes/class-pages-fold.php:408
 msgid "Up one level"
 msgstr ""
 
-#: includes/class-pages-fold.php:397
+#: includes/class-pages-fold.php:413
 msgid "Back to overview"
 msgstr ""
 
-#: includes/class-pages-fold.php:402
+#: includes/class-pages-fold.php:418
 msgid "Arrow = open folder"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:261
-msgid "WordPress messages"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:329
-msgid "Class name copied."
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:330
-msgid "1 message"
-msgstr ""
-
-#. translators: %d: number of admin notices
-#: includes/class-blockforge-admin-ui.php:332
-#, php-format
-msgid "%d messages"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:333
-#: includes/class-blockforge-admin-ui.php:753
-msgid "Save"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:334
-msgid "Saving…"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:335
-msgid "Saved"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:336
-msgid "Could not save."
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:337
-msgid "No form found."
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:386
-msgid "Tip:"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:604
-msgid "Search"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:607
-msgid "Search…"
-msgstr ""
-
-#. translators: 1: first item on page, 2: last item on page, 3: total items
-#: includes/class-blockforge-admin-ui.php:648
-#, php-format
-msgid "%1$s–%2$s of %3$s items"
-msgstr ""
-
-#. translators: %d: total number of pages
-#: includes/class-blockforge-admin-ui.php:661
-#, php-format
-msgid "%d page"
-msgid_plural "%d pages"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-blockforge-admin-ui.php:674
-msgid "Previous"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:791
-msgid "Review page"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:829
-msgid "Legal"
-msgstr ""
-
-#: includes/class-blockforge-admin-ui.php:848
-msgid "A product by"
 msgstr ""
 
 #: assets/js/content-editor.js:81
@@ -1731,9 +1865,10 @@ msgstr ""
 
 #: assets/js/image-scheme.js:405
 #: src/download-item/edit.js:100
-#: src/form-field/edit.js:133
-#: src/form-field/edit.js:195
-#: src/form-field/edit.js:203
+#: src/form-field/edit.js:136
+#: src/form-field/edit.js:198
+#: src/form-field/edit.js:206
+#: src/form-field/edit.js:227
 #: src/form/options-editor.js:76
 #: src/hero-banner/edit.js:45
 msgid "Label"
@@ -1867,12 +2002,12 @@ msgid "Button text"
 msgstr ""
 
 #: src/download-item/edit.js:79
-#: src/file-card/edit.js:65
+#: src/file-card/edit.js:66
 msgid "Replace file"
 msgstr ""
 
 #: src/download-item/edit.js:80
-#: src/file-card/edit.js:65
+#: src/file-card/edit.js:66
 msgid "Select file"
 msgstr ""
 
@@ -1896,23 +2031,43 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: src/file-card/edit.js:71
+#: src/file-card/edit.js:72
 msgid "Cover"
 msgstr ""
 
-#: src/file-card/edit.js:83
+#: src/file-card/edit.js:84
 msgid "Replace cover"
 msgstr ""
 
-#: src/file-card/edit.js:83
+#: src/file-card/edit.js:84
 msgid "Select cover"
 msgstr ""
 
-#: src/file-card/edit.js:94
+#: src/file-card/edit.js:95
 msgid "Remove cover"
 msgstr ""
 
-#: src/file-card/edit.js:128
+#: src/file-card/edit.js:100
+#: src/hero-slide/edit.js:128
+#: src/link-card/edit.js:25
+#: src/link-cards/icons.js:26
+#: src/link-field.js:69
+msgid "Link"
+msgstr ""
+
+#: src/file-card/edit.js:104
+msgid "Link instead of file"
+msgstr ""
+
+#: src/file-card/edit.js:107
+msgid "Optional. If set, the cover and the title link to this address instead of the file."
+msgstr ""
+
+#: src/file-card/edit.js:114
+msgid "Open in new tab"
+msgstr ""
+
+#: src/file-card/edit.js:151
 #: src/hero-slide/edit.js:145
 msgid "Title"
 msgstr ""
@@ -1947,47 +2102,51 @@ msgid "Selection"
 msgstr ""
 
 #: src/form-field/edit.js:24
-msgid "Checkbox"
+msgid "Radio"
 msgstr ""
 
 #: src/form-field/edit.js:25
+msgid "Checkbox"
+msgstr ""
+
+#: src/form-field/edit.js:26
 msgid "Section heading"
 msgstr ""
 
-#: src/form-field/edit.js:29
+#: src/form-field/edit.js:30
 msgid "Full width"
 msgstr ""
 
-#: src/form-field/edit.js:30
+#: src/form-field/edit.js:31
 msgid "Half width"
 msgstr ""
 
-#: src/form-field/edit.js:139
+#: src/form-field/edit.js:142
 msgid "Placeholder"
 msgstr ""
 
-#: src/form-field/edit.js:152
+#: src/form-field/edit.js:155
 msgid "Required field"
 msgstr ""
 
-#: src/form-field/edit.js:159
+#: src/form-field/edit.js:162
 msgid "Width"
 msgstr ""
 
-#: src/form-field/edit.js:166
+#: src/form-field/edit.js:169
 #: src/form-group/edit.js:118
 msgid "Visibility"
 msgstr ""
 
-#: src/form-field/edit.js:168
+#: src/form-field/edit.js:171
 msgid "Optional. Use a form group for multiple fields."
 msgstr ""
 
-#: src/form-field/edit.js:181
+#: src/form-field/edit.js:184
 msgid "Visible when"
 msgstr ""
 
-#: src/form-field/edit.js:188
+#: src/form-field/edit.js:191
 #: src/page-nav/edit.js:66
 msgid "Section"
 msgstr ""
@@ -2218,13 +2377,6 @@ msgstr ""
 #: src/hero-slide/edit.js:125
 #: src/team-member/edit.js:182
 msgid "Required when an image is set."
-msgstr ""
-
-#: src/hero-slide/edit.js:128
-#: src/link-card/edit.js:25
-#: src/link-cards/icons.js:26
-#: src/link-field.js:69
-msgid "Link"
 msgstr ""
 
 #: src/hero-slide/edit.js:135
@@ -2577,10 +2729,6 @@ msgstr ""
 
 #: src/team-member/edit.js:248
 msgid "Please enter alt text for each image."
-msgstr ""
-
-#: src/team-member/edit.js:255
-msgid "Name"
 msgstr ""
 
 #: src/accordion-item/block.json
@@ -2954,16 +3102,4 @@ msgstr ""
 #: src/team-member/block.json
 msgctxt "block keyword"
 msgid "Team"
-msgstr ""
-
-#: src/file-card/edit.js
-msgid "Link instead of file"
-msgstr ""
-
-#: src/file-card/edit.js
-msgid "Optional. If set, the cover and the title link to this address instead of the file."
-msgstr ""
-
-#: src/file-card/edit.js
-msgid "Open in new tab"
 msgstr ""

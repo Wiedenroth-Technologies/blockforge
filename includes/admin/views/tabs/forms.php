@@ -47,6 +47,17 @@ return static function ( array $blockforge_ctx ): void {
 
 	$list_url = BlockForge_Form_Submissions::admin_url( array( 'tab' => $inbox_tab ) );
 
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filters.
+	$filter_form = isset( $_GET['form'] ) ? sanitize_key( (string) wp_unslash( $_GET['form'] ) ) : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filters.
+	$filter_field = isset( $_GET['field'] ) ? sanitize_key( (string) wp_unslash( $_GET['field'] ) ) : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filters.
+	$filter_value = isset( $_GET['value'] ) ? sanitize_text_field( (string) wp_unslash( $_GET['value'] ) ) : '';
+
+	if ( '' !== $inbox_form_id ) {
+		$filter_form = $inbox_form_id;
+	}
+
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$entry_id = isset( $_GET['entry'] ) ? absint( $_GET['entry'] ) : 0;
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -252,50 +263,215 @@ return static function ( array $blockforge_ctx ): void {
 	}
 
 	$page = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$page = max( 1, $page );
 
-	$query_args = array(
-		'post_type'      => BlockForge_Form_Submissions::POST_TYPE,
-		'post_status'    => 'publish',
-		'posts_per_page' => 20,
-		'paged'          => max( 1, $page ),
-		'orderby'        => 'date',
-		'order'          => 'DESC',
+	$available_forms  = BlockForge_Form_Submissions::list_forms( '' !== $inbox_form_id ? array() : $inbox_exclude );
+	$form_fields      = '' !== $filter_form ? BlockForge_Form_Submissions::list_form_fields( $filter_form ) : array();
+	$selected_field   = null;
+	foreach ( $form_fields as $candidate ) {
+		if ( (string) $candidate['id'] === $filter_field ) {
+			$selected_field = $candidate;
+			break;
+		}
+	}
+	if ( null === $selected_field ) {
+		$filter_field = '';
+		$filter_value = '';
+	} elseif ( '' !== $filter_value && BlockForge_Form_Submissions::is_choice_field_type( (string) $selected_field['type'] ) ) {
+		if ( ! in_array( $filter_value, $selected_field['values'], true ) ) {
+			$filter_value = '';
+		}
+	}
+
+	$matched_ids = BlockForge_Form_Submissions::query_entry_ids(
+		$filter_form,
+		$filter_field,
+		$filter_value,
+		'' !== $inbox_form_id ? array() : $inbox_exclude
 	);
-
-	$meta_query = array();
-	if ( '' !== $inbox_form_id ) {
-		$meta_query[] = array(
-			'key'   => '_wtbf_form_id',
-			'value' => $inbox_form_id,
-		);
-	} elseif ( array() !== $inbox_exclude ) {
-		foreach ( $inbox_exclude as $exclude_id ) {
-			$meta_query[] = array(
-				'key'     => '_wtbf_form_id',
-				'value'   => $exclude_id,
-				'compare' => '!=',
-			);
-		}
+	$total_items = count( $matched_ids );
+	$per_page    = 20;
+	$pages       = max( 1, (int) ceil( $total_items / $per_page ) );
+	if ( $page > $pages ) {
+		$page = $pages;
 	}
-	if ( array() !== $meta_query ) {
-		if ( count( $meta_query ) > 1 ) {
-			$meta_query['relation'] = 'AND';
-		}
-		$query_args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-	}
+	$offset      = ( $page - 1 ) * $per_page;
+	$page_ids    = array_slice( $matched_ids, $offset, $per_page );
+	$evaluation  = '' !== $filter_form ? BlockForge_Form_Submissions::evaluation_for_form( $filter_form ) : array( 'total' => 0, 'fields' => array() );
 
-	$query = new WP_Query( $query_args );
-	$pages = max( 1, (int) $query->max_num_pages );
+	$filter_query = array_filter(
+		array(
+			'tab'   => $inbox_tab,
+			'form'  => $filter_form,
+			'field' => $filter_field,
+			'value' => $filter_value,
+		),
+		static fn( $v ): bool => '' !== (string) $v
+	);
+	$export_url = BlockForge_Form_Submissions::export_url(
+		array(
+			'tab'   => $inbox_tab,
+			'form'  => $filter_form,
+			'field' => $filter_field,
+			'value' => $filter_value,
+		)
+	);
+	$clear_url = BlockForge_Form_Submissions::admin_url( array( 'tab' => $inbox_tab ) );
 	?>
+	<?php if ( '' !== $filter_form ) : ?>
+		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+			<?php
+			$ui->heading(
+				__( 'Form evaluation', 'wiedenroth-technologies-blockforge' ),
+				sprintf(
+					/* translators: %d: number of submissions */
+					_n( '%d submission for this form.', '%d submissions for this form.', $evaluation['total'], 'wiedenroth-technologies-blockforge' ),
+					(int) $evaluation['total']
+				)
+			);
+			?>
+			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+				<?php if ( array() === $evaluation['fields'] ) : ?>
+					<?php
+					BlockForge_Admin::empty_state(
+						$ui,
+						__( 'No choice fields to evaluate yet.', 'wiedenroth-technologies-blockforge' ),
+						__( 'Select, radio, and checkbox answers appear here with counts once submissions exist.', 'wiedenroth-technologies-blockforge' ),
+						'list'
+					);
+					?>
+				<?php else : ?>
+					<?php foreach ( $evaluation['fields'] as $eval_field ) : ?>
+						<div class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>">
+							<p class="<?php echo esc_attr( $ui->cls( 'card__text' ) ); ?>">
+								<strong><?php echo esc_html( (string) $eval_field['label'] ); ?></strong>
+							</p>
+						</div>
+						<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+							<thead>
+								<tr>
+									<th scope="col"><?php esc_html_e( 'Option', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Count', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Share', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Submitters', 'wiedenroth-technologies-blockforge' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $eval_field['options'] as $option ) : ?>
+									<tr>
+										<th scope="row">
+											<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>">
+												<?php echo esc_html( (string) $option['label'] ); ?>
+											</span>
+										</th>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( (string) (int) $option['count'] ); ?>
+											</span>
+										</td>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
+											</span>
+										</td>
+										<td>
+											<?php
+											$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
+											echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
+											?>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					<?php endforeach; ?>
+				<?php endif; ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
 	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 		<?php $ui->heading( $inbox_heading, $inbox_description ); ?>
+		<form class="<?php echo esc_attr( $ui->cls( 'toolbar' ) ); ?>" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+			<input type="hidden" name="page" value="<?php echo esc_attr( BLOCKFORGE_SLUG ); ?>" />
+			<input type="hidden" name="tab" value="<?php echo esc_attr( $inbox_tab ); ?>" />
+			<div class="<?php echo esc_attr( $ui->cls( 'toolbar__fields' ) ); ?>">
+				<?php if ( '' === $inbox_form_id ) : ?>
+					<label class="screen-reader-text" for="blockforge-filter-form"><?php esc_html_e( 'Form', 'wiedenroth-technologies-blockforge' ); ?></label>
+					<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" name="form" id="blockforge-filter-form">
+						<option value=""><?php esc_html_e( 'All forms', 'wiedenroth-technologies-blockforge' ); ?></option>
+						<?php foreach ( $available_forms as $form_row ) : ?>
+							<option value="<?php echo esc_attr( (string) $form_row['id'] ); ?>" <?php selected( $filter_form, (string) $form_row['id'] ); ?>>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: 1: form label, 2: submission count */
+										__( '%1$s (%2$d)', 'wiedenroth-technologies-blockforge' ),
+										(string) $form_row['label'],
+										(int) $form_row['count']
+									)
+								);
+								?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				<?php else : ?>
+					<input type="hidden" name="form" value="<?php echo esc_attr( $filter_form ); ?>" />
+				<?php endif; ?>
+
+				<?php if ( '' !== $filter_form && array() !== $form_fields ) : ?>
+					<label class="screen-reader-text" for="blockforge-filter-field"><?php esc_html_e( 'Field', 'wiedenroth-technologies-blockforge' ); ?></label>
+					<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" name="field" id="blockforge-filter-field">
+						<option value=""><?php esc_html_e( 'All fields', 'wiedenroth-technologies-blockforge' ); ?></option>
+						<?php foreach ( $form_fields as $field_row ) : ?>
+							<option value="<?php echo esc_attr( (string) $field_row['id'] ); ?>" <?php selected( $filter_field, (string) $field_row['id'] ); ?>>
+								<?php echo esc_html( (string) $field_row['label'] ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				<?php endif; ?>
+
+				<?php if ( null !== $selected_field ) : ?>
+					<?php if ( BlockForge_Form_Submissions::is_choice_field_type( (string) $selected_field['type'] ) && array() !== $selected_field['values'] ) : ?>
+						<label class="screen-reader-text" for="blockforge-filter-value"><?php esc_html_e( 'Value', 'wiedenroth-technologies-blockforge' ); ?></label>
+						<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" name="value" id="blockforge-filter-value">
+							<option value=""><?php esc_html_e( 'All values', 'wiedenroth-technologies-blockforge' ); ?></option>
+							<?php foreach ( $selected_field['values'] as $value_option ) : ?>
+								<option value="<?php echo esc_attr( (string) $value_option ); ?>" <?php selected( $filter_value, (string) $value_option ); ?>>
+									<?php echo esc_html( (string) $value_option ); ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+					<?php else : ?>
+						<label class="screen-reader-text" for="blockforge-filter-value"><?php esc_html_e( 'Value', 'wiedenroth-technologies-blockforge' ); ?></label>
+						<input
+							class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>"
+							type="text"
+							name="value"
+							id="blockforge-filter-value"
+							value="<?php echo esc_attr( $filter_value ); ?>"
+							placeholder="<?php esc_attr_e( 'Field value', 'wiedenroth-technologies-blockforge' ); ?>"
+						/>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+			<div class="<?php echo esc_attr( $ui->cls( 'toolbar__actions' ) ); ?>">
+				<?php $ui->button( __( 'Apply filter', 'wiedenroth-technologies-blockforge' ), 'secondary', 'submit' ); ?>
+				<?php if ( '' !== $filter_form || '' !== $filter_field || '' !== $filter_value ) : ?>
+					<?php $ui->button( __( 'Reset', 'wiedenroth-technologies-blockforge' ), 'ghost', 'button', $clear_url ); ?>
+				<?php endif; ?>
+				<?php $ui->button( __( 'Export CSV', 'wiedenroth-technologies-blockforge' ), 'primary', 'button', $export_url ); ?>
+			</div>
+		</form>
 		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
-			<?php if ( ! $query->have_posts() ) : ?>
+			<?php if ( array() === $page_ids ) : ?>
 				<?php
 				BlockForge_Admin::empty_state(
 					$ui,
 					__( 'No form submissions yet.', 'wiedenroth-technologies-blockforge' ),
-					__( 'Submissions appear here when visitors submit forms.', 'wiedenroth-technologies-blockforge' ),
+					'' !== $filter_form || '' !== $filter_field || '' !== $filter_value
+						? __( 'No submissions match the current filter.', 'wiedenroth-technologies-blockforge' )
+						: __( 'Submissions appear here when visitors submit forms.', 'wiedenroth-technologies-blockforge' ),
 					'inbox'
 				);
 				?>
@@ -310,11 +486,14 @@ return static function ( array $blockforge_ctx ): void {
 						</tr>
 					</thead>
 					<tbody>
-						<?php
-						while ( $query->have_posts() ) :
-							$query->the_post();
-							$post_id = (int) get_the_ID();
-							$title   = get_the_title();
+						<?php foreach ( $page_ids as $post_id ) : ?>
+							<?php
+							$post_id = (int) $post_id;
+							$post    = get_post( $post_id );
+							if ( ! $post instanceof WP_Post ) {
+								continue;
+							}
+							$title = get_the_title( $post );
 							if ( '' === $title ) {
 								$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 							}
@@ -330,9 +509,9 @@ return static function ( array $blockforge_ctx ): void {
 								)
 							);
 							$entry_url   = BlockForge_Form_Submissions::admin_url(
-								array(
-									'tab'   => $inbox_tab,
-									'entry' => $post_id,
+								array_merge(
+									$filter_query,
+									array( 'entry' => $post_id )
 								)
 							);
 							?>
@@ -348,7 +527,7 @@ return static function ( array $blockforge_ctx ): void {
 								</td>
 								<td>
 									<span class="<?php echo esc_attr( $ui->cls( 'table__date' ) ); ?>">
-										<?php echo esc_html( BlockForge_Form_Submissions::format_datetime( (string) get_post_time( 'Y-m-d H:i:s', false ) ) ); ?>
+										<?php echo esc_html( BlockForge_Form_Submissions::format_datetime( (string) $post->post_date ) ); ?>
 									</span>
 								</td>
 								<td>
@@ -357,23 +536,34 @@ return static function ( array $blockforge_ctx ): void {
 									</div>
 								</td>
 							</tr>
-						<?php endwhile; ?>
-						<?php wp_reset_postdata(); ?>
+						<?php endforeach; ?>
 					</tbody>
 				</table>
 			<?php endif; ?>
 		</div>
 		<?php
+		$pagination_args = array(
+			'tab' => $inbox_tab,
+		);
+		if ( '' !== $filter_form ) {
+			$pagination_args['form'] = $filter_form;
+		}
+		if ( '' !== $filter_field ) {
+			$pagination_args['field'] = $filter_field;
+		}
+		if ( '' !== $filter_value ) {
+			$pagination_args['value'] = $filter_value;
+		}
 		$ui->pagination(
-			max( 1, $page ),
+			$page,
 			$pages,
-			(int) $query->found_posts,
-			20,
+			$total_items,
+			$per_page,
 			array(
 				'base' => add_query_arg(
-					array(
-						'tab'   => $inbox_tab,
-						'paged' => '%#%',
+					array_merge(
+						$pagination_args,
+						array( 'paged' => '%#%' )
 					)
 				),
 			)

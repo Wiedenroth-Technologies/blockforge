@@ -21,6 +21,7 @@ const TYPE_OPTIONS = [
 	{ label: __( 'Number', 'wiedenroth-technologies-blockforge' ), value: 'number' },
 	{ label: __( 'Long text', 'wiedenroth-technologies-blockforge' ), value: 'textarea' },
 	{ label: __( 'Selection', 'wiedenroth-technologies-blockforge' ), value: 'select' },
+	{ label: __( 'Radio', 'wiedenroth-technologies-blockforge' ), value: 'radio' },
 	{ label: __( 'Checkbox', 'wiedenroth-technologies-blockforge' ), value: 'checkbox' },
 	{ label: __( 'Section heading', 'wiedenroth-technologies-blockforge' ), value: 'heading' },
 ];
@@ -86,9 +87,11 @@ export default function Edit( { attributes, setAttributes } ) {
 	const siblings = useSiblingFields( clientId );
 	const isCheckbox = type === 'checkbox';
 	const isSelect = type === 'select';
+	const isRadio = type === 'radio';
 	const isTextarea = type === 'textarea';
 	const isHeading = type === 'heading';
 	const selectOptions = optionLines( options );
+	const isChoice = isSelect || isRadio;
 	const isConditional = !! ( showWhenField && String( showWhenField ).trim() );
 	const selectedValues = useMemo( () => parseShowValues( showWhenValue ), [ showWhenValue ] );
 	const controller = useMemo(
@@ -116,7 +119,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	}, [ fieldId, instanceId, setAttributes ] );
 
 	const blockProps = useBlockProps( {
-		className: `wtbf-form-field${ isHeading ? ' wtbf-form-field--heading' : '' }${ width === 'half' && ! isHeading ? ' wtbf-form-field--half' : '' }${ isCheckbox ? ' wtbf-form-field--checkbox' : '' }${ isConditional ? ' wtbf-form-field--conditional' : '' }`,
+		className: `wtbf-form-field${ isHeading ? ' wtbf-form-field--heading' : '' }${ width === 'half' && ! isHeading ? ' wtbf-form-field--half' : '' }${ isCheckbox ? ' wtbf-form-field--checkbox' : '' }${ isRadio ? ' wtbf-form-field--radio' : '' }${ isConditional ? ' wtbf-form-field--conditional' : '' }`,
 	} );
 
 	return (
@@ -134,7 +137,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
 					/>
-					{ ! isCheckbox && ! isHeading ? (
+					{ ! isCheckbox && ! isHeading && ! isRadio ? (
 						<TextControl
 							label={ __( 'Placeholder', 'wiedenroth-technologies-blockforge' ) }
 							value={ placeholder || '' }
@@ -146,7 +149,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ help || '' }
 						onChange={ ( value ) => setAttributes( { help: value } ) }
 					/>
-					{ isSelect ? <OptionsEditor value={ options || '' } onChange={ ( value ) => setAttributes( { options: value } ) } /> : null }
+					{ isChoice ? <OptionsEditor value={ options || '' } onChange={ ( value ) => setAttributes( { options: value } ) } /> : null }
 					{ ! isHeading ? (
 						<ToggleControl
 							label={ __( 'Required field', 'wiedenroth-technologies-blockforge' ) }
@@ -197,7 +200,28 @@ export default function Edit( { attributes, setAttributes } ) {
 						</span>
 					</label>
 				) : null }
-				{ ! isHeading && ! isCheckbox ? (
+				{ isRadio ? (
+					<fieldset className="wtbf-form-field__radios">
+						<legend className="wtbf-form-field__label">
+							{ label || __( 'Label', 'wiedenroth-technologies-blockforge' ) }
+							{ required ? <span className="wtbf-form-field__req" aria-hidden="true">*</span> : null }
+						</legend>
+						{ selectOptions.length ? (
+							selectOptions.map( ( option ) => (
+								<label className="wtbf-form-field__radio" key={ option.value }>
+									<input type="radio" disabled readOnly name={ fieldId || 'preview' } value={ option.value } />
+									<span>{ option.label }</span>
+								</label>
+							) )
+						) : (
+							<label className="wtbf-form-field__radio">
+								<input type="radio" disabled readOnly />
+								<span>{ __( 'Option', 'wiedenroth-technologies-blockforge' ) }</span>
+							</label>
+						) }
+					</fieldset>
+				) : null }
+				{ ! isHeading && ! isCheckbox && ! isRadio ? (
 					<>
 						<span className="wtbf-form-field__label">
 							{ label || __( 'Label', 'wiedenroth-technologies-blockforge' ) }

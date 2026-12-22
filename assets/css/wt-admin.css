@@ -1188,6 +1188,43 @@ body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	margin-top: 2px;
 }
 
+/* Ranking evaluation: keep numeric columns compact so names can wrap. */
+.__SLUG__-wt-table--ranking th:nth-child(2),
+.__SLUG__-wt-table--ranking td:nth-child(2),
+.__SLUG__-wt-table--ranking th:nth-child(3),
+.__SLUG__-wt-table--ranking td:nth-child(3),
+.__SLUG__-wt-table--ranking th:nth-child(4),
+.__SLUG__-wt-table--ranking td:nth-child(4) {
+	width: 1%;
+	white-space: nowrap;
+	vertical-align: top;
+}
+
+.__SLUG__-wt-table--ranking th:first-child,
+.__SLUG__-wt-table--ranking td:first-child,
+.__SLUG__-wt-table--ranking .__SLUG__-wt-table__names-cell {
+	vertical-align: top;
+}
+
+.__SLUG__-wt-table__names {
+	margin: 0;
+}
+
+.__SLUG__-wt-table__names summary {
+	cursor: pointer;
+	color: var(--wt-primary);
+	font-weight: 600;
+}
+
+.__SLUG__-wt-table__names-list {
+	margin-top: 6px;
+	color: var(--wt-text);
+	font-weight: 400;
+	line-height: 1.45;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
 .__SLUG__-wt-table .__SLUG__-wt-table__num,
 .__SLUG__-wt-table .__SLUG__-wt-table__date {
 	display: inline-block;

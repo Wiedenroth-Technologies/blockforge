@@ -572,7 +572,7 @@ class BlockForge_Form_Submissions {
 					continue;
 				}
 				$label = trim( wp_strip_all_tags( (string) ( $row['label'] ?? $id ) ) );
-				$value = trim( (string) ( $row['value'] ?? '' ) );
+				$value = $row['value'] ?? '';
 				if ( ! isset( $fields[ $id ] ) ) {
 					$fields[ $id ] = array(
 						'id'     => $id,
@@ -584,10 +584,22 @@ class BlockForge_Form_Submissions {
 				if ( '' !== $label && $fields[ $id ]['label'] === $id ) {
 					$fields[ $id ]['label'] = $label;
 				}
-				if ( self::is_choice_field_type( $type ) && '' !== $value ) {
-					foreach ( self::split_field_values( $value ) as $part ) {
-						$fields[ $id ]['values'][ $part ] = $part;
+				if ( ! self::is_choice_field_type( $type ) ) {
+					continue;
+				}
+				if ( 'ranking' === $type ) {
+					foreach ( self::parse_ranking_entries( $value ) as $ranked ) {
+						$option_label = (string) $ranked['label'];
+						$fields[ $id ]['values'][ $option_label ] = $option_label;
 					}
+					continue;
+				}
+				$value = trim( (string) $value );
+				if ( '' === $value ) {
+					continue;
+				}
+				foreach ( self::split_field_values( $value ) as $part ) {
+					$fields[ $id ]['values'][ $part ] = $part;
 				}
 			}
 		}
@@ -614,7 +626,7 @@ class BlockForge_Form_Submissions {
 	 * Choice-type fields used for filters and value grouping.
 	 */
 	public static function is_choice_field_type( string $type ): bool {
-		return in_array( sanitize_key( $type ), array( 'select', 'radio', 'checkbox' ), true );
+		return in_array( sanitize_key( $type ), array( 'select', 'radio', 'checkbox', 'ranking' ), true );
 	}
 
 	/**
@@ -622,10 +634,66 @@ class BlockForge_Form_Submissions {
 	 *
 	 * Boolean / single checkboxes (e.g. privacy consent) are not evaluable.
 	 * Select and radio always are; checkbox only when 2+ non-boolean options
-	 * were observed (multi-option groups).
+	 * were observed (multi-option groups). Ranking is evaluated separately.
 	 */
 	public static function is_evaluable_choice_field_type( string $type ): bool {
 		return in_array( sanitize_key( $type ), array( 'select', 'radio' ), true );
+	}
+
+	/**
+	 * Parse a stored ranking field value into ranked option entries.
+	 *
+	 * Accepts the numbered string format (e.g. "1. Option A, 2. Option B"),
+	 * newline-separated variants, and simple arrays of the same strings.
+	 *
+	 * @param mixed $raw Stored field value.
+	 * @return list<array{rank:int,label:string}>
+	 */
+	public static function parse_ranking_entries( $raw ): array {
+		if ( is_array( $raw ) ) {
+			$chunks = array();
+			foreach ( $raw as $item ) {
+				if ( is_array( $item ) ) {
+					continue;
+				}
+				$item = trim( (string) $item );
+				if ( '' !== $item ) {
+					$chunks[] = $item;
+				}
+			}
+			$raw = implode( ', ', $chunks );
+		} else {
+			$raw = (string) $raw;
+		}
+
+		$raw = trim( $raw );
+		if ( '' === $raw ) {
+			return array();
+		}
+
+		$raw = preg_replace( '/\R+/u', ', ', $raw );
+		if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
+			return array();
+		}
+
+		if ( ! preg_match_all( '/(?:^|,\s*)(\d+)\.\s*(.+?)(?=(?:,\s*\d+\.\s*)|$)/u', $raw, $matches, PREG_SET_ORDER ) ) {
+			return array();
+		}
+
+		$out = array();
+		foreach ( $matches as $match ) {
+			$rank  = isset( $match[1] ) ? (int) $match[1] : 0;
+			$label = isset( $match[2] ) ? trim( (string) $match[2] ) : '';
+			if ( $rank < 1 || '' === $label ) {
+				continue;
+			}
+			$out[] = array(
+				'rank'  => $rank,
+				'label' => $label,
+			);
+		}
+
+		return $out;
 	}
 
 	/**
@@ -717,7 +785,18 @@ class BlockForge_Form_Submissions {
 		if ( $id !== $field_id ) {
 			return false;
 		}
-		$raw = trim( (string) ( $row['value'] ?? '' ) );
+		$type = sanitize_key( (string) ( $row['type'] ?? '' ) );
+		$raw  = $row['value'] ?? '';
+		if ( 'ranking' === $type ) {
+			foreach ( self::parse_ranking_entries( $raw ) as $ranked ) {
+				if ( (string) $ranked['label'] === $field_value ) {
+					return true;
+				}
+			}
+			$raw_string = is_scalar( $raw ) ? trim( (string) $raw ) : '';
+			return '' !== $raw_string && $raw_string === $field_value;
+		}
+		$raw = trim( (string) $raw );
 		if ( $raw === $field_value ) {
 			return true;
 		}
@@ -797,7 +876,9 @@ class BlockForge_Form_Submissions {
 	/**
 	 * Evaluation summary for choice fields of one form.
 	 *
-	 * @return array{total:int,fields:list<array{id:string,label:string,type:string,options:list<array{value:string,label:string,count:int,percent:float,names:list<string>}>}>}
+	 * Ranking fields include first-place counts and average rank per option.
+	 *
+	 * @return array{total:int,fields:list<array{id:string,label:string,type:string,options:list<array<string,mixed>>}>}
 	 */
 	public static function evaluation_for_form( string $form_id ): array {
 		$form_id = sanitize_key( $form_id );
@@ -815,7 +896,9 @@ class BlockForge_Form_Submissions {
 			return $empty;
 		}
 
-		/** @var array<string, array{id:string,label:string,type:string,options:array<string, array{value:string,label:string,count:int,names:list<string>}>}> $fields */
+		/**
+		 * @var array<string, array{id:string,label:string,type:string,options:array<string, array{value:string,label:string,count:int,names:list<string>,first_count?:int,rank_sum?:int,ranked_names?:list<array{name:string,rank:int}>}>}> $fields
+		 */
 		$fields = array();
 
 		foreach ( $entry_ids as $entry_id ) {
@@ -845,6 +928,49 @@ class BlockForge_Form_Submissions {
 						'options' => array(),
 					);
 				}
+
+				if ( 'ranking' === $type ) {
+					foreach ( self::parse_ranking_entries( $row['value'] ?? '' ) as $ranked ) {
+						$option_value = (string) $ranked['label'];
+						$rank         = (int) $ranked['rank'];
+						if ( ! isset( $fields[ $id ]['options'][ $option_value ] ) ) {
+							$fields[ $id ]['options'][ $option_value ] = array(
+								'value'         => $option_value,
+								'label'         => $option_value,
+								'count'         => 0,
+								'first_count'   => 0,
+								'rank_sum'      => 0,
+								'names'         => array(),
+								'ranked_names'  => array(),
+							);
+						}
+						++$fields[ $id ]['options'][ $option_value ]['count'];
+						$fields[ $id ]['options'][ $option_value ]['rank_sum'] += $rank;
+						if ( 1 === $rank ) {
+							++$fields[ $id ]['options'][ $option_value ]['first_count'];
+						}
+						if ( '' === $display ) {
+							continue;
+						}
+						$already = false;
+						foreach ( $fields[ $id ]['options'][ $option_value ]['ranked_names'] as $existing ) {
+							if ( (string) $existing['name'] === $display ) {
+								$already = true;
+								break;
+							}
+						}
+						if ( $already ) {
+							continue;
+						}
+						$fields[ $id ]['options'][ $option_value ]['ranked_names'][] = array(
+							'name' => $display,
+							'rank' => $rank,
+						);
+						$fields[ $id ]['options'][ $option_value ]['names'][] = $display;
+					}
+					continue;
+				}
+
 				$raw = trim( (string) ( $row['value'] ?? '' ) );
 				if ( '' === $raw ) {
 					continue;
@@ -869,6 +995,72 @@ class BlockForge_Form_Submissions {
 		$out_fields = array();
 		foreach ( $fields as $field ) {
 			$type = sanitize_key( (string) $field['type'] );
+
+			if ( 'ranking' === $type ) {
+				$options = array_values( $field['options'] );
+				usort(
+					$options,
+					static function ( array $a, array $b ): int {
+						$first_a = (int) ( $a['first_count'] ?? 0 );
+						$first_b = (int) ( $b['first_count'] ?? 0 );
+						if ( $first_a !== $first_b ) {
+							return $first_b <=> $first_a;
+						}
+						$count_a = (int) $a['count'];
+						$count_b = (int) $b['count'];
+						$avg_a   = $count_a > 0 ? ( (int) ( $a['rank_sum'] ?? 0 ) / $count_a ) : PHP_FLOAT_MAX;
+						$avg_b   = $count_b > 0 ? ( (int) ( $b['rank_sum'] ?? 0 ) / $count_b ) : PHP_FLOAT_MAX;
+						$avg_cmp = $avg_a <=> $avg_b;
+						if ( 0 !== $avg_cmp ) {
+							return $avg_cmp;
+						}
+						if ( $count_a !== $count_b ) {
+							return $count_b <=> $count_a;
+						}
+						return strcasecmp( (string) $a['label'], (string) $b['label'] );
+					}
+				);
+				$mapped = array();
+				foreach ( $options as $option ) {
+					$count = (int) $option['count'];
+					if ( $count < 1 ) {
+						continue;
+					}
+					$ranked_names = isset( $option['ranked_names'] ) && is_array( $option['ranked_names'] )
+						? array_values( $option['ranked_names'] )
+						: array();
+					usort(
+						$ranked_names,
+						static function ( array $a, array $b ): int {
+							if ( (int) $a['rank'] === (int) $b['rank'] ) {
+								return strcasecmp( (string) $a['name'], (string) $b['name'] );
+							}
+							return (int) $a['rank'] <=> (int) $b['rank'];
+						}
+					);
+					$mapped[] = array(
+						'value'       => (string) $option['value'],
+						'label'       => (string) $option['label'],
+						'count'       => $count,
+						'percent'     => $total > 0 ? round( ( $count / $total ) * 100, 1 ) : 0.0,
+						'first_count' => (int) ( $option['first_count'] ?? 0 ),
+						'avg_rank'    => round( ( (int) ( $option['rank_sum'] ?? 0 ) ) / $count, 1 ),
+						'names'        => array_values( $option['names'] ),
+						'ranked_names' => $ranked_names,
+					);
+				}
+				if ( array() === $mapped ) {
+					continue;
+				}
+				$out_fields[] = array(
+					'id'      => (string) $field['id'],
+					'label'   => (string) $field['label'],
+					'type'    => 'ranking',
+					'options' => $mapped,
+				);
+				continue;
+			}
+
 			/*
 			 * Evaluate select/radio always. Checkbox in BlockForge is a boolean
 			 * consent control; only treat it as evaluable when 2+ distinct

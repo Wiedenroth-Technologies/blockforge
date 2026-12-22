@@ -791,6 +791,61 @@ class BlockForge_Image_Optimizer {
 	}
 
 	/**
+	 * Resolve a media URL for attachment_url_to_postid().
+	 *
+	 * to_query_src() stores compact site-relative paths (e.g. /wp-content/uploads/…).
+	 * WordPress' attachment_url_to_postid() requires a full URL matching uploads baseurl.
+	 *
+	 * @param string $url Absolute or site-relative URL.
+	 */
+	private function absolute_attachment_url( string $url ): string {
+		$url = trim( $url );
+		if ( '' === $url ) {
+			return '';
+		}
+
+		if ( str_starts_with( $url, '//' ) ) {
+			return ( is_ssl() ? 'https:' : 'http:' ) . $url;
+		}
+
+		$parts = wp_parse_url( $url );
+		if ( is_array( $parts ) && ! empty( $parts['scheme'] ) && ! empty( $parts['host'] ) ) {
+			return $url;
+		}
+
+		if ( ! str_starts_with( $url, '/' ) ) {
+			return $url;
+		}
+
+		$uploads = wp_get_upload_dir();
+		if ( empty( $uploads['error'] ) ) {
+			$baseurl   = untrailingslashit( (string) $uploads['baseurl'] );
+			$base_path = wp_parse_url( $baseurl, PHP_URL_PATH );
+			$base_path = is_string( $base_path ) ? untrailingslashit( $base_path ) : '';
+
+			// Preferred: rebuild from uploads baseurl (matches to_query_src; no home-path doubling).
+			if ( '' !== $base_path && str_starts_with( $url, $base_path . '/' ) ) {
+				return $baseurl . substr( $url, strlen( $base_path ) );
+			}
+			if ( '' !== $base_path && $url === $base_path ) {
+				return $baseurl;
+			}
+		}
+
+		$home      = untrailingslashit( home_url() );
+		$home_path = wp_parse_url( $home, PHP_URL_PATH );
+		$home_path = is_string( $home_path ) ? untrailingslashit( $home_path ) : '';
+
+		// Subdirectory installs: if $url already includes the home path prefix, prepend origin only.
+		if ( '' !== $home_path && ( $url === $home_path || str_starts_with( $url, $home_path . '/' ) ) ) {
+			$origin = (string) preg_replace( '#^(https?://[^/]+).*$#', '$1', $home );
+			return $origin . $url;
+		}
+
+		return $home . $url;
+	}
+
+	/**
 	 * @param string $url URL.
 	 */
 	private function attachment_id_from_url( string $url ): int {
@@ -799,12 +854,14 @@ class BlockForge_Image_Optimizer {
 			return $this->ids[ $key ];
 		}
 
-		$id = attachment_url_to_postid( $url );
+		$lookup = $this->absolute_attachment_url( $url );
+
+		$id = attachment_url_to_postid( $lookup );
 		if ( $id < 1 ) {
-			$stripped = preg_replace( '/-\d+x\d+(?=\.[a-zA-Z0-9]+$)/', '', $url );
-			$stripped = is_string( $stripped ) ? $stripped : $url;
+			$stripped = preg_replace( '/-\d+x\d+(?=\.[a-zA-Z0-9]+$)/', '', $lookup );
+			$stripped = is_string( $stripped ) ? $stripped : $lookup;
 			$stripped = preg_replace( '/-scaled(?=\.[a-zA-Z0-9]+$)/', '', $stripped );
-			if ( is_string( $stripped ) && $stripped !== $url ) {
+			if ( is_string( $stripped ) && $stripped !== $lookup ) {
 				$id = attachment_url_to_postid( $stripped );
 			}
 		}

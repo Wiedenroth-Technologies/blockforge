@@ -2968,3 +2968,97 @@ msgstr "Optional. Wenn gesetzt, verlinken Cover und Titel auf diese Adresse stat
 #: src/file-card/edit.js
 msgid "Open in new tab"
 msgstr "In neuem Tab öffnen"
+
+#: src/form-field/edit.js
+msgid "Radio"
+msgstr "Radio"
+
+#: src/form-field/edit.js
+msgid "Option"
+msgstr "Option"
+
+#: includes/class-form-submissions.php
+msgid "Unknown form"
+msgstr "Unbekanntes Formular"
+
+#: includes/class-form-submissions.php
+msgid "Entry #%d"
+msgstr "Eintrag #%d"
+
+#: includes/class-form-submissions.php
+msgid "Entry ID"
+msgstr "Eintrags-ID"
+
+#: includes/class-form-submissions.php
+msgid "Submitted"
+msgstr "Eingereicht"
+
+#: includes/class-form-submissions.php
+msgid "The export could not be started."
+msgstr "Der Export konnte nicht gestartet werden."
+
+#: includes/admin/views/tabs/forms.php
+msgid "Form evaluation"
+msgstr "Formularauswertung"
+
+#: includes/admin/views/tabs/forms.php
+msgid "%d submission for this form."
+msgid_plural "%d submissions for this form."
+msgstr[0] "%d Einsendung für dieses Formular."
+msgstr[1] "%d Einsendungen für dieses Formular."
+
+#: includes/admin/views/tabs/forms.php
+msgid "No choice fields to evaluate yet."
+msgstr "Noch keine Auswahlfelder zur Auswertung."
+
+#: includes/admin/views/tabs/forms.php
+msgid "Select, radio, and checkbox answers appear here with counts once submissions exist."
+msgstr "Antworten von Auswahl-, Radio- und Checkbox-Feldern erscheinen hier mit Anzahlen, sobald Einsendungen vorliegen."
+
+#: includes/admin/views/tabs/forms.php
+msgid "Count"
+msgstr "Anzahl"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Share"
+msgstr "Anteil"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Submitters"
+msgstr "Absender"
+
+#: includes/admin/views/tabs/forms.php
+msgid "All forms"
+msgstr "Alle Formulare"
+
+#: includes/admin/views/tabs/forms.php
+msgid "%1$s (%2$d)"
+msgstr "%1$s (%2$d)"
+
+#: includes/admin/views/tabs/forms.php
+msgid "All fields"
+msgstr "Alle Felder"
+
+#: includes/admin/views/tabs/forms.php
+msgid "All values"
+msgstr "Alle Werte"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Field value"
+msgstr "Feldwert"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Apply filter"
+msgstr "Filter anwenden"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: includes/admin/views/tabs/forms.php
+msgid "Export CSV"
+msgstr "CSV exportieren"
+
+#: includes/admin/views/tabs/forms.php
+msgid "No submissions match the current filter."
+msgstr "Keine Einsendungen entsprechen dem aktuellen Filter."

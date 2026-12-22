@@ -8,6 +8,9 @@ function fieldValue( el ) {
 	if ( el instanceof HTMLInputElement && el.type === 'checkbox' ) {
 		return el.checked ? el.value || '1' : '';
 	}
+	if ( el instanceof HTMLInputElement && el.type === 'radio' ) {
+		return el.checked ? el.value || '' : null;
+	}
 	return el.value || '';
 }
 
@@ -25,7 +28,14 @@ function syncValues( form, context ) {
 		if ( ! name || name.startsWith( 'wtbf_' ) || name.startsWith( 'sentrygate' ) ) {
 			return;
 		}
-		values[ name ] = fieldValue( el );
+		const next = fieldValue( el );
+		if ( next === null ) {
+			if ( ! Object.prototype.hasOwnProperty.call( values, name ) ) {
+				values[ name ] = '';
+			}
+			return;
+		}
+		values[ name ] = next;
 	} );
 	context.values = values;
 	applyConditionalVisibility( form, values );
@@ -191,6 +201,15 @@ store(
 					}
 					if ( el.type === 'checkbox' ) {
 						values[ name ] = el.checked ? el.value || '1' : '';
+						return;
+					}
+					if ( el.type === 'radio' ) {
+						if ( ! Object.prototype.hasOwnProperty.call( values, name ) ) {
+							values[ name ] = '';
+						}
+						if ( el.checked ) {
+							values[ name ] = el.value || '';
+						}
 						return;
 					}
 					values[ name ] = el.value;

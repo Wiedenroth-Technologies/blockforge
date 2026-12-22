@@ -1206,23 +1206,88 @@ body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	vertical-align: top;
 }
 
-.__SLUG__-wt-table__names {
+.__SLUG__-wt-table__names-cell {
+	vertical-align: middle;
+}
+
+.__SLUG__-wt-table__empty {
+	display: inline-block;
+	min-width: 1ch;
+	color: var(--wt-muted);
+}
+
+.__SLUG__-wt-table__submitters-btn {
+	appearance: none;
+	display: inline;
 	margin: 0;
-}
-
-.__SLUG__-wt-table__names summary {
-	cursor: pointer;
+	padding: 0;
+	border: 0;
+	background: transparent;
 	color: var(--wt-primary);
+	font: inherit;
 	font-weight: 600;
+	line-height: 1.35;
+	text-align: left;
+	cursor: pointer;
 }
 
-.__SLUG__-wt-table__names-list {
-	margin-top: 6px;
+.__SLUG__-wt-table__submitters-btn:hover,
+.__SLUG__-wt-table__submitters-btn:focus {
+	text-decoration: underline;
 	color: var(--wt-text);
-	font-weight: 400;
-	line-height: 1.45;
-	white-space: normal;
+}
+
+.__SLUG__-wt-dialog__panel--submitters {
+	width: min(560px, 100%);
+	max-width: 560px;
+}
+
+.__SLUG__-wt-submitters-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: min(50vh, 22rem);
+	overflow: auto;
+}
+
+.__SLUG__-wt-submitters-list__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 10px;
+	border: 1px solid var(--wt-border);
+	border-radius: 10px;
+	background: var(--wt-bg);
+	color: var(--wt-text);
+	font-size: 13px;
+	line-height: 1.4;
 	overflow-wrap: anywhere;
+}
+
+.__SLUG__-wt-submitters-list__rank {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2rem;
+	padding: 2px 6px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--wt-primary) 12%, transparent);
+	color: var(--wt-primary);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.3;
+}
+
+.__SLUG__-wt-submitters-list__name {
+	flex: 1 1 auto;
+	min-width: 0;
 }
 
 .__SLUG__-wt-table .__SLUG__-wt-table__num,

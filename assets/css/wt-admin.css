@@ -329,6 +329,12 @@ body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	font-weight: 600;
 }
 
+/* Flush cards: field subheadings align with table cell / head inset. */
+.__SLUG__-wt-card--flush .__SLUG__-wt-table-wrap > .__SLUG__-wt-card__section {
+	margin: 0;
+	padding: 16px 16px 8px;
+}
+
 .__SLUG__-wt-card__text,
 .__SLUG__-wt-card__tip {
 	margin: 0;
@@ -363,6 +369,24 @@ body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	margin-top: var(--wt-space);
 	padding-top: 0;
 	border-top: 0;
+}
+
+/* Flush cards: padded footer for pagination (matches table / head inset). */
+.__SLUG__-wt-card--flush > .__SLUG__-wt-card__footer {
+	margin: 0;
+	padding: 16px 16px 20px;
+	border-top: 1px solid var(--wt-border);
+}
+
+.__SLUG__-wt-card--flush > .__SLUG__-wt-card__footer > .__SLUG__-wt-pagination,
+.__SLUG__-wt-card--flush > .__SLUG__-wt-pagination {
+	margin: 0;
+	padding: 0;
+}
+
+.__SLUG__-wt-card--flush > .__SLUG__-wt-pagination {
+	padding: 16px 16px 20px;
+	border-top: 1px solid var(--wt-border);
 }
 
 
@@ -1356,7 +1380,10 @@ body.__SLUG__-wt-screen.folded .__SLUG__-wt-inbox__backdrop {
 	.__SLUG__-wt-pagination {
 		flex-direction: column;
 		align-items: stretch;
-		padding: 14px 18px;
+	}
+
+	.__SLUG__-wt-card--flush > .__SLUG__-wt-pagination {
+		padding: 14px 16px 18px;
 	}
 
 	.__SLUG__-wt-pagination__controls {

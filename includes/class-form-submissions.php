@@ -611,10 +611,60 @@ class BlockForge_Form_Submissions {
 	}
 
 	/**
-	 * Choice-type fields used for evaluation grouping.
+	 * Choice-type fields used for filters and value grouping.
 	 */
 	public static function is_choice_field_type( string $type ): bool {
 		return in_array( sanitize_key( $type ), array( 'select', 'radio', 'checkbox' ), true );
+	}
+
+	/**
+	 * Multi-option choice fields included in Form evaluation.
+	 *
+	 * Boolean / single checkboxes (e.g. privacy consent) are not evaluable.
+	 * Select and radio always are; checkbox only when 2+ non-boolean options
+	 * were observed (multi-option groups).
+	 */
+	public static function is_evaluable_choice_field_type( string $type ): bool {
+		return in_array( sanitize_key( $type ), array( 'select', 'radio' ), true );
+	}
+
+	/**
+	 * Whether aggregated checkbox options look like a multi-choice group.
+	 *
+	 * @param array<string, mixed> $options Option map keyed by observed value.
+	 */
+	public static function is_multi_option_checkbox_field( array $options ): bool {
+		if ( count( $options ) < 2 ) {
+			return false;
+		}
+
+		$normalized = array();
+		foreach ( array_keys( $options ) as $value ) {
+			$normalized[] = strtolower( trim( (string) $value ) );
+		}
+		$normalized = array_values( array_unique( $normalized ) );
+		sort( $normalized );
+
+		if ( count( $normalized ) < 2 ) {
+			return false;
+		}
+
+		$yes = strtolower( __( 'Yes', 'wiedenroth-technologies-blockforge' ) );
+		$no  = strtolower( __( 'No', 'wiedenroth-technologies-blockforge' ) );
+		$boolean_sets = array(
+			array( '0', '1' ),
+			array( 'no', 'yes' ),
+			array( $no, $yes ),
+		);
+		foreach ( $boolean_sets as $pair ) {
+			$pair = array_values( array_unique( $pair ) );
+			sort( $pair );
+			if ( $normalized === $pair ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -818,6 +868,17 @@ class BlockForge_Form_Submissions {
 
 		$out_fields = array();
 		foreach ( $fields as $field ) {
+			$type = sanitize_key( (string) $field['type'] );
+			/*
+			 * Evaluate select/radio always. Checkbox in BlockForge is a boolean
+			 * consent control; only treat it as evaluable when 2+ distinct
+			 * non-boolean options appear (future multi-option groups).
+			 */
+			if ( ! self::is_evaluable_choice_field_type( $type ) ) {
+				if ( 'checkbox' !== $type || ! self::is_multi_option_checkbox_field( $field['options'] ) ) {
+					continue;
+				}
+			}
 			$options = array_values( $field['options'] );
 			usort(
 				$options,

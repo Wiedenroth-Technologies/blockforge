@@ -811,7 +811,8 @@ class BlockForge_Form {
 				$subject .= ': ' . $clean['subject'];
 			}
 
-			$rows = array();
+			$rows      = array();
+			$name_rows = array();
 			foreach ( $fields as $field ) {
 				$id   = self::field_id( $field );
 				$type = self::field_type( $field );
@@ -847,18 +848,17 @@ class BlockForge_Form {
 					'label' => $label,
 					'value' => $value,
 				);
+				$name_rows[] = array(
+					'id'    => $id,
+					'label' => $label,
+					'value' => $value,
+				);
 				if ( 'email' === $type && '' === $reply && is_email( $value ) ) {
 					$reply = $value;
 				}
-				if ( 'name' === $id && '' === $reply_n ) {
-					$reply_n = $value;
-				}
-				if ( 'firstname' === $id && '' === $reply_n ) {
-					$reply_n = $value;
-				}
-				if ( 'lastname' === $id && '' !== $value ) {
-					$reply_n = trim( $reply_n . ' ' . $value );
-				}
+			}
+			if ( class_exists( 'BlockForge_Form_Submissions', false ) ) {
+				$reply_n = BlockForge_Form_Submissions::extract_sender_name( $name_rows );
 			}
 
 			$page = $post_id > 0 ? (string) get_permalink( $post_id ) : '';

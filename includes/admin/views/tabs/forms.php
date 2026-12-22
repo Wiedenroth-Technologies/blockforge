@@ -100,10 +100,7 @@ return static function ( array $blockforge_ctx ): void {
 				admin_url( 'admin-post.php?action=blockforge_delete_form_entry&entry=' . $entry->ID . '&tab=' . rawurlencode( $inbox_tab ) ),
 				'blockforge_delete_form_entry_' . $entry->ID
 			);
-			$entry_title = get_the_title( $entry );
-			if ( '' === $entry_title ) {
-				$entry_title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
-			}
+			$entry_title = BlockForge_Form_Submissions::entry_display_title( $entry->ID );
 			?>
 			<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 				<?php
@@ -615,10 +612,7 @@ return static function ( array $blockforge_ctx ): void {
 							if ( ! $post instanceof WP_Post ) {
 								continue;
 							}
-							$title = get_the_title( $post );
-							if ( '' === $title ) {
-								$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
-							}
+							$title = BlockForge_Form_Submissions::entry_display_title( $post_id );
 							$row_form_id = (string) get_post_meta( $post_id, '_wtbf_form_id', true );
 							$subject     = (string) get_post_meta( $post_id, '_wtbf_form_subject', true );
 							$email       = (string) get_post_meta( $post_id, '_wtbf_form_email', true );

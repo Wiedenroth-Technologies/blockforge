@@ -318,7 +318,7 @@ return static function ( array $blockforge_ctx ): void {
 	);
 	$clear_url = BlockForge_Form_Submissions::admin_url( array( 'tab' => $inbox_tab ) );
 	?>
-	<?php if ( '' !== $filter_form ) : ?>
+	<?php if ( '' !== $filter_form && array() !== $evaluation['fields'] ) : ?>
 		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 			<?php
 			$ui->heading(
@@ -331,61 +331,50 @@ return static function ( array $blockforge_ctx ): void {
 			);
 			?>
 			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
-				<?php if ( array() === $evaluation['fields'] ) : ?>
-					<?php
-					BlockForge_Admin::empty_state(
-						$ui,
-						__( 'No choice fields to evaluate yet.', 'wiedenroth-technologies-blockforge' ),
-						__( 'Select, radio, and checkbox answers appear here with counts once submissions exist.', 'wiedenroth-technologies-blockforge' ),
-						'list'
-					);
-					?>
-				<?php else : ?>
-					<?php foreach ( $evaluation['fields'] as $eval_field ) : ?>
-						<div class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>">
-							<p class="<?php echo esc_attr( $ui->cls( 'card__text' ) ); ?>">
-								<strong><?php echo esc_html( (string) $eval_field['label'] ); ?></strong>
-							</p>
-						</div>
-						<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
-							<thead>
+				<?php foreach ( $evaluation['fields'] as $eval_field ) : ?>
+					<div class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>">
+						<p class="<?php echo esc_attr( $ui->cls( 'card__text' ) ); ?>">
+							<strong><?php echo esc_html( (string) $eval_field['label'] ); ?></strong>
+						</p>
+					</div>
+					<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+						<thead>
+							<tr>
+								<th scope="col"><?php esc_html_e( 'Option', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Count', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Share', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Submitters', 'wiedenroth-technologies-blockforge' ); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( $eval_field['options'] as $option ) : ?>
 								<tr>
-									<th scope="col"><?php esc_html_e( 'Option', 'wiedenroth-technologies-blockforge' ); ?></th>
-									<th scope="col"><?php esc_html_e( 'Count', 'wiedenroth-technologies-blockforge' ); ?></th>
-									<th scope="col"><?php esc_html_e( 'Share', 'wiedenroth-technologies-blockforge' ); ?></th>
-									<th scope="col"><?php esc_html_e( 'Submitters', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="row">
+										<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>">
+											<?php echo esc_html( (string) $option['label'] ); ?>
+										</span>
+									</th>
+									<td>
+										<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+											<?php echo esc_html( (string) (int) $option['count'] ); ?>
+										</span>
+									</td>
+									<td>
+										<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+											<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
+										</span>
+									</td>
+									<td>
+										<?php
+										$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
+										echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
+										?>
+									</td>
 								</tr>
-							</thead>
-							<tbody>
-								<?php foreach ( $eval_field['options'] as $option ) : ?>
-									<tr>
-										<th scope="row">
-											<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>">
-												<?php echo esc_html( (string) $option['label'] ); ?>
-											</span>
-										</th>
-										<td>
-											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
-												<?php echo esc_html( (string) (int) $option['count'] ); ?>
-											</span>
-										</td>
-										<td>
-											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
-												<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
-											</span>
-										</td>
-										<td>
-											<?php
-											$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
-											echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
-											?>
-										</td>
-									</tr>
-								<?php endforeach; ?>
-							</tbody>
-						</table>
-					<?php endforeach; ?>
-				<?php endif; ?>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	<?php endif; ?>
@@ -541,34 +530,38 @@ return static function ( array $blockforge_ctx ): void {
 				</table>
 			<?php endif; ?>
 		</div>
-		<?php
-		$pagination_args = array(
-			'tab' => $inbox_tab,
-		);
-		if ( '' !== $filter_form ) {
-			$pagination_args['form'] = $filter_form;
-		}
-		if ( '' !== $filter_field ) {
-			$pagination_args['field'] = $filter_field;
-		}
-		if ( '' !== $filter_value ) {
-			$pagination_args['value'] = $filter_value;
-		}
-		$ui->pagination(
-			$page,
-			$pages,
-			$total_items,
-			$per_page,
-			array(
-				'base' => add_query_arg(
-					array_merge(
-						$pagination_args,
-						array( 'paged' => '%#%' )
+		<?php if ( $total_items > 0 ) : ?>
+			<div class="<?php echo esc_attr( $ui->cls( 'card__footer' ) ); ?>">
+				<?php
+				$pagination_args = array(
+					'tab' => $inbox_tab,
+				);
+				if ( '' !== $filter_form ) {
+					$pagination_args['form'] = $filter_form;
+				}
+				if ( '' !== $filter_field ) {
+					$pagination_args['field'] = $filter_field;
+				}
+				if ( '' !== $filter_value ) {
+					$pagination_args['value'] = $filter_value;
+				}
+				$ui->pagination(
+					$page,
+					$pages,
+					$total_items,
+					$per_page,
+					array(
+						'base' => add_query_arg(
+							array_merge(
+								$pagination_args,
+								array( 'paged' => '%#%' )
+							)
+						),
 					)
-				),
-			)
-		);
-		?>
+				);
+				?>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 };

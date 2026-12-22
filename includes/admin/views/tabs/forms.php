@@ -361,6 +361,39 @@ return static function ( array $blockforge_ctx ): void {
 						</thead>
 						<tbody>
 							<?php foreach ( $eval_field['options'] as $option ) : ?>
+								<?php
+								$submitter_items = array();
+								if ( $is_ranking ) {
+									$ranked_names = isset( $option['ranked_names'] ) && is_array( $option['ranked_names'] )
+										? $option['ranked_names']
+										: array();
+									foreach ( $ranked_names as $ranked_name ) {
+										if ( ! is_array( $ranked_name ) ) {
+											continue;
+										}
+										$name = trim( (string) ( $ranked_name['name'] ?? '' ) );
+										if ( '' === $name ) {
+											continue;
+										}
+										$item = array( 'name' => $name );
+										$rank = (int) ( $ranked_name['rank'] ?? 0 );
+										if ( $rank > 0 ) {
+											$item['rank'] = $rank;
+										}
+										$submitter_items[] = $item;
+									}
+								} else {
+									$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
+									foreach ( $names as $name ) {
+										$name = trim( (string) $name );
+										if ( '' === $name ) {
+											continue;
+										}
+										$submitter_items[] = array( 'name' => $name );
+									}
+								}
+								$submitter_count = count( $submitter_items );
+								?>
 								<tr>
 									<th scope="row">
 										<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>">
@@ -392,56 +425,6 @@ return static function ( array $blockforge_ctx ): void {
 												?>
 											</span>
 										</td>
-										<td class="<?php echo esc_attr( $ui->cls( 'table__names-cell' ) ); ?>">
-											<?php
-											$ranked_names = isset( $option['ranked_names'] ) && is_array( $option['ranked_names'] )
-												? $option['ranked_names']
-												: array();
-											$formatted_names = array();
-											foreach ( $ranked_names as $ranked_name ) {
-												if ( ! is_array( $ranked_name ) ) {
-													continue;
-												}
-												$name = trim( (string) ( $ranked_name['name'] ?? '' ) );
-												$rank = (int) ( $ranked_name['rank'] ?? 0 );
-												if ( '' === $name ) {
-													continue;
-												}
-												$formatted_names[] = $rank > 0
-													? sprintf(
-														/* translators: 1: submitter name, 2: rank position */
-														__( '%1$s (#%2$d)', 'wiedenroth-technologies-blockforge' ),
-														$name,
-														$rank
-													)
-													: $name;
-											}
-											if ( array() === $formatted_names ) {
-												echo esc_html( '—' );
-											} elseif ( count( $formatted_names ) <= 12 ) {
-												echo esc_html( implode( ', ', $formatted_names ) );
-											} else {
-												?>
-												<details class="<?php echo esc_attr( $ui->cls( 'table__names' ) ); ?>">
-													<summary>
-														<?php
-														echo esc_html(
-															sprintf(
-																/* translators: %d: number of submitters */
-																_n( '%d submitter', '%d submitters', count( $formatted_names ), 'wiedenroth-technologies-blockforge' ),
-																count( $formatted_names )
-															)
-														);
-														?>
-													</summary>
-													<div class="<?php echo esc_attr( $ui->cls( 'table__names-list' ) ); ?>">
-														<?php echo esc_html( implode( ', ', $formatted_names ) ); ?>
-													</div>
-												</details>
-												<?php
-											}
-											?>
-										</td>
 									<?php else : ?>
 										<td>
 											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
@@ -453,19 +436,79 @@ return static function ( array $blockforge_ctx ): void {
 												<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
 											</span>
 										</td>
-										<td>
-											<?php
-											$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
-											echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
-											?>
-										</td>
 									<?php endif; ?>
+									<td class="<?php echo esc_attr( $ui->cls( 'table__names-cell' ) ); ?>">
+										<?php if ( 0 === $submitter_count ) : ?>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__empty' ) ); ?>"></span>
+										<?php else : ?>
+											<?php
+											$submitters_json = wp_json_encode( $submitter_items );
+											if ( false === $submitters_json ) {
+												$submitters_json = '[]';
+											}
+											?>
+											<button
+												type="button"
+												class="<?php echo esc_attr( $ui->cls( 'table__submitters-btn' ) ); ?>"
+												data-wt-submitters
+												data-wt-option="<?php echo esc_attr( (string) $option['label'] ); ?>"
+												data-wt-field="<?php echo esc_attr( (string) $eval_field['label'] ); ?>"
+												data-wt-items="<?php echo esc_attr( $submitters_json ); ?>"
+											>
+												<?php
+												echo esc_html(
+													sprintf(
+														/* translators: %d: number of submitters */
+														_n( '%d submitter', '%d submitters', $submitter_count, 'wiedenroth-technologies-blockforge' ),
+														$submitter_count
+													)
+												);
+												?>
+											</button>
+										<?php endif; ?>
+									</td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>
 					</table>
 				<?php endforeach; ?>
 			</div>
+			<dialog
+				class="<?php echo esc_attr( $ui->cls( 'dialog' ) ); ?>"
+				data-wt-submitters-dialog
+				aria-labelledby="blockforge-submitters-title"
+			>
+				<div class="<?php echo esc_attr( $ui->cls( 'dialog__panel', 'submitters' ) ); ?>" data-wt-submitters-panel>
+					<div class="<?php echo esc_attr( $ui->cls( 'dialog__head' ) ); ?>">
+						<div>
+							<h2
+								class="<?php echo esc_attr( $ui->cls( 'dialog__title' ) ); ?>"
+								id="blockforge-submitters-title"
+								data-wt-submitters-title
+							></h2>
+							<p class="<?php echo esc_attr( $ui->cls( 'dialog__text' ) ); ?>" data-wt-submitters-meta></p>
+						</div>
+						<button
+							type="button"
+							class="<?php echo esc_attr( $ui->cls( 'dialog__close' ) ); ?>"
+							data-wt-submitters-close
+							aria-label="<?php esc_attr_e( 'Close', 'wiedenroth-technologies-blockforge' ); ?>"
+						>&times;</button>
+					</div>
+					<div class="<?php echo esc_attr( $ui->cls( 'dialog__body' ) ); ?>">
+						<ul class="<?php echo esc_attr( $ui->cls( 'submitters-list' ) ); ?>" data-wt-submitters-list></ul>
+					</div>
+					<div class="<?php echo esc_attr( $ui->cls( 'dialog__footer' ) ); ?>">
+						<button
+							type="button"
+							class="<?php echo esc_attr( $ui->cls( 'btn', 'secondary' ) ); ?>"
+							data-wt-submitters-close
+						>
+							<?php esc_html_e( 'Close', 'wiedenroth-technologies-blockforge' ); ?>
+						</button>
+					</div>
+				</div>
+			</dialog>
 		</div>
 	<?php endif; ?>
 

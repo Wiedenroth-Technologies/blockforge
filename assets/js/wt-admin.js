@@ -404,12 +404,136 @@
 		window.addEventListener('beforeunload', onBeforeUnload);
 	}
 
+	/**
+	 * Form evaluation: open submitters in a native <dialog> instead of inline details.
+	 */
+	function bootSubmittersDialog() {
+		if (!isOwnScreen()) {
+			return;
+		}
+
+		var dialog = document.querySelector('[data-wt-submitters-dialog]');
+		if (!dialog || typeof dialog.showModal !== 'function') {
+			return;
+		}
+
+		var titleEl = dialog.querySelector('[data-wt-submitters-title]');
+		var metaEl = dialog.querySelector('[data-wt-submitters-meta]');
+		var listEl = dialog.querySelector('[data-wt-submitters-list]');
+		var panelEl = dialog.querySelector('[data-wt-submitters-panel]');
+		var itemClass = cfg.slug + '-wt-submitters-list__item';
+		var rankClass = cfg.slug + '-wt-submitters-list__rank';
+		var nameClass = cfg.slug + '-wt-submitters-list__name';
+
+		function closeDialog() {
+			if (dialog.open) {
+				dialog.close();
+			}
+		}
+
+		function parseItems(raw) {
+			if (!raw) {
+				return [];
+			}
+			try {
+				var parsed = JSON.parse(raw);
+				return Array.isArray(parsed) ? parsed : [];
+			} catch (err) {
+				return [];
+			}
+		}
+
+		function renderList(items) {
+			if (!listEl) {
+				return;
+			}
+			while (listEl.firstChild) {
+				listEl.removeChild(listEl.firstChild);
+			}
+
+			items.forEach(function (item) {
+				if (!item || typeof item !== 'object') {
+					return;
+				}
+				var name = typeof item.name === 'string' ? item.name.trim() : '';
+				if (!name) {
+					return;
+				}
+
+				var li = document.createElement('li');
+				li.className = itemClass;
+
+				var rank = parseInt(item.rank, 10);
+				if (rank > 0) {
+					var badge = document.createElement('span');
+					badge.className = rankClass;
+					badge.textContent = '#' + String(rank);
+					li.appendChild(badge);
+				}
+
+				var nameSpan = document.createElement('span');
+				nameSpan.className = nameClass;
+				nameSpan.textContent = name;
+				li.appendChild(nameSpan);
+
+				listEl.appendChild(li);
+			});
+		}
+
+		document.addEventListener('click', function (event) {
+			var trigger = event.target && event.target.closest
+				? event.target.closest('[data-wt-submitters]')
+				: null;
+			if (!trigger || !document.body.contains(trigger)) {
+				return;
+			}
+
+			event.preventDefault();
+
+			var optionLabel = trigger.getAttribute('data-wt-option') || '';
+			var fieldLabel = trigger.getAttribute('data-wt-field') || '';
+			var countLabel = (trigger.textContent || '').trim();
+			var items = parseItems(trigger.getAttribute('data-wt-items'));
+
+			if (titleEl) {
+				titleEl.textContent = optionLabel;
+			}
+			if (metaEl) {
+				metaEl.textContent = fieldLabel && countLabel
+					? fieldLabel + ' · ' + countLabel
+					: (fieldLabel || countLabel);
+			}
+			renderList(items);
+
+			if (!dialog.open) {
+				dialog.showModal();
+			}
+		});
+
+		dialog.addEventListener('click', function (event) {
+			if (event.target === dialog) {
+				closeDialog();
+				return;
+			}
+			if (panelEl && event.target === panelEl) {
+				return;
+			}
+			var closer = event.target && event.target.closest
+				? event.target.closest('[data-wt-submitters-close]')
+				: null;
+			if (closer && dialog.contains(closer)) {
+				closeDialog();
+			}
+		});
+	}
+
 	function boot() {
 		if (!isOwnScreen()) {
 			return;
 		}
 		bootInbox();
 		bootSaveBar();
+		bootSubmittersDialog();
 	}
 
 	if (document.readyState === 'loading') {

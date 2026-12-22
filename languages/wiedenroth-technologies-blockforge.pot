@@ -538,6 +538,38 @@ msgstr ""
 msgid "Submitters"
 msgstr ""
 
+#: includes/admin/views/tabs/forms.php
+msgid "First choices"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php
+msgid "Avg. place"
+msgstr ""
+
+#: includes/admin/views/tabs/forms.php
+msgid "Mentions"
+msgstr ""
+
+#. translators: 1: mention count, 2: percentage share
+#: includes/admin/views/tabs/forms.php
+#, php-format
+msgid "%1$d (%2$s%%)"
+msgstr ""
+
+#. translators: 1: submitter name, 2: rank position
+#: includes/admin/views/tabs/forms.php
+#, php-format
+msgid "%1$s (#%2$d)"
+msgstr ""
+
+#. translators: %d: number of submitters
+#: includes/admin/views/tabs/forms.php
+#, php-format
+msgid "%d submitter"
+msgid_plural "%d submitters"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/admin/views/tabs/forms.php:400
 #: includes/class-blockforge-options.php:128
 #: includes/class-form-submissions.php:364

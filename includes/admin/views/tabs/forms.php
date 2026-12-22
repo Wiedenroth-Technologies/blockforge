@@ -332,17 +332,30 @@ return static function ( array $blockforge_ctx ): void {
 			?>
 			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
 				<?php foreach ( $evaluation['fields'] as $eval_field ) : ?>
+					<?php
+					$eval_type     = sanitize_key( (string) ( $eval_field['type'] ?? '' ) );
+					$is_ranking    = ( 'ranking' === $eval_type );
+					$table_classes = $is_ranking
+						? $ui->cls( 'table', 'ranking' )
+						: $ui->cls( 'table' );
+					?>
 					<div class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>">
 						<p class="<?php echo esc_attr( $ui->cls( 'card__text' ) ); ?>">
 							<strong><?php echo esc_html( (string) $eval_field['label'] ); ?></strong>
 						</p>
 					</div>
-					<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+					<table class="<?php echo esc_attr( $table_classes ); ?>">
 						<thead>
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Option', 'wiedenroth-technologies-blockforge' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'Count', 'wiedenroth-technologies-blockforge' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'Share', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<?php if ( $is_ranking ) : ?>
+									<th scope="col"><?php esc_html_e( 'First choices', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Avg. place', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Mentions', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<?php else : ?>
+									<th scope="col"><?php esc_html_e( 'Count', 'wiedenroth-technologies-blockforge' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Share', 'wiedenroth-technologies-blockforge' ); ?></th>
+								<?php endif; ?>
 								<th scope="col"><?php esc_html_e( 'Submitters', 'wiedenroth-technologies-blockforge' ); ?></th>
 							</tr>
 						</thead>
@@ -354,22 +367,99 @@ return static function ( array $blockforge_ctx ): void {
 											<?php echo esc_html( (string) $option['label'] ); ?>
 										</span>
 									</th>
-									<td>
-										<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
-											<?php echo esc_html( (string) (int) $option['count'] ); ?>
-										</span>
-									</td>
-									<td>
-										<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
-											<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
-										</span>
-									</td>
-									<td>
-										<?php
-										$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
-										echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
-										?>
-									</td>
+									<?php if ( $is_ranking ) : ?>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( (string) (int) ( $option['first_count'] ?? 0 ) ); ?>
+											</span>
+										</td>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( number_format_i18n( (float) ( $option['avg_rank'] ?? 0 ), 1 ) ); ?>
+											</span>
+										</td>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php
+												echo esc_html(
+													sprintf(
+														/* translators: 1: mention count, 2: percentage share */
+														__( '%1$d (%2$s%%)', 'wiedenroth-technologies-blockforge' ),
+														(int) $option['count'],
+														number_format_i18n( (float) $option['percent'], 1 )
+													)
+												);
+												?>
+											</span>
+										</td>
+										<td class="<?php echo esc_attr( $ui->cls( 'table__names-cell' ) ); ?>">
+											<?php
+											$ranked_names = isset( $option['ranked_names'] ) && is_array( $option['ranked_names'] )
+												? $option['ranked_names']
+												: array();
+											$formatted_names = array();
+											foreach ( $ranked_names as $ranked_name ) {
+												if ( ! is_array( $ranked_name ) ) {
+													continue;
+												}
+												$name = trim( (string) ( $ranked_name['name'] ?? '' ) );
+												$rank = (int) ( $ranked_name['rank'] ?? 0 );
+												if ( '' === $name ) {
+													continue;
+												}
+												$formatted_names[] = $rank > 0
+													? sprintf(
+														/* translators: 1: submitter name, 2: rank position */
+														__( '%1$s (#%2$d)', 'wiedenroth-technologies-blockforge' ),
+														$name,
+														$rank
+													)
+													: $name;
+											}
+											if ( array() === $formatted_names ) {
+												echo esc_html( '—' );
+											} elseif ( count( $formatted_names ) <= 12 ) {
+												echo esc_html( implode( ', ', $formatted_names ) );
+											} else {
+												?>
+												<details class="<?php echo esc_attr( $ui->cls( 'table__names' ) ); ?>">
+													<summary>
+														<?php
+														echo esc_html(
+															sprintf(
+																/* translators: %d: number of submitters */
+																_n( '%d submitter', '%d submitters', count( $formatted_names ), 'wiedenroth-technologies-blockforge' ),
+																count( $formatted_names )
+															)
+														);
+														?>
+													</summary>
+													<div class="<?php echo esc_attr( $ui->cls( 'table__names-list' ) ); ?>">
+														<?php echo esc_html( implode( ', ', $formatted_names ) ); ?>
+													</div>
+												</details>
+												<?php
+											}
+											?>
+										</td>
+									<?php else : ?>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( (string) (int) $option['count'] ); ?>
+											</span>
+										</td>
+										<td>
+											<span class="<?php echo esc_attr( $ui->cls( 'table__num' ) ); ?>">
+												<?php echo esc_html( number_format_i18n( (float) $option['percent'], 1 ) . '%' ); ?>
+											</span>
+										</td>
+										<td>
+											<?php
+											$names = isset( $option['names'] ) && is_array( $option['names'] ) ? $option['names'] : array();
+											echo esc_html( array() === $names ? '—' : implode( ', ', array_map( 'strval', $names ) ) );
+											?>
+										</td>
+									<?php endif; ?>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>

@@ -9,9 +9,16 @@
     "i18n:json": "wp i18n make-json languages languages --pretty-print --use-map=languages/i18n-map.json",
     "i18n:mo": "wp i18n make-mo languages",
     "i18n:php": "wp i18n make-php languages",
-    "protect-assets": "node bin/protect-asset-php.js"
+    "protect-assets": "node bin/protect-asset-php.js",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@wordpress/env": "^10.14.0",
     "@wordpress/scripts": "^30.21.0"
   }
 }

@@ -6,3 +6,11 @@ tmp-build/
 .phpcs.cache
 .phpunit.result.cache
 *.log
+
+# Local / CI test artifacts (never ship in release ZIP)
+.wp-env.override.json
+playwright-report/
+test-results/
+blob-report/
+.test-results/
+playwright/.cache/

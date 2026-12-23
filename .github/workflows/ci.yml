@@ -1,0 +1,153 @@
+# Reusable CI template for Wiedenroth Technologies WordPress plugins.
+# Jobs: lint/build (+ optional PHPUnit) and Playwright E2E against @wordpress/env.
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-build:
+    name: Lint & build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: PHP syntax check
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find . -type f -name '*.php' \
+            -not -path './vendor/*' \
+            -not -path './node_modules/*')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No PHP files found."
+            exit 1
+          fi
+          printf 'Checking %s PHP file(s)\n' "${#files[@]}"
+          for file in "${files[@]}"; do
+            php -l "$file"
+          done
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: PHPCS
+        run: composer phpcs
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: PHP tests (when present)
+        run: |
+          set -euo pipefail
+          ran=0
+          if { [ -f phpunit.xml ] || [ -f phpunit.xml.dist ]; } && [ -x vendor/bin/phpunit ]; then
+            echo "Running PHPUnit…"
+            vendor/bin/phpunit
+            ran=1
+          else
+            echo "Skipping PHPUnit (no phpunit.xml[.dist] and/or vendor/bin/phpunit)."
+          fi
+          if [ -f tests/FormRankingAndAuthTest.php ]; then
+            echo "Running FormRankingAndAuthTest.php…"
+            php tests/FormRankingAndAuthTest.php
+            ran=1
+          else
+            echo "Skipping FormRankingAndAuthTest.php (file not present)."
+          fi
+          if [ "$ran" -eq 0 ]; then
+            echo "No PHP test runners found for this branch — OK."
+          fi
+
+  e2e-playwright:
+    name: Playwright E2E (@wordpress/env)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start WordPress (@wordpress/env)
+        run: npx wp-env start
+
+      - name: Configure permalinks
+        run: |
+          npx wp-env run cli wp rewrite structure '/%postname%/' --hard
+          npx wp-env run cli wp rewrite flush --hard
+
+      - name: Run Playwright tests
+        run: npx playwright test
+
+      - name: Dump WordPress debug log
+        if: failure()
+        run: npx wp-env run cli wp eval 'if ( is_readable( WP_CONTENT_DIR . "/debug.log" ) ) { readfile( WP_CONTENT_DIR . "/debug.log" ); } else { echo "no debug.log\n"; }'
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Stop WordPress
+        if: always()
+        run: npx wp-env stop

@@ -46,12 +46,25 @@ build_with_rsync() {
 	grep -vE '^\s*(#|$)' "$DISTIGNORE" > "$FILTER" || true
 
 	mkdir -p "$STAGE/$PLUGIN_DIRNAME"
+	# Defense in depth: keep CI / E2E / tooling out of the release ZIP even if
+	# .distignore is incomplete. WordPress.org must never ship these paths.
 	rsync -a \
 		--exclude-from="$FILTER" \
 		--exclude '.git' \
 		--exclude 'dist' \
 		--exclude 'node_modules' \
 		--exclude 'vendor' \
+		--exclude '.github' \
+		--exclude 'tests' \
+		--exclude '.wp-env.json' \
+		--exclude '.wp-env.override.json' \
+		--exclude 'playwright.config.js' \
+		--exclude 'playwright.config.ts' \
+		--exclude 'playwright.config.mjs' \
+		--exclude 'playwright.config.cjs' \
+		--exclude 'playwright-report' \
+		--exclude 'test-results' \
+		--exclude 'blob-report' \
 		./ "$STAGE/$PLUGIN_DIRNAME/"
 
 	(

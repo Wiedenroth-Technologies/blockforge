@@ -87,10 +87,12 @@ test.describe( 'Forms: guest, cookie auth, admin evaluation', () => {
 
 		const response = await submitForm( page );
 		expect( response, 'REST submit response' ).not.toBeNull();
-		expect( response.status(), 'guest submit HTTP status' ).toBe( 200 );
-
-		const body = await response.json();
+		const body = await response.json().catch( () => ( {} ) );
 		const message = String( body?.message || '' );
+		expect(
+			response.status(),
+			`guest submit HTTP status; body=${ message }`
+		).toBe( 200 );
 		expect( message.toLowerCase() ).not.toContain( 'session expired' );
 		expect( message.toLowerCase() ).not.toContain( 'sitzung abgelaufen' );
 		await expect( page.locator( '.wtbf-form__status.is-success' ) ).toContainText(

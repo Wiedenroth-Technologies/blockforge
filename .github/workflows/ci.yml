@@ -133,6 +133,10 @@ jobs:
       - name: Run Playwright tests
         run: npx playwright test
 
+      - name: Dump WordPress debug log
+        if: failure()
+        run: npx wp-env run cli wp eval 'if ( is_readable( WP_CONTENT_DIR . "/debug.log" ) ) { readfile( WP_CONTENT_DIR . "/debug.log" ); } else { echo "no debug.log\n"; }'
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4

@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { InspectorControls, useBlockEditContext, useBlockProps } from '@wordpress/block-editor';
 import {
 	PanelBody,
@@ -23,6 +23,7 @@ const TYPE_OPTIONS = [
 	{ label: __( 'Selection', 'wiedenroth-technologies-blockforge' ), value: 'select' },
 	{ label: __( 'Radio', 'wiedenroth-technologies-blockforge' ), value: 'radio' },
 	{ label: __( 'Checkbox', 'wiedenroth-technologies-blockforge' ), value: 'checkbox' },
+	{ label: __( 'Ranking', 'wiedenroth-technologies-blockforge' ), value: 'ranking' },
 	{ label: __( 'Section heading', 'wiedenroth-technologies-blockforge' ), value: 'heading' },
 ];
 
@@ -77,6 +78,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		placeholder,
 		help,
 		options,
+		maxRanked,
 		required,
 		width,
 		showWhenField,
@@ -90,8 +92,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	const isRadio = type === 'radio';
 	const isTextarea = type === 'textarea';
 	const isHeading = type === 'heading';
+	const isRanking = type === 'ranking';
 	const selectOptions = optionLines( options );
-	const isChoice = isSelect || isRadio;
+	const isChoice = isSelect || isRadio || isRanking;
 	const isConditional = !! ( showWhenField && String( showWhenField ).trim() );
 	const selectedValues = useMemo( () => parseShowValues( showWhenValue ), [ showWhenValue ] );
 	const controller = useMemo(
@@ -119,7 +122,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	}, [ fieldId, instanceId, setAttributes ] );
 
 	const blockProps = useBlockProps( {
-		className: `wtbf-form-field${ isHeading ? ' wtbf-form-field--heading' : '' }${ width === 'half' && ! isHeading ? ' wtbf-form-field--half' : '' }${ isCheckbox ? ' wtbf-form-field--checkbox' : '' }${ isRadio ? ' wtbf-form-field--radio' : '' }${ isConditional ? ' wtbf-form-field--conditional' : '' }`,
+		className: `wtbf-form-field${ isHeading ? ' wtbf-form-field--heading' : '' }${ width === 'half' && ! isHeading ? ' wtbf-form-field--half' : '' }${ isCheckbox ? ' wtbf-form-field--checkbox' : '' }${ isRadio ? ' wtbf-form-field--radio' : '' }${ isRanking ? ' wtbf-form-field--ranking' : '' }${ isConditional ? ' wtbf-form-field--conditional' : '' }`,
 	} );
 
 	return (
@@ -137,7 +140,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ label || '' }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
 					/>
-					{ ! isCheckbox && ! isHeading && ! isRadio ? (
+					{ ! isCheckbox && ! isHeading && ! isRadio && ! isRanking ? (
 						<TextControl
 							label={ __( 'Placeholder', 'wiedenroth-technologies-blockforge' ) }
 							value={ placeholder || '' }
@@ -150,6 +153,20 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) => setAttributes( { help: value } ) }
 					/>
 					{ isChoice ? <OptionsEditor value={ options || '' } onChange={ ( value ) => setAttributes( { options: value } ) } /> : null }
+					{ isRanking ? (
+						<TextControl
+							type="number"
+							min={ 0 }
+							step={ 1 }
+							label={ __( 'Maximum selectable', 'wiedenroth-technologies-blockforge' ) }
+							help={ __( 'Empty or 0 = unlimited.', 'wiedenroth-technologies-blockforge' ) }
+							value={ maxRanked ? String( maxRanked ) : '' }
+							onChange={ ( value ) => {
+								const next = parseInt( value, 10 );
+								setAttributes( { maxRanked: Number.isFinite( next ) && next > 0 ? next : 0 } );
+							} }
+						/>
+					) : null }
 					{ ! isHeading ? (
 						<ToggleControl
 							label={ __( 'Required field', 'wiedenroth-technologies-blockforge' ) }
@@ -240,7 +257,25 @@ export default function Edit( { attributes, setAttributes } ) {
 								) ) }
 							</select>
 						) : null }
-						{ ! isTextarea && ! isSelect ? (
+						{ isRanking ? (
+							<ol className="wtbf-form-field__ranking-preview">
+								{ selectOptions.length ? (
+									selectOptions.map( ( option ) => <li key={ option.value }>{ option.label }</li> )
+								) : (
+									<li>{ __( 'No options yet', 'wiedenroth-technologies-blockforge' ) }</li>
+								) }
+							</ol>
+						) : null }
+						{ isRanking && maxRanked > 0 ? (
+							<p className="wtbf-form-field__help">
+								{ sprintf(
+									/* translators: %d: maximum number of ranked options */
+									__( 'Maximum %d selectable', 'wiedenroth-technologies-blockforge' ),
+									maxRanked
+								) }
+							</p>
+						) : null }
+						{ ! isTextarea && ! isSelect && ! isRanking ? (
 							<input
 								className="wtbf-form-field__control"
 								type={ type === 'number' ? 'number' : 'text' }

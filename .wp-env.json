@@ -10,6 +10,6 @@
     "SCRIPT_DEBUG": true
   },
   "lifecycleScripts": {
-    "afterStart": "wp rewrite structure '/%postname%/' --hard && wp rewrite flush --hard"
+    "afterStart": "npx wp-env run cli wp rewrite structure '/%postname%/' --hard && npx wp-env run cli wp rewrite flush --hard"
   }
 }

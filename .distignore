@@ -46,6 +46,7 @@ playwright.config.cjs
 playwright-report
 test-results
 blob-report
+tests/e2e/.generated
 
 # OS junk / VCS placeholders
 .DS_Store

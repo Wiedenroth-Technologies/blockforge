@@ -66,7 +66,7 @@ test.describe( 'Images & Image Optimizer', () => {
 		expect( response, 'page response' ).not.toBeNull();
 		expect( response.status(), 'page HTTP status' ).toBeLessThan( 400 );
 
-		const imgs = page.locator( 'img' );
+		const imgs = page.locator( 'main img' );
 		await expect( imgs ).toHaveCount( 3 );
 
 		const decoded = await imgs.evaluateAll( ( nodes ) =>

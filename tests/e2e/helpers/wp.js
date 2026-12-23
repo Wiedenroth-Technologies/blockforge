@@ -4,6 +4,7 @@
  */
 
 const { execFileSync } = require( 'node:child_process' );
+const fs = require( 'node:fs' );
 const path = require( 'node:path' );
 
 const ROOT = path.resolve( __dirname, '../../..' );
@@ -37,6 +38,28 @@ function wp( args, options = {} ) {
 }
 
 /**
+ * Directory name of this plugin inside wp-content/plugins.
+ * Resolved once via WP-CLI so CI checkout folder names still match.
+ *
+ * @return {string}
+ */
+function pluginDirName() {
+	if ( pluginDirName.cached ) {
+		return pluginDirName.cached;
+	}
+	const listed = wp( [ 'plugin', 'list', '--field=name' ] )
+		.split( '\n' )
+		.map( ( line ) => line.trim() )
+		.filter( Boolean );
+	const match =
+		listed.find( ( name ) => name === PLUGIN_SLUG ) ||
+		listed.find( ( name ) => name.includes( 'blockforge' ) ) ||
+		PLUGIN_SLUG;
+	pluginDirName.cached = match;
+	return match;
+}
+
+/**
  * Absolute path to a repo file as seen inside the WordPress container.
  *
  * @param {string} relativePath Path relative to the plugin root.
@@ -44,7 +67,14 @@ function wp( args, options = {} ) {
  */
 function containerPluginPath( relativePath ) {
 	const clean = relativePath.replace( /^\/+/, '' );
-	return `/var/www/html/wp-content/plugins/${ PLUGIN_SLUG }/${ clean }`;
+	return `/var/www/html/wp-content/plugins/${ pluginDirName() }/${ clean }`;
+}
+
+/**
+ * Activate this plugin if wp-env did not already do so.
+ */
+function ensurePluginActive() {
+	wp( [ 'plugin', 'activate', pluginDirName() ] );
 }
 
 /**
@@ -94,67 +124,35 @@ function importMedia( relativePath, title = 'E2E test image' ) {
  * @return {{ id: number, url: string }}
  */
 function upsertPage( slug, title, content ) {
-	const existing = wp( [
-		'post',
-		'list',
-		'--post_type=page',
-		`--name=${ slug }`,
-		'--field=ID',
-	] )
-		.split( '\n' )
-		.map( ( line ) => line.trim() )
-		.filter( ( line ) => /^\d+$/.test( line ) );
+	// wp-env does not forward stdin to `wp --post_content=-`, so write markup
+	// onto the mounted plugin tree and persist it with eval-file.
+	const generatedDir = path.join( ROOT, 'tests/e2e/.generated' );
+	fs.mkdirSync( generatedDir, { recursive: true } );
+	fs.writeFileSync(
+		path.join( generatedDir, 'upsert.json' ),
+		JSON.stringify( { slug, title, content } ),
+		'utf8'
+	);
 
-	let id;
-	if ( existing.length ) {
-		id = Number( existing[ 0 ] );
-		wp( [
-			'post',
-			'update',
-			String( id ),
-			`--post_title=${ title }`,
-			'--post_status=publish',
-		] );
-		execFileSync(
-			'npx',
-			[ 'wp-env', 'run', 'cli', 'wp', 'post', 'update', String( id ), '--post_content=-' ],
-			{
-				cwd: ROOT,
-				input: content,
-				stdio: [ 'pipe', 'pipe', 'pipe' ],
-				maxBuffer: 10 * 1024 * 1024,
-			}
-		);
-	} else {
-		const created = execFileSync(
-			'npx',
-			[
-				'wp-env',
-				'run',
-				'cli',
-				'wp',
-				'post',
-				'create',
-				'--post_type=page',
-				`--post_title=${ title }`,
-				`--post_name=${ slug }`,
-				'--post_status=publish',
-				'--porcelain',
-				'--post_content=-',
-			],
-			{
-				cwd: ROOT,
-				input: content,
-				encoding: 'utf8',
-				stdio: [ 'pipe', 'pipe', 'pipe' ],
-				maxBuffer: 10 * 1024 * 1024,
-			}
-		).trim();
-		id = Number( created );
-	}
+	const created = wp( [
+		'eval-file',
+		containerPluginPath( 'tests/e2e/helpers/upsert-page.php' ),
+	] );
+	const id = Number(
+		created
+			.split( '\n' )
+			.map( ( line ) => line.trim() )
+			.filter( ( line ) => /^\d+$/.test( line ) )
+			.pop()
+	);
 
 	if ( ! Number.isFinite( id ) || id < 1 ) {
-		throw new Error( `Failed to upsert page ${ slug }` );
+		throw new Error( `Failed to upsert page ${ slug }: ${ created }` );
+	}
+
+	const stored = wp( [ 'post', 'get', String( id ), '--field=post_content' ] );
+	if ( ! stored || stored === '-' ) {
+		throw new Error( `Page ${ slug } was saved without block markup.` );
 	}
 
 	const url = wp( [ 'post', 'url', String( id ) ] );
@@ -165,6 +163,7 @@ function upsertPage( slug, title, content ) {
  * Ensure permalinks use /%postname%/ so pretty routes and /wtbf-img/ work.
  */
 function ensurePermalinks() {
+	ensurePluginActive();
 	wp( [ 'rewrite', 'structure', '/%postname%/', '--hard' ] );
 	wp( [ 'rewrite', 'flush', '--hard' ] );
 }
@@ -204,7 +203,9 @@ module.exports = {
 	DEFAULT_BASE_URL,
 	PLUGIN_SLUG,
 	wp,
+	pluginDirName,
 	containerPluginPath,
+	ensurePluginActive,
 	importMedia,
 	upsertPage,
 	ensurePermalinks,

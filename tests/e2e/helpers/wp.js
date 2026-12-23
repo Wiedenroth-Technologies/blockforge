@@ -23,18 +23,26 @@ const PLUGIN_SLUG = path.basename( ROOT );
  * @return {string}
  */
 function wp( args, options = {} ) {
-	const result = execFileSync(
-		'npx',
-		[ 'wp-env', 'run', 'cli', 'wp', ...args ],
-		{
-			cwd: ROOT,
-			encoding: options.encoding || 'utf8',
-			input: options.input,
-			stdio: [ 'pipe', 'pipe', 'pipe' ],
-			maxBuffer: 10 * 1024 * 1024,
-		}
-	);
-	return typeof result === 'string' ? result.trim() : String( result ).trim();
+	try {
+		const result = execFileSync(
+			'npx',
+			[ 'wp-env', 'run', 'cli', 'wp', ...args ],
+			{
+				cwd: ROOT,
+				encoding: options.encoding || 'utf8',
+				input: options.input,
+				stdio: [ 'pipe', 'pipe', 'pipe' ],
+				maxBuffer: 10 * 1024 * 1024,
+			}
+		);
+		return typeof result === 'string' ? result.trim() : String( result ).trim();
+	} catch ( err ) {
+		const stderr = err && err.stderr ? String( err.stderr ) : '';
+		const stdout = err && err.stdout ? String( err.stdout ) : '';
+		throw new Error(
+			`wp ${ args.join( ' ' ) } failed\n${ stdout }\n${ stderr }`.trim()
+		);
+	}
 }
 
 /**

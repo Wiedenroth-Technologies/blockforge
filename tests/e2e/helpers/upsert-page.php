@@ -10,7 +10,7 @@
  * @package BlockForge
  */
 
-declare(strict_types=1);
+// WP-CLI eval-file prepends bootstrap code, so declare(strict_types) is invalid here.
 
 $payload_file = dirname( __DIR__ ) . '/.generated/upsert.json';
 if ( ! is_readable( $payload_file ) ) {

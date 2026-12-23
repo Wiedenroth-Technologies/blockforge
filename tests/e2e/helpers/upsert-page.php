@@ -47,7 +47,8 @@ $postarr = array(
 	'post_title'   => $title,
 	'post_name'    => $slug,
 	'post_status'  => 'publish',
-	'post_content' => $content,
+	// wp_insert_post()/wp_update_post() unslash; keep JSON `\n` in block attrs.
+	'post_content' => wp_slash( $content ),
 );
 
 if ( ! empty( $existing[0] ) ) {

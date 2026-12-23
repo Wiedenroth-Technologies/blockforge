@@ -17,13 +17,34 @@ const ADMIN_PAGE = 'wiedenroth-technologies-blockforge';
  * @return {string}
  */
 function formBlockMarkup() {
-	const options = 'alpha|Alpha\\nbeta|Beta\\ngamma|Gamma';
+	const field = ( attrs ) =>
+		`<!-- wp:wt/form-field ${ JSON.stringify( attrs ) } /-->`;
 	return [
-		`<!-- wp:wt/form {"formId":"${ FORM_ID }","recipient":"admin@example.com","subject":"E2E Form","successMessage":"${ SUCCESS_MESSAGE }","submitLabel":"Send E2E","mailContent":"notice"} -->`,
-		`<!-- wp:wt/form-field {"fieldId":"name","type":"text","label":"Name","required":true} /-->`,
-		`<!-- wp:wt/form-field {"fieldId":"email","type":"email","label":"Email","required":true} /-->`,
-		`<!-- wp:wt/form-field {"fieldId":"choice","type":"radio","label":"Choice","options":"alpha|Alpha\\nbeta|Beta","required":true} /-->`,
-		`<!-- wp:wt/form-field {"fieldId":"prefs","type":"ranking","label":"Preferences","options":"${ options }","maxRanked":2,"required":true} /-->`,
+		`<!-- wp:wt/form ${ JSON.stringify( {
+			formId: FORM_ID,
+			recipient: 'admin@example.com',
+			subject: 'E2E Form',
+			successMessage: SUCCESS_MESSAGE,
+			submitLabel: 'Send E2E',
+			mailContent: 'notice',
+		} ) } -->`,
+		field( { fieldId: 'name', type: 'text', label: 'Name', required: true } ),
+		field( { fieldId: 'email', type: 'email', label: 'Email', required: true } ),
+		field( {
+			fieldId: 'choice',
+			type: 'radio',
+			label: 'Choice',
+			options: 'alpha|Alpha\nbeta|Beta',
+			required: true,
+		} ),
+		field( {
+			fieldId: 'prefs',
+			type: 'ranking',
+			label: 'Preferences',
+			options: 'alpha|Alpha\nbeta|Beta\ngamma|Gamma',
+			maxRanked: 2,
+			required: true,
+		} ),
 		`<!-- /wp:wt/form -->`,
 	].join( '\n' );
 }

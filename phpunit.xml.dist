@@ -8,7 +8,8 @@
 >
 	<testsuites>
 		<testsuite name="BlockForge">
-			<directory>tests</directory>
+			<!-- PHPUnit suite only; FormRankingAndAuthTest.php is a standalone runner via composer test. -->
+			<file>tests/ImageOptimizerAttachmentUrlTest.php</file>
 		</testsuite>
 	</testsuites>
 </phpunit>

@@ -15,7 +15,10 @@
   "scripts": {
     "phpcs": "phpcs",
     "phpcbf": "phpcbf",
-    "test": "phpunit",
+    "test": [
+      "phpunit",
+      "php tests/FormRankingAndAuthTest.php"
+    ],
     "build:zip": "bash bin/build-release-zip.sh"
   },
   "config": {

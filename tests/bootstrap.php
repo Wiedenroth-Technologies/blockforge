@@ -225,30 +225,35 @@ if ( ! function_exists( 'get_post_meta' ) ) {
 }
 
 /**
- * Minimal WP_Post stand-in.
+ * Minimal WP_Post stand-in (compatible with tests/wp-stubs.php).
  */
-class WP_Post {
-	/** @var int */
-	public $ID = 0;
+if ( ! class_exists( 'WP_Post', false ) ) {
+	class WP_Post {
+		/** @var int */
+		public $ID = 0;
 
-	/** @var string */
-	public $post_type = '';
+		/** @var string */
+		public $post_type = '';
 
-	/** @var string */
-	public $post_status = '';
+		/** @var string */
+		public $post_status = '';
 
-	/** @var int */
-	public $post_parent = 0;
+		/** @var int */
+		public $post_parent = 0;
 
-	/** @var string */
-	public $post_password = '';
+		/** @var string */
+		public $post_password = '';
 
-	/**
-	 * @param object|array<string, mixed> $post Post data.
-	 */
-	public function __construct( $post ) {
-		foreach ( (array) $post as $key => $value ) {
-			$this->$key = $value;
+		/**
+		 * @param object|array<string, mixed>|null $post Post data.
+		 */
+		public function __construct( $post = null ) {
+			if ( null === $post ) {
+				return;
+			}
+			foreach ( (array) $post as $key => $value ) {
+				$this->$key = $value;
+			}
 		}
 	}
 }

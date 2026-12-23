@@ -47,6 +47,10 @@
       "type": "string",
       "default": ""
     },
+    "maxRanked": {
+      "type": "number",
+      "default": 0
+    },
     "required": {
       "type": "boolean",
       "default": false

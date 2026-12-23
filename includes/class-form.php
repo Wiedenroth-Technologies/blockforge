@@ -162,7 +162,7 @@ class BlockForge_Form {
 			<div class="wtbf-form__fields" data-wp-bind--hidden="state.fieldsHidden">
 				<?php echo wp_kses( $content, BlockForge_Kses::form_allowed_html() ); ?>
 				<?php
-				if ( self::sentrygate_enabled() ) {
+				if ( self::sentrygate_enabled() && ! is_user_logged_in() ) {
 					echo wp_kses( SentryGate_Form_Challenge::widget(), BlockForge_Kses::challenge_allowed_html() );
 				}
 				?>
@@ -281,6 +281,9 @@ class BlockForge_Form {
 		if ( 'radio' === $type ) {
 			$classes .= ' wtbf-form-field--radio';
 		}
+		if ( 'ranking' === $type ) {
+			$classes .= ' wtbf-form-field--ranking';
+		}
 		if ( $conditional ) {
 			$classes .= ' wtbf-form-field--conditional';
 		}
@@ -351,6 +354,8 @@ class BlockForge_Form {
 					}
 					?>
 				</fieldset>
+			<?php elseif ( 'ranking' === $type ) : ?>
+				<?php echo self::render_ranking( $field_id, $input_id, $label, $help_id, $required, self::ranking_max( $attributes ), self::select_options( (string) ( $attributes['options'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			<?php else : ?>
 				<label class="wtbf-form-field__label" for="<?php echo esc_attr( $input_id ); ?>">
 					<?php echo esc_html( '' !== $label ? $label : $field_id ); ?>
@@ -440,6 +445,9 @@ class BlockForge_Form {
 			return self::error( 'wtbf_form_forbidden', __( 'The form could not be found.', 'wiedenroth-technologies-blockforge' ), 403 );
 		}
 
+		// REST cookie auth drops the logged-in user when X-WP-Nonce is missing.
+		self::restore_cookie_user();
+
 		if ( ! wp_verify_nonce( $nonce, self::nonce_action( $post_id, $form_id ) ) ) {
 			return self::error( 'wtbf_form_nonce', __( 'Your session has expired. Please reload the page.', 'wiedenroth-technologies-blockforge' ), 403 );
 		}
@@ -470,7 +478,7 @@ class BlockForge_Form {
 			return self::error( 'wtbf_form_timing', __( 'Please wait a moment, then submit the form again.', 'wiedenroth-technologies-blockforge' ), 400 );
 		}
 
-		if ( self::sentrygate_enabled() ) {
+		if ( self::sentrygate_enabled() && ! is_user_logged_in() ) {
 			$token  = (string) $request->get_param( 'sentrygateToken' );
 			$choice = (string) $request->get_param( 'sentrygateChoice' );
 			$gate   = SentryGate_Form_Challenge::verify( $token, $choice );
@@ -688,6 +696,26 @@ class BlockForge_Form {
 				continue;
 			}
 
+			if ( 'ranking' === $type ) {
+				$value = self::ranking_value( $values[ $id ] ?? '', (string) ( $field['options'] ?? '' ), self::ranking_max( $field ) );
+				if ( is_wp_error( $value ) ) {
+					return $value;
+				}
+				if ( ! empty( $field['required'] ) && '' === $value ) {
+					return self::error(
+						'wtbf_form_required',
+						sprintf(
+							/* translators: %s: field label */
+							__( 'Please select at least one option for “%s”.', 'wiedenroth-technologies-blockforge' ),
+							$label
+						),
+						400
+					);
+				}
+				$clean[ $id ] = $value;
+				continue;
+			}
+
 			$value = $posted[ $id ] ?? '';
 
 			if ( 'textarea' === $type ) {
@@ -811,7 +839,8 @@ class BlockForge_Form {
 				$subject .= ': ' . $clean['subject'];
 			}
 
-			$rows = array();
+			$rows      = array();
+			$name_rows = array();
 			foreach ( $fields as $field ) {
 				$id   = self::field_id( $field );
 				$type = self::field_type( $field );
@@ -847,18 +876,17 @@ class BlockForge_Form {
 					'label' => $label,
 					'value' => $value,
 				);
+				$name_rows[] = array(
+					'id'    => $id,
+					'label' => $label,
+					'value' => $value,
+				);
 				if ( 'email' === $type && '' === $reply && is_email( $value ) ) {
 					$reply = $value;
 				}
-				if ( 'name' === $id && '' === $reply_n ) {
-					$reply_n = $value;
-				}
-				if ( 'firstname' === $id && '' === $reply_n ) {
-					$reply_n = $value;
-				}
-				if ( 'lastname' === $id && '' !== $value ) {
-					$reply_n = trim( $reply_n . ' ' . $value );
-				}
+			}
+			if ( class_exists( 'BlockForge_Form_Submissions', false ) ) {
+				$reply_n = BlockForge_Form_Submissions::extract_sender_name( $name_rows );
 			}
 
 			$page = $post_id > 0 ? (string) get_permalink( $post_id ) : '';
@@ -1170,7 +1198,7 @@ class BlockForge_Form {
 	 */
 	private static function field_type( array $attributes ): string {
 		$type    = isset( $attributes['type'] ) ? sanitize_key( (string) $attributes['type'] ) : 'text';
-		$allowed = array( 'text', 'email', 'tel', 'url', 'number', 'textarea', 'select', 'radio', 'checkbox', 'heading' );
+		$allowed = array( 'text', 'email', 'tel', 'url', 'number', 'textarea', 'select', 'radio', 'checkbox', 'ranking', 'heading' );
 		return in_array( $type, $allowed, true ) ? $type : 'text';
 	}
 
@@ -1217,11 +1245,144 @@ class BlockForge_Form {
 	}
 
 	/**
+	 * Sortable ranking list. JS builds the drag-and-drop UI; the hidden input
+	 * carries the ranked option values as a JSON array.
+	 *
+	 * @param list<array{value:string,label:string}> $options Options.
+	 */
+	private static function render_ranking( string $field_id, string $input_id, string $label, string $help_id, bool $required, int $max, array $options ): string {
+		$label_id = $input_id . '-label';
+		$attrs    = ' data-wtbf-ranking=""';
+		if ( $required ) {
+			$attrs .= ' data-wtbf-ranking-required="1"';
+		}
+		if ( $max > 0 ) {
+			$attrs .= ' data-max="' . esc_attr( (string) $max ) . '"';
+			$attrs .= ' data-label-full="' . esc_attr(
+				sprintf(
+					/* translators: %d: maximum number of ranked options */
+					_n( 'You can select at most %d option.', 'You can select at most %d options.', $max, 'wiedenroth-technologies-blockforge' ),
+					$max
+				)
+			) . '"';
+		}
+		$described = '' !== $help_id ? ' aria-describedby="' . esc_attr( $help_id ) . '"' : '';
+
+		$html  = '<span class="wtbf-form-field__label" id="' . esc_attr( $label_id ) . '">';
+		$html .= esc_html( '' !== $label ? $label : $field_id );
+		if ( $required ) {
+			$html .= '<span class="wtbf-form-field__req" aria-hidden="true">*</span>';
+		}
+		$html .= '</span>';
+		$html .= '<div class="wtbf-ranking" id="' . esc_attr( $input_id ) . '" role="group" aria-labelledby="' . esc_attr( $label_id ) . '"' . $described . $attrs;
+		$html .= ' data-label-ranked="' . esc_attr__( 'Your ranking', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-pool="' . esc_attr__( 'Not selected', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-empty="' . esc_attr__( 'Nothing selected yet. Tap “Select” or drag an option here.', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-add="' . esc_attr__( 'Select', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-remove="' . esc_attr__( 'Remove', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-up="' . esc_attr__( 'Move up', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-down="' . esc_attr__( 'Move down', 'wiedenroth-technologies-blockforge' ) . '"';
+		$html .= ' data-label-required="' . esc_attr(
+			sprintf(
+				/* translators: %s: field label */
+				__( 'Please select at least one option for “%s”.', 'wiedenroth-technologies-blockforge' ),
+				'' !== $label ? $label : $field_id
+			)
+		) . '"';
+		$html .= '>';
+		$html .= '<ul class="wtbf-ranking__fallback">';
+		foreach ( $options as $option ) {
+			$html .= '<li data-value="' . esc_attr( $option['value'] ) . '">' . esc_html( $option['label'] ) . '</li>';
+		}
+		$html .= '</ul>';
+		$html .= '<input type="hidden" class="wtbf-ranking__value" name="' . esc_attr( $field_id ) . '">';
+		$html .= '</div>';
+
+		return $html;
+	}
+
+	/**
+	 * Turn a posted ranking (JSON array or list of option values) into
+	 * "1. Label, 2. Label". Unknown or duplicate values are rejected.
+	 *
+	 * @param mixed $raw Posted value.
+	 * @return string|WP_Error
+	 */
+	private static function ranking_value( $raw, string $options_raw, int $max = 0 ) {
+		if ( is_string( $raw ) ) {
+			$raw     = trim( $raw );
+			$decoded = '' === $raw ? array() : json_decode( $raw, true );
+			$raw     = is_array( $decoded ) ? $decoded : array();
+		}
+		if ( ! is_array( $raw ) ) {
+			return '';
+		}
+
+		$labels = array();
+		foreach ( self::select_options( $options_raw ) as $option ) {
+			$labels[ $option['value'] ] = $option['label'];
+		}
+
+		$parts = array();
+		$seen  = array();
+		foreach ( array_values( $raw ) as $item ) {
+			$item = is_scalar( $item ) ? trim( (string) $item ) : '';
+			if ( '' === $item ) {
+				continue;
+			}
+			if ( ! isset( $labels[ $item ] ) || isset( $seen[ $item ] ) ) {
+				return self::error( 'wtbf_form_option', __( 'Please select a valid option.', 'wiedenroth-technologies-blockforge' ), 400 );
+			}
+			$seen[ $item ] = true;
+			$parts[]       = ( count( $parts ) + 1 ) . '. ' . $labels[ $item ];
+		}
+
+		if ( $max > 0 && count( $parts ) > $max ) {
+			return self::error(
+				'wtbf_form_ranking_max',
+				sprintf(
+					/* translators: %d: maximum number of ranked options */
+					_n( 'You can select at most %d option.', 'You can select at most %d options.', $max, 'wiedenroth-technologies-blockforge' ),
+					$max
+				),
+				400
+			);
+		}
+
+		return implode( ', ', $parts );
+	}
+
+	/**
+	 * Maximum number of ranked options (0 = no limit).
+	 *
+	 * @param array<string, mixed> $attributes Attributes.
+	 */
+	private static function ranking_max( array $attributes ): int {
+		$max = isset( $attributes['maxRanked'] ) && is_numeric( $attributes['maxRanked'] ) ? (int) $attributes['maxRanked'] : 0;
+		return max( 0, $max );
+	}
+
+	/**
 	 * Nonce action bound to both post and form so a nonce from another post
 	 * with the same form ID cannot authorize submissions.
 	 */
 	private static function nonce_action( int $post_id, string $form_id ): string {
 		return 'wtbf_form_' . $post_id . '_' . $form_id;
+	}
+
+	/**
+	 * REST cookie auth drops the logged-in user when X-WP-Nonce is missing.
+	 * The form sends its own nonce, so restore the cookie user before checking it.
+	 */
+	private static function restore_cookie_user(): void {
+		if ( is_user_logged_in() ) {
+			return;
+		}
+
+		$user_id = wp_validate_auth_cookie( '', 'logged_in' );
+		if ( $user_id ) {
+			wp_set_current_user( (int) $user_id );
+		}
 	}
 
 	private static function sentrygate_enabled(): bool {

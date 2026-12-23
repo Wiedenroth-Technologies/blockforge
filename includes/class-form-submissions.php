@@ -345,7 +345,6 @@ class BlockForge_Form_Submissions {
 			$recipient = sanitize_email( (string) get_option( 'admin_email' ) );
 		}
 
-		$name  = trim( (string) ( $clean['name'] ?? $clean['firstname'] ?? '' ) );
 		$email = '';
 		foreach ( $fields as $field ) {
 			$id   = sanitize_key( (string) ( $field['fieldId'] ?? $field['label'] ?? '' ) );
@@ -357,17 +356,6 @@ class BlockForge_Form_Submissions {
 		}
 		if ( '' === $email && isset( $clean['email'] ) && is_email( $clean['email'] ) ) {
 			$email = $clean['email'];
-		}
-
-		$title_bits = array_filter(
-			array(
-				'' !== $subject ? $subject : ( '' !== $form_id ? $form_id : __( 'Form', 'wiedenroth-technologies-blockforge' ) ),
-				'' !== $name ? $name : $email,
-			)
-		);
-		$title = implode( ' — ', $title_bits );
-		if ( '' === $title ) {
-			$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 		}
 
 		$rows = array();
@@ -400,6 +388,19 @@ class BlockForge_Form_Submissions {
 				'type'  => $type,
 				'value' => $value,
 			);
+		}
+
+		$name = self::extract_sender_name( $rows );
+
+		$title_bits = array_filter(
+			array(
+				'' !== $subject ? $subject : ( '' !== $form_id ? $form_id : __( 'Form', 'wiedenroth-technologies-blockforge' ) ),
+				'' !== $name ? $name : $email,
+			)
+		);
+		$title = implode( ' — ', $title_bits );
+		if ( '' === $title ) {
+			$title = __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 		}
 
 		$entry_id = wp_insert_post(
@@ -753,12 +754,187 @@ class BlockForge_Form_Submissions {
 	}
 
 	/**
-	 * Human label for an inbox entry (name → email → title).
+	 * Resolve a person name from stored field rows (or mail-row shaped arrays).
+	 *
+	 * Prefers first + last name when both are present, otherwise a combined
+	 * name field, then a single first/last value. Email-looking values are ignored.
+	 *
+	 * @param list<array<string, mixed>> $rows Field rows with id/label/value.
+	 */
+	public static function extract_sender_name( array $rows ): string {
+		$first = '';
+		$last  = '';
+		$full  = '';
+
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$value = trim( (string) ( $row['value'] ?? '' ) );
+			if ( '' === $value || ! self::is_plausible_person_name( $value ) ) {
+				continue;
+			}
+
+			$role = self::field_name_role(
+				(string) ( $row['id'] ?? '' ),
+				(string) ( $row['label'] ?? '' )
+			);
+			if ( 'first' === $role && '' === $first ) {
+				$first = $value;
+			} elseif ( 'last' === $role && '' === $last ) {
+				$last = $value;
+			} elseif ( 'full' === $role && '' === $full ) {
+				$full = $value;
+			}
+		}
+
+		if ( '' !== $first && '' !== $last ) {
+			return trim( $first . ' ' . $last );
+		}
+
+		// Prefer a dedicated full-name field over a lone first/last value.
+		if ( '' !== $full ) {
+			return $full;
+		}
+
+		if ( '' !== $first ) {
+			return $first;
+		}
+
+		return $last;
+	}
+
+	/**
+	 * Whether a stored value looks like a person name (not an email address).
+	 */
+	public static function is_plausible_person_name( string $value ): bool {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return false;
+		}
+		return ! is_email( $value );
+	}
+
+	/**
+	 * Classify a field as first name, last name, full name, or unrelated.
+	 *
+	 * @return 'first'|'last'|'full'|''
+	 */
+	public static function field_name_role( string $id, string $label = '' ): string {
+		$id = sanitize_key( $id );
+
+		$first_ids = array(
+			'vorname',
+			'first_name',
+			'firstname',
+			'given_name',
+			'fname',
+			'first-name',
+		);
+		$last_ids  = array(
+			'nachname',
+			'last_name',
+			'lastname',
+			'family_name',
+			'lname',
+			'last-name',
+			'surname',
+		);
+		$full_ids  = array(
+			'name',
+			'full_name',
+			'fullname',
+			'vollstaendiger_name',
+			'vollstandiger_name',
+			'vollstndiger_name',
+			'voller_name',
+			'your_name',
+		);
+
+		if ( in_array( $id, $first_ids, true ) ) {
+			return 'first';
+		}
+		if ( in_array( $id, $last_ids, true ) ) {
+			return 'last';
+		}
+		if ( in_array( $id, $full_ids, true ) ) {
+			return 'full';
+		}
+
+		$norm = self::normalize_name_label( $label );
+		if ( '' === $norm ) {
+			return '';
+		}
+
+		$first_labels = array(
+			'vorname',
+			'first name',
+			'firstname',
+			'given name',
+		);
+		$last_labels  = array(
+			'nachname',
+			'last name',
+			'lastname',
+			'family name',
+			'surname',
+		);
+		$full_labels  = array(
+			'name',
+			'vollstandiger name',
+			'voller name',
+			'full name',
+			'your name',
+		);
+
+		if ( in_array( $norm, $first_labels, true ) ) {
+			return 'first';
+		}
+		if ( in_array( $norm, $last_labels, true ) ) {
+			return 'last';
+		}
+		if ( in_array( $norm, $full_labels, true ) ) {
+			return 'full';
+		}
+
+		return '';
+	}
+
+	/**
+	 * Normalize a field label for name-role matching.
+	 */
+	public static function normalize_name_label( string $label ): string {
+		$label = trim( wp_strip_all_tags( $label ) );
+		if ( '' === $label ) {
+			return '';
+		}
+		if ( function_exists( 'remove_accents' ) ) {
+			$label = remove_accents( $label );
+		}
+		$label = strtolower( $label );
+		$label = preg_replace( '/\s+/u', ' ', $label );
+		return is_string( $label ) ? trim( $label ) : '';
+	}
+
+	/**
+	 * Human label for an inbox entry (fields → stored name → email → title).
+	 *
+	 * Resolves first/last name from `_wtbf_form_fields` at display time so older
+	 * entries that only stored the first name still show the full name.
 	 */
 	public static function entry_display_name( int $entry_id ): string {
 		if ( $entry_id < 1 ) {
 			return '';
 		}
+
+		$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+		if ( is_array( $rows ) ) {
+			$from_fields = self::extract_sender_name( $rows );
+			if ( '' !== $from_fields ) {
+				return $from_fields;
+			}
+		}
+
 		$name = trim( (string) get_post_meta( $entry_id, '_wtbf_form_name', true ) );
 		if ( '' !== $name ) {
 			return $name;
@@ -773,6 +949,47 @@ class BlockForge_Form_Submissions {
 			__( 'Entry #%d', 'wiedenroth-technologies-blockforge' ),
 			$entry_id
 		);
+	}
+
+	/**
+	 * Display title for list/detail views (subject — resolved sender).
+	 *
+	 * Does not rewrite the stored post_title; rebuilds the visible label only.
+	 */
+	public static function entry_display_title( int $entry_id ): string {
+		if ( $entry_id < 1 ) {
+			return __( 'Form submission', 'wiedenroth-technologies-blockforge' );
+		}
+
+		$subject = trim( (string) get_post_meta( $entry_id, '_wtbf_form_subject', true ) );
+		$form_id = sanitize_key( (string) get_post_meta( $entry_id, '_wtbf_form_id', true ) );
+		$email   = trim( (string) get_post_meta( $entry_id, '_wtbf_form_email', true ) );
+
+		$who = '';
+		$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
+		if ( is_array( $rows ) ) {
+			$who = self::extract_sender_name( $rows );
+		}
+		if ( '' === $who ) {
+			$who = trim( (string) get_post_meta( $entry_id, '_wtbf_form_name', true ) );
+		}
+		if ( '' === $who ) {
+			$who = $email;
+		}
+
+		$title_bits = array_filter(
+			array(
+				'' !== $subject ? $subject : ( '' !== $form_id ? $form_id : __( 'Form', 'wiedenroth-technologies-blockforge' ) ),
+				$who,
+			)
+		);
+		$title = implode( ' — ', $title_bits );
+		if ( '' !== $title ) {
+			return $title;
+		}
+
+		$stored = trim( (string) get_the_title( $entry_id ) );
+		return '' !== $stored ? $stored : __( 'Form submission', 'wiedenroth-technologies-blockforge' );
 	}
 
 	/**
@@ -1203,21 +1420,25 @@ class BlockForge_Form_Submissions {
 			$values['submitted'] = self::format_datetime( (string) $post->post_date );
 			$values['form_id']   = (string) get_post_meta( $entry_id, '_wtbf_form_id', true );
 			$values['subject']   = (string) get_post_meta( $entry_id, '_wtbf_form_subject', true );
-			$values['email']     = (string) get_post_meta( $entry_id, '_wtbf_form_email', true );
-			$values['name']      = (string) get_post_meta( $entry_id, '_wtbf_form_name', true );
+			$values['email'] = (string) get_post_meta( $entry_id, '_wtbf_form_email', true );
 
 			$rows = get_post_meta( $entry_id, '_wtbf_form_fields', true );
-			if ( is_array( $rows ) ) {
-				foreach ( $rows as $row ) {
-					if ( ! is_array( $row ) ) {
-						continue;
-					}
-					$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
-					if ( '' === $id || ! isset( $field_cols[ $id ] ) ) {
-						continue;
-					}
-					$values[ 'field_' . $id ] = (string) ( $row['value'] ?? '' );
+			$rows = is_array( $rows ) ? $rows : array();
+			$name = self::extract_sender_name( $rows );
+			if ( '' === $name ) {
+				$name = trim( (string) get_post_meta( $entry_id, '_wtbf_form_name', true ) );
+			}
+			$values['name'] = $name;
+
+			foreach ( $rows as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
 				}
+				$id = sanitize_key( (string) ( $row['id'] ?? '' ) );
+				if ( '' === $id || ! isset( $field_cols[ $id ] ) ) {
+					continue;
+				}
+				$values[ 'field_' . $id ] = (string) ( $row['value'] ?? '' );
 			}
 
 			$line = array();

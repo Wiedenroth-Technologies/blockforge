@@ -93,6 +93,10 @@ class BlockForge_Content_Validity {
 			return $content;
 		}
 
+		if ( post_password_required( $post ) ) {
+			return $content;
+		}
+
 		$reviewed = $this->sanitize_date( get_post_meta( $post->ID, self::META_REVIEWED, true ) );
 		$until    = $this->sanitize_date( get_post_meta( $post->ID, self::META_UNTIL, true ) );
 		if ( '' === $reviewed && '' === $until ) {

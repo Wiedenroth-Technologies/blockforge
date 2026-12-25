@@ -73,6 +73,10 @@ function wtbf_reset_state(): void {
 		'posts'              => array(),
 		'filters'            => array(),
 		'transients'         => array(),
+		'wp_mail_result'     => true,
+		'stored_entries'     => 0,
+		'rate_bumps'         => 0,
+		'rate_limit'         => 5,
 	);
 }
 
@@ -344,6 +348,62 @@ WtbfTestAssert::assertTrue(
 	! is_wp_error( $auth_res ) || 'sentrygate_fail' !== $auth_res->get_error_code(),
 	'logged-in submit is not blocked by SentryGate'
 );
+
+// ---------------------------------------------------------------------------
+// d) Rate limit bumps before mail — mail failures still count
+// ---------------------------------------------------------------------------
+echo "\n[d] Rate limit increments before mail (mail failure still counts)\n";
+wtbf_reset_state();
+$GLOBALS['wtbf_test_state']['sentrygate_enabled'] = false;
+$GLOBALS['wtbf_test_state']['wp_mail_result']     = false;
+$GLOBALS['wtbf_test_state']['rate_limit']         = 2;
+
+$form_id = 'rate-mail';
+$post_id = 90;
+wtbf_seed_form_post(
+	$post_id,
+	$form_id,
+	array(
+		array(
+			'fieldId'  => 'name',
+			'type'     => 'text',
+			'label'    => 'Name',
+			'required' => true,
+		),
+	)
+);
+
+wp_set_current_user( 0 );
+$nonce = wp_create_nonce( wtbf_call_private( BlockForge_Form::class, 'nonce_action', array( $post_id, $form_id ) ) );
+
+$make_request = static function () use ( $form_id, $post_id, $nonce ): WP_REST_Request {
+	return new WP_REST_Request(
+		array(
+			'formId' => $form_id,
+			'postId' => $post_id,
+			'nonce'  => $nonce,
+			't'      => time() - 5,
+			'hp'     => '',
+			'values' => array( 'name' => 'Flood' ),
+		)
+	);
+};
+
+$first = BlockForge_Form::handle( $make_request() );
+WtbfTestAssert::assertTrue( is_wp_error( $first ), 'first submit fails because mail fails' );
+WtbfTestAssert::assertSame( 'wtbf_form_mail', $first->get_error_code(), 'first error is wtbf_form_mail' );
+WtbfTestAssert::assertSame( 1, (int) $GLOBALS['wtbf_test_state']['stored_entries'], 'entry stored despite mail failure' );
+WtbfTestAssert::assertTrue( (int) $GLOBALS['wtbf_test_state']['rate_bumps'] >= 1, 'rate limit bumped after accepted submit' );
+
+$second = BlockForge_Form::handle( $make_request() );
+WtbfTestAssert::assertTrue( is_wp_error( $second ), 'second submit also fails mail' );
+WtbfTestAssert::assertSame( 'wtbf_form_mail', $second->get_error_code(), 'second error is still mail' );
+WtbfTestAssert::assertSame( 2, (int) $GLOBALS['wtbf_test_state']['stored_entries'], 'second entry stored' );
+
+$third = BlockForge_Form::handle( $make_request() );
+WtbfTestAssert::assertTrue( is_wp_error( $third ), 'third submit is rejected' );
+WtbfTestAssert::assertSame( 'wtbf_form_limit', $third->get_error_code(), 'third attempt is rate-limited' );
+WtbfTestAssert::assertSame( 2, (int) $GLOBALS['wtbf_test_state']['stored_entries'], 'no extra inbox row after limit' );
 
 echo "\n" . str_repeat( '-', 48 ) . "\n";
 echo 'Passed: ' . WtbfTestAssert::$passed . '  Failed: ' . WtbfTestAssert::$failed . "\n";

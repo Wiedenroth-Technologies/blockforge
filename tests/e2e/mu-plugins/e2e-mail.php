@@ -3,8 +3,8 @@
  * Plugin Name: BlockForge E2E mail stub
  * Description: Makes wp_mail succeed in @wordpress/env, which has no MTA.
  *
- * Form submit stores the inbox entry first, then sends mail. Without this stub
- * REST returns HTTP 500 even when validation and persistence succeeded.
+ * Form submit rate-limits and stores the inbox entry, then sends mail. Without
+ * this stub REST returns HTTP 500 when validation and persistence succeeded.
  *
  * @package BlockForge
  */

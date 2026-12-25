@@ -175,7 +175,8 @@ JS;
 	 */
 	public static function defaults(): array {
 		return array(
-			'enabled'               => true,
+			// Opt-in: fresh installs must not override WordPress Discussion settings.
+			'enabled'               => false,
 			'logged_in_only'        => true,
 			'guest_visibility'      => 'comments_and_notice',
 			'post_types'            => array( 'post' ),
@@ -372,12 +373,24 @@ JS;
 	}
 
 	/**
-	 * Seed option on activation.
+	 * Seed option on activation / first load when missing.
+	 *
+	 * Does not overwrite an existing `wtbf_comments` option (backward compatible
+	 * with sites that already saved settings). On first seed, inherits WordPress's
+	 * current `comment_moderation` so enabling later does not silently turn
+	 * moderation off.
 	 */
 	public static function seed_defaults(): void {
-		if ( false === get_option( self::OPTION, false ) ) {
-			add_option( self::OPTION, self::defaults() );
+		if ( false !== get_option( self::OPTION, false ) ) {
+			return;
 		}
+
+		$defaults = self::defaults();
+		// Read core option directly. While the feature is still disabled (default),
+		// our pre_option_comment_moderation filter returns false and does not recurse.
+		$defaults['moderation'] = (int) get_option( 'comment_moderation', 0 ) > 0;
+
+		add_option( self::OPTION, $defaults );
 	}
 
 	/**
@@ -482,12 +495,16 @@ JS;
 	}
 
 	/**
-	 * Keep trackbacks off with this feature.
+	 * Keep trackbacks off while this feature is enabled.
 	 *
 	 * @param bool $open    Current value.
 	 * @param int  $post_id Post ID.
 	 */
 	public function filter_pings_open( bool $open, int $post_id ): bool { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+		if ( ! self::is_enabled() ) {
+			return $open;
+		}
+
 		return false;
 	}
 
@@ -511,7 +528,7 @@ JS;
 	 */
 	public function filter_default_comment_status(): string|false {
 		if ( ! self::is_enabled() ) {
-			return 'closed';
+			return false;
 		}
 
 		return 'open';

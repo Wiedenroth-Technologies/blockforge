@@ -121,7 +121,7 @@ test.describe( 'WordPress.org review fixes', () => {
 		latestPage = upsertPage( 'e2e-latest-posts', 'E2E Latest Posts', latestContent );
 	} );
 
-	test( 'clean activation with WP_DEBUG leaves no BlockForge errors and keeps comment_moderation', async ( {
+	test( 'clean activation with WP_DEBUG leaves no BlockForge errors and keeps native comments', async ( {
 		page,
 	} ) => {
 		clearDebugLog();
@@ -129,6 +129,7 @@ test.describe( 'WordPress.org review fixes', () => {
 		const slug = pluginDirName();
 		wp( [ 'plugin', 'deactivate', slug ] );
 		wp( [ 'option', 'update', 'comment_moderation', '1' ] );
+		wp( [ 'option', 'update', 'default_comment_status', 'open' ] );
 		// Fresh comments option: remove so activation seeds defaults (enabled=false).
 		wp( [ 'option', 'delete', 'wtbf_comments' ] );
 
@@ -145,10 +146,83 @@ test.describe( 'WordPress.org review fixes', () => {
 			'seeded moderation should inherit WordPress comment_moderation=1'
 		).toBeTruthy();
 
+		// Native post + existing comment must stay open/visible while BlockForge Comments is off.
+		const nativePostId = Number(
+			wp( [
+				'post',
+				'create',
+				'--post_type=post',
+				'--post_status=publish',
+				'--comment_status=open',
+				'--post_title=E2E Native Comments Stay Open',
+				'--post_content=<!-- wp:paragraph --><p>Native comments must keep working.</p><!-- /wp:paragraph -->',
+				'--porcelain',
+			] )
+		);
+		expect( nativePostId ).toBeGreaterThan( 0 );
+
+		const seededCommentId = Number(
+			wp( [
+				'comment',
+				'create',
+				`--comment_post_ID=${ nativePostId }`,
+				'--comment_content=VISIBLE_NATIVE_COMMENT_TOKEN',
+				'--comment_author=E2E Guest',
+				'--comment_author_email=e2e-guest@example.com',
+				'--comment_approved=1',
+				'--porcelain',
+			] )
+		);
+		expect( seededCommentId ).toBeGreaterThan( 0 );
+
+		const commentsOpen = wp( [
+			'eval',
+			`echo comments_open( ${ nativePostId } ) ? '1' : '0';`,
+		] ).trim();
+		expect( commentsOpen, 'comments_open() must stay true on a standard open post' ).toBe( '1' );
+
+		const restCount = wp( [
+			'eval',
+			`echo (string) count( get_comments( array( 'post_id' => ${ nativePostId }, 'status' => 'approve', 'number' => 10 ) ) );`,
+		] ).trim();
+		expect( Number( restCount ), 'approved comments remain queryable' ).toBeGreaterThanOrEqual( 1 );
+
+		const posted = wp( [
+			'eval',
+			`
+			$r = wp_new_comment( array(
+				'comment_post_ID' => ${ nativePostId },
+				'comment_content' => 'NATIVE_SUBMIT_OK_TOKEN',
+				'comment_author' => 'E2E Poster',
+				'comment_author_email' => 'e2e-poster@example.com',
+				'comment_author_url' => '',
+				'comment_type' => 'comment',
+				'comment_parent' => 0,
+				'user_id' => 0,
+			), true );
+			if ( is_wp_error( $r ) ) {
+				echo 'ERR:' . $r->get_error_code() . ':' . $r->get_error_message();
+			} else {
+				echo 'OK:' . (int) $r;
+			}
+			`,
+		] ).trim();
+		expect( posted, `native comment submit must succeed, got: ${ posted }` ).toMatch( /^OK:\d+$/ );
+
+		const postUrl = wp( [ 'post', 'url', String( nativePostId ) ] );
+		const response = await page.goto( postUrl, { waitUntil: 'networkidle' } );
+		expect( response, 'native comments post response' ).not.toBeNull();
+		expect( response.status() ).toBeLessThan( 400 );
+		const body = await page.locator( 'body' ).innerText();
+		expect( body ).toContain( 'VISIBLE_NATIVE_COMMENT_TOKEN' );
+
 		// Load the front end so runtime hooks run under WP_DEBUG=true.
 		const home = await page.goto( '/', { waitUntil: 'networkidle' } );
 		expect( home, 'home response' ).not.toBeNull();
 		expect( home.status() ).toBeLessThan( 500 );
+
+		const moderationAfter = wp( [ 'option', 'get', 'comment_moderation' ] ).trim();
+		expect( moderationAfter, 'comment_moderation stays 1 after native comment flow' ).toBe( '1' );
 
 		const log = readDebugLog();
 		const blockforgeHits = log

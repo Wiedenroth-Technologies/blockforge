@@ -103,4 +103,64 @@ final class CommentsDefaultsTest extends TestCase {
 		$this->assertTrue( $this->comments->filter_pings_open( true, 1 ) );
 		$this->assertFalse( $this->comments->filter_pings_open( false, 1 ) );
 	}
+
+	public function test_disabled_module_is_noop_for_core_comment_hooks(): void {
+		$this->assertFalse( BlockForge_Comments::is_enabled() );
+
+		$this->assertTrue( $this->comments->filter_comments_open( true, 1 ) );
+		$this->assertFalse( $this->comments->filter_comments_open( false, 1 ) );
+
+		$this->assertTrue( BlockForge_Comments::viewer_sees_comments() );
+
+		$comments = array( 'keep-me' );
+		$this->assertSame( $comments, $this->comments->filter_the_comments( $comments, null ) );
+
+		$rest_args = array( 'post' => 12 );
+		$this->assertSame( $rest_args, $this->comments->filter_rest_comment_query( $rest_args ) );
+
+		$this->assertTrue( $this->comments->rest_allow_anonymous( true ) );
+		$this->assertFalse( $this->comments->rest_allow_anonymous( false ) );
+
+		$payload = array(
+			'comment_post_ID' => 99,
+			'comment_content' => 'Native WordPress comment',
+		);
+		$this->assertSame( $payload, $this->comments->preprocess_comment( $payload ) );
+
+		$form_defaults = array( 'title_reply' => 'Leave a Reply' );
+		$this->assertSame( $form_defaults, $this->comments->comment_form_defaults( $form_defaults ) );
+
+		$this->assertSame( '<div>core</div>', $this->comments->filter_comments_block( '<div>core</div>', array() ) );
+		$this->assertSame( '<form></form>', $this->comments->wrap_comments_form( '<form></form>', array() ) );
+		$this->assertSame( '<a>reply</a>', $this->comments->append_delete_link( '<a>reply</a>', array() ) );
+	}
+
+	public function test_enabled_module_still_closes_out_of_scope_and_blocks_guests(): void {
+		BlockForge_Test_Wp_State::$data['options'][ BlockForge_Comments::OPTION ] = array(
+			'enabled'               => true,
+			'logged_in_only'        => true,
+			'guest_visibility'      => 'members',
+			'post_types'            => array( 'post' ),
+			'threading'             => true,
+			'moderation'            => false,
+			'close_after_days'      => 0,
+			'author_delete_minutes' => 30,
+		);
+
+		$post = new WP_Post(
+			array(
+				'ID'          => 5,
+				'post_type'   => 'post',
+				'post_status' => 'publish',
+			)
+		);
+		BlockForge_Test_Wp_State::$data['posts'][5] = $post;
+
+		$this->assertTrue( $this->comments->filter_comments_open( true, 5 ) );
+		$this->assertFalse( BlockForge_Comments::viewer_sees_comments() );
+		$this->assertFalse( $this->comments->rest_allow_anonymous( true ) );
+
+		$rest = $this->comments->filter_rest_comment_query( array( 'post' => 5 ) );
+		$this->assertSame( array( 0 ), $rest['comment__in'] );
+	}
 }

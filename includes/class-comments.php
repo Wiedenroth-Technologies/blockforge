@@ -304,10 +304,13 @@ JS;
 
 	/**
 	 * Whether the current viewer may see the comment list.
+	 *
+	 * When the BlockForge Comments module is inactive, return true so callers
+	 * that gate on this helper leave core WordPress comment visibility alone.
 	 */
 	public static function viewer_sees_comments(): bool {
 		if ( ! self::is_enabled() ) {
-			return false;
+			return true;
 		}
 		if ( is_user_logged_in() ) {
 			return true;
@@ -472,14 +475,16 @@ JS;
 	}
 
 	/**
-	 * Close comments when the feature is off or the post type is out of scope.
+	 * Close comments for out-of-scope post types while the feature is enabled.
+	 *
+	 * When the module is inactive, leave WordPress's comments_open() value alone.
 	 *
 	 * @param bool $open    Current value.
 	 * @param int  $post_id Post ID.
 	 */
 	public function filter_comments_open( bool $open, int $post_id ): bool {
 		if ( ! self::is_enabled() ) {
-			return false;
+			return $open;
 		}
 
 		$post = get_post( $post_id );
@@ -682,7 +687,7 @@ JS;
 	 * @return array<int, WP_Comment>
 	 */
 	public function filter_the_comments( array $comments, $query ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-		if ( self::viewer_sees_comments() ) {
+		if ( ! self::is_enabled() || self::viewer_sees_comments() ) {
 			return $comments;
 		}
 		if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
@@ -702,7 +707,7 @@ JS;
 	 * @return array<string, mixed>
 	 */
 	public function filter_rest_comment_query( array $args ): array {
-		if ( self::viewer_sees_comments() ) {
+		if ( ! self::is_enabled() || self::viewer_sees_comments() ) {
 			return $args;
 		}
 
@@ -819,7 +824,7 @@ JS;
 	 */
 	public function rest_allow_anonymous( bool $allow ): bool {
 		if ( ! self::is_enabled() ) {
-			return false;
+			return $allow;
 		}
 
 		if ( self::settings()['logged_in_only'] ) {
@@ -832,16 +837,14 @@ JS;
 	/**
 	 * Hard-stop guest comments when login-only is required.
 	 *
+	 * When the module is inactive, leave native WordPress comment submission alone.
+	 *
 	 * @param array<string, mixed> $commentdata Comment data.
 	 * @return array<string, mixed>
 	 */
 	public function preprocess_comment( array $commentdata ): array {
 		if ( ! self::is_enabled() ) {
-			wp_die(
-				esc_html__( 'Comments are currently disabled.', 'wiedenroth-technologies-blockforge' ),
-				esc_html__( 'Comments', 'wiedenroth-technologies-blockforge' ),
-				array( 'response' => 403 )
-			);
+			return $commentdata;
 		}
 
 		$post_id = isset( $commentdata['comment_post_ID'] ) ? (int) $commentdata['comment_post_ID'] : 0;
@@ -1009,7 +1012,7 @@ JS;
 	 * @param WP_Comment|null $comment Comment.
 	 */
 	public function filter_soft_deleted_text( string $text, $comment = null ): string {
-		if ( ! $comment instanceof WP_Comment || ! self::is_soft_deleted( $comment ) ) {
+		if ( ! self::is_enabled() || ! $comment instanceof WP_Comment || ! self::is_soft_deleted( $comment ) ) {
 			return $text;
 		}
 
@@ -1025,6 +1028,10 @@ JS;
 	 * @param WP_Post    $post    Post.
 	 */
 	public function filter_reply_link_for_deleted( string $link, array $args, $comment, $post ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+		if ( ! self::is_enabled() ) {
+			return $link;
+		}
+
 		if ( $comment instanceof WP_Comment && self::is_soft_deleted( $comment ) ) {
 			return '';
 		}

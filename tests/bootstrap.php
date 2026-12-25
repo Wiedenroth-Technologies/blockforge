@@ -57,6 +57,8 @@ final class BlockForge_Test_Wp_State {
 			),
 			'is_admin'               => false,
 			'wp_doing_ajax'          => false,
+			'wp_doing_cron'          => false,
+			'user_logged_in'         => false,
 			'is_feed'                => false,
 			'is_singular'            => false,
 			'current_post_id'        => 0,
@@ -434,6 +436,24 @@ if ( ! function_exists( 'is_admin' ) ) {
 	 */
 	function is_admin() {
 		return ! empty( BlockForge_Test_Wp_State::$data['is_admin'] );
+	}
+}
+
+if ( ! function_exists( 'is_user_logged_in' ) ) {
+	/**
+	 * @return bool
+	 */
+	function is_user_logged_in() {
+		return ! empty( BlockForge_Test_Wp_State::$data['user_logged_in'] );
+	}
+}
+
+if ( ! function_exists( 'wp_doing_cron' ) ) {
+	/**
+	 * @return bool
+	 */
+	function wp_doing_cron() {
+		return ! empty( BlockForge_Test_Wp_State::$data['wp_doing_cron'] );
 	}
 }
 

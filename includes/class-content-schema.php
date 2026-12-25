@@ -39,7 +39,8 @@ class BlockForge_Content_Schema {
 
 		if ( is_singular() ) {
 			$post = get_post();
-			if ( $post instanceof WP_Post ) {
+			// Never expose FAQ answers or Person PII from password-protected posts.
+			if ( $post instanceof WP_Post && ! post_password_required( $post ) ) {
 				$blocks = parse_blocks( (string) $post->post_content );
 				$faq    = $this->faq_page( $post, $blocks );
 				if ( array() !== $faq ) {

@@ -31,6 +31,15 @@ class BlockForge_Latest_Posts {
 		$owned    = $query instanceof WP_Query && $query !== self::main_query();
 		$posts    = $query instanceof WP_Query ? $query->posts : array();
 		$posts    = is_array( $posts ) ? $posts : array();
+		// Main-query / archive mode may still include password-protected posts.
+		$posts    = array_values(
+			array_filter(
+				$posts,
+				static function ( $post ): bool {
+					return $post instanceof WP_Post && ! post_password_required( $post );
+				}
+			)
+		);
 
 		$show_excerpt = ! array_key_exists( 'showExcerpt', $attributes ) || (bool) $attributes['showExcerpt'];
 		$show_header  = ! array_key_exists( 'showHeader', $attributes ) || (bool) $attributes['showHeader'];
@@ -250,6 +259,7 @@ class BlockForge_Latest_Posts {
 		$args = array(
 			'post_type'           => $post_type,
 			'post_status'         => 'publish',
+			'has_password'        => false,
 			'posts_per_page'      => $per_page,
 			'paged'               => $paged,
 			'ignore_sticky_posts' => true,
@@ -357,6 +367,7 @@ class BlockForge_Latest_Posts {
 			array(
 				'post_type'           => $args['post_type'] ?? 'post',
 				'post_status'         => $args['post_status'] ?? 'publish',
+				'has_password'        => false,
 				'post__in'            => $page_ids,
 				'orderby'             => 'post__in',
 				'posts_per_page'      => count( $page_ids ),
@@ -636,6 +647,10 @@ class BlockForge_Latest_Posts {
 	}
 
 	private static function excerpt( WP_Post $post, int $words = 18 ): string {
+		if ( post_password_required( $post ) ) {
+			return '';
+		}
+
 		$raw = trim( wp_strip_all_tags( (string) $post->post_excerpt ) );
 		if ( '' === $raw ) {
 			$raw = trim( wp_strip_all_tags( (string) $post->post_content ) );

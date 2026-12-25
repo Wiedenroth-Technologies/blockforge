@@ -508,6 +508,10 @@ class BlockForge_Form {
 			return $clean;
 		}
 
+		// Count accepted submissions toward the hourly limit before store/mail so
+		// mail outages cannot flood the inbox with unlimited entries.
+		self::bump_rate_limit( $form_id );
+
 		$entry_id = 0;
 		if ( class_exists( 'BlockForge_Form_Submissions', false ) ) {
 			$entry_id = BlockForge_Form_Submissions::store( $attrs, $fields, $clean, $post_id, false, $groups );
@@ -521,8 +525,6 @@ class BlockForge_Form {
 		if ( $entry_id > 0 && class_exists( 'BlockForge_Form_Submissions', false ) ) {
 			BlockForge_Form_Submissions::mark_mailed( $entry_id );
 		}
-
-		self::bump_rate_limit( $form_id );
 
 		return rest_ensure_response(
 			array(

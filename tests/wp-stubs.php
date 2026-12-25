@@ -23,14 +23,18 @@ if ( ! defined( 'HOUR_IN_SECONDS' ) ) {
  * @var array<string, mixed>
  */
 $GLOBALS['wtbf_test_state'] = array(
-	'user_id'           => 0,
-	'auth_cookie_user'  => 0,
-	'nonces'            => array(),
-	'sentrygate_calls'  => 0,
-	'sentrygate_enabled'=> true,
-	'posts'             => array(),
-	'filters'           => array(),
-	'transients'        => array(),
+	'user_id'            => 0,
+	'auth_cookie_user'   => 0,
+	'nonces'             => array(),
+	'sentrygate_calls'   => 0,
+	'sentrygate_enabled' => true,
+	'posts'              => array(),
+	'filters'            => array(),
+	'transients'         => array(),
+	'wp_mail_result'     => true,
+	'stored_entries'     => 0,
+	'rate_bumps'         => 0,
+	'rate_limit'         => 5,
 );
 
 if ( ! class_exists( 'WP_Error', false ) ) {
@@ -335,8 +339,14 @@ if ( ! function_exists( 'is_post_publicly_viewable' ) ) {
 
 if ( ! function_exists( 'post_password_required' ) ) {
 	function post_password_required( $post = null ) {
-		unset( $post );
-		return false;
+		$object = $post instanceof WP_Post ? $post : null;
+		if ( ! $object instanceof WP_Post && null !== $post ) {
+			$object = get_post( $post );
+		}
+		if ( ! $object instanceof WP_Post ) {
+			return false;
+		}
+		return '' !== (string) $object->post_password;
 	}
 }
 
@@ -349,6 +359,10 @@ if ( ! function_exists( 'parse_blocks' ) ) {
 
 if ( ! function_exists( 'apply_filters' ) ) {
 	function apply_filters( $hook, $value ) {
+		if ( 'blockforge_form_rate_limit' === (string) $hook ) {
+			$limit = (int) ( $GLOBALS['wtbf_test_state']['rate_limit'] ?? 5 );
+			return $limit > 0 ? $limit : $value;
+		}
 		$args = func_get_args();
 		array_shift( $args );
 		array_shift( $args );
@@ -381,8 +395,53 @@ if ( ! function_exists( 'get_transient' ) ) {
 if ( ! function_exists( 'set_transient' ) ) {
 	function set_transient( $key, $value, $expiration = 0 ) {
 		unset( $expiration );
+		$prev = $GLOBALS['wtbf_test_state']['transients'][ $key ] ?? 0;
+		if ( is_string( $key ) && str_starts_with( $key, 'wtbf_form_' ) && (int) $value > (int) $prev ) {
+			$GLOBALS['wtbf_test_state']['rate_bumps'] = (int) ( $GLOBALS['wtbf_test_state']['rate_bumps'] ?? 0 ) + 1;
+		}
 		$GLOBALS['wtbf_test_state']['transients'][ $key ] = $value;
 		return true;
+	}
+}
+
+if ( ! class_exists( 'BlockForge_Form_Submissions', false ) ) {
+	class BlockForge_Form_Submissions {
+		/**
+		 * @param array<string, mixed> $attrs Attrs.
+		 * @param array<int, mixed>    $fields Fields.
+		 * @param array<string, mixed> $clean Clean.
+		 * @param int                  $post_id Post ID.
+		 * @param bool                 $mailed Mailed.
+		 * @param array<int, mixed>    $groups Groups.
+		 */
+		public static function store( $attrs, $fields, $clean, $post_id, $mailed = false, $groups = array() ): int {
+			unset( $attrs, $fields, $clean, $post_id, $mailed, $groups );
+			$GLOBALS['wtbf_test_state']['stored_entries'] = (int) ( $GLOBALS['wtbf_test_state']['stored_entries'] ?? 0 ) + 1;
+			return (int) $GLOBALS['wtbf_test_state']['stored_entries'];
+		}
+
+		/**
+		 * @param int $entry_id Entry ID.
+		 */
+		public static function mark_mailed( $entry_id ): void {
+			unset( $entry_id );
+		}
+
+		/**
+		 * @param array<string, mixed> $args Args.
+		 */
+		public static function admin_url( $args = array() ): string {
+			unset( $args );
+			return 'https://example.test/wp-admin/admin.php?page=forms';
+		}
+
+		/**
+		 * @param array<int, array<string, mixed>> $rows Name rows.
+		 */
+		public static function extract_sender_name( $rows ): string {
+			unset( $rows );
+			return '';
+		}
 	}
 }
 
@@ -429,7 +488,7 @@ if ( ! function_exists( 'register_rest_route' ) ) {
 if ( ! function_exists( 'wp_mail' ) ) {
 	function wp_mail( $to, $subject, $message, $headers = array() ) {
 		unset( $to, $subject, $message, $headers );
-		return true;
+		return ! empty( $GLOBALS['wtbf_test_state']['wp_mail_result'] );
 	}
 }
 

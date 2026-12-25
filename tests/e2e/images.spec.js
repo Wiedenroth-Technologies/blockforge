@@ -1,9 +1,8 @@
 /**
  * Images & Image Optimizer E2E against a real WordPress via @wordpress/env.
  *
- * Intentionally asserts both absolute and relative `/wtbf-img/?src=` URLs.
- * Relative paths currently 404 on `main` until PR #11 lands — keep the
- * assertion strict so CI documents the regression instead of hiding it.
+ * Intentionally asserts both absolute and relative `/wtbf-img/?src=` URLs
+ * (relative-path resolution fixed in PR #11).
  */
 
 const { test, expect } = require( '@playwright/test' );
@@ -86,10 +85,7 @@ test.describe( 'Images & Image Optimizer', () => {
 			).toBeTruthy();
 		}
 
-		expect(
-			failed,
-			'no HTTP 404/500 on page or image requests (relative /wtbf-img/ needs PR #11)'
-		).toEqual( [] );
+		expect( failed, 'no HTTP 404/500 on page or image requests' ).toEqual( [] );
 
 		// Explicit relative-path regression: must be a real image response, not 404.
 		const relativeProbe = await page.request.get(
@@ -97,7 +93,7 @@ test.describe( 'Images & Image Optimizer', () => {
 		);
 		expect(
 			relativeProbe.status(),
-			`relative /wtbf-img/?src=${ media.relativeSrc } (fails on main until PR #11)`
+			`relative /wtbf-img/?src=${ media.relativeSrc }`
 		).toBeLessThan( 400 );
 		expect( relativeProbe.headers()[ 'content-type' ] || '' ).toMatch( /^image\// );
 	} );

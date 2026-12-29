@@ -257,3 +257,61 @@ if ( ! class_exists( 'WP_Post', false ) ) {
 		}
 	}
 }
+
+/**
+ * Minimal database stub returning prepared rows for related-file lookups.
+ */
+final class BlockForge_Test_Wpdb {
+	/** @var string */
+	public $postmeta = 'wp_postmeta';
+
+	/** @var array<int, object> */
+	public array $files = array();
+
+	/** @var array<int, object> */
+	public array $originals = array();
+
+	/** @var int */
+	public int $queries = 0;
+
+	/**
+	 * @param string $value Value.
+	 * @return string
+	 */
+	public function esc_like( $value ) {
+		return addcslashes( (string) $value, '_%\\' );
+	}
+
+	/**
+	 * @param string $query Query.
+	 * @param mixed  ...$args Arguments.
+	 * @return string
+	 */
+	public function prepare( $query, ...$args ) {
+		return $query;
+	}
+
+	/**
+	 * @param string $query Query.
+	 * @return array<int, object>
+	 */
+	public function get_results( $query ) {
+		++$this->queries;
+		return str_contains( (string) $query, 'AS original' ) ? $this->originals : $this->files;
+	}
+}
+
+$GLOBALS['wpdb'] = new BlockForge_Test_Wpdb();
+
+if ( ! function_exists( 'maybe_unserialize' ) ) {
+	/**
+	 * @param mixed $value Value.
+	 * @return mixed
+	 */
+	function maybe_unserialize( $value ) {
+		if ( is_string( $value ) && str_starts_with( $value, 'a:' ) ) {
+			return unserialize( $value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize,WordPress.PHP.NoSilencedErrors.Discouraged -- Test data.
+		}
+		return $value;
+	}
+}

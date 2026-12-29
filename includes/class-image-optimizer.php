@@ -34,6 +34,13 @@ class BlockForge_Image_Optimizer {
 	private array $ids = array();
 
 	/**
+	 * Related attachment lookup index per upload directory.
+	 *
+	 * @var array<string, array<string, array<int, bool>>>
+	 */
+	private array $related_file_index = array();
+
+	/**
 	 * Dimension cache, keyed by filesystem path.
 	 *
 	 * @var array<string, array{0:int,1:int}>
@@ -120,6 +127,13 @@ class BlockForge_Image_Optimizer {
 		}
 
 		$attachment_id = $this->attachment_id_from_url( $src );
+		if ( $attachment_id > 0 && ! $this->path_belongs_to_attachment( $attachment_id, $path ) ) {
+			$current = $this->current_file_for_legacy_path( $attachment_id, $path );
+			if ( '' !== $current ) {
+				$path = $current;
+				$src  = '';
+			}
+		}
 		if ( ! $this->is_publicly_servable_image( $attachment_id, $path ) ) {
 			status_header( 404 );
 			exit;
@@ -629,8 +643,9 @@ class BlockForge_Image_Optimizer {
 				continue;
 			}
 
-			$original = $this->original_url( $src );
-			if ( ! $this->is_local_upload( $original ) ) {
+			$original = $this->delivery_source_url( $src, (string) $processor->get_attribute( 'class' ) );
+			if ( '' === $original || ! $this->is_local_upload( $original ) ) {
+				// Cannot resolve to a file the endpoint can serve: keep the original src.
 				continue;
 			}
 
@@ -767,6 +782,252 @@ class BlockForge_Image_Optimizer {
 	}
 
 	/**
+	 * Source URL to hand to the optimizer for an <img>, or '' to leave the tag untouched.
+	 *
+	 * Prefers the attachment ID from the wp-image-<ID> class, because edited images
+	 * (-e<timestamp>) and big-image -scaled files keep intermediate size names that
+	 * no longer map back to the attachment via attachment_url_to_postid().
+	 * Always returns the current attached file so edited crops stay edited.
+	 *
+	 * @param string $src   Current src.
+	 * @param string $class Class attribute.
+	 */
+	private function delivery_source_url( string $src, string $class ): string {
+		$id = 0;
+		if ( preg_match( '/(?:^|\s)wp-image-(\d+)(?:\s|$)/', $class, $m ) ) {
+			$candidate = (int) $m[1];
+			if ( $candidate > 0 && wp_attachment_is_image( $candidate ) ) {
+				$id = $candidate;
+			}
+		}
+		if ( $id < 1 ) {
+			$id = $this->attachment_id_from_url( $src );
+		}
+
+		if ( $id > 0 ) {
+			$full = wp_get_attachment_url( $id );
+			if ( is_string( $full ) && '' !== $full && $this->is_local_upload( $full ) && $this->endpoint_can_serve( $full ) ) {
+				return $full;
+			}
+			return '';
+		}
+
+		$original = $this->original_url( $src );
+		if ( $this->is_local_upload( $original ) && $this->endpoint_can_serve( $original ) ) {
+			return $original;
+		}
+		if ( $this->is_local_upload( $src ) && $this->endpoint_can_serve( $src ) ) {
+			return $src;
+		}
+
+		return '';
+	}
+
+	/**
+	 * Whether the /wtbf-img/ endpoint would serve this source (public attachment file).
+	 *
+	 * @param string $url Source URL.
+	 */
+	private function endpoint_can_serve( string $url ): bool {
+		$path = $this->url_to_local_path( $url );
+		if ( '' === $path ) {
+			return false;
+		}
+		$id = $this->attachment_id_from_url( $url );
+		if ( $id > 0 && ! $this->path_belongs_to_attachment( $id, $path ) ) {
+			$current = $this->current_file_for_legacy_path( $id, $path );
+			if ( '' !== $current ) {
+				$path = $current;
+			}
+		}
+
+		return $this->is_publicly_servable_image( $id, $path );
+	}
+
+	/**
+	 * Normalize an upload basename for comparison: drop -WxH, -scaled and -e<timestamp>.
+	 *
+	 * @param string $file Basename.
+	 */
+	private function normalize_basename( string $file ): string {
+		$out = preg_replace( '/-\d+x\d+(?=\.[a-zA-Z0-9]+$)/', '', $file );
+		$out = is_string( $out ) ? $out : $file;
+		$out = preg_replace( '/-e\d{9,}(?=(?:-scaled)?\.[a-zA-Z0-9]+$)/', '', $out );
+		$out = is_string( $out ) ? $out : $file;
+		$out = preg_replace( '/-scaled(?=\.[a-zA-Z0-9]+$)/', '', $out );
+
+		return strtolower( is_string( $out ) ? $out : $file );
+	}
+
+	/**
+	 * Find the attachment for a URL that names a pre-edit backup, the unscaled
+	 * original, or an intermediate size generated before an edit.
+	 *
+	 * @param string $url URL or site-relative path.
+	 */
+	private function attachment_id_from_related_file( string $url ): int {
+		global $wpdb;
+
+		$norm = $this->normalize_src( $url );
+		$path = (string) wp_parse_url( $norm, PHP_URL_PATH );
+		if ( '' === $path ) {
+			return 0;
+		}
+		$uploads = wp_get_upload_dir();
+		if ( ! empty( $uploads['error'] ) ) {
+			return 0;
+		}
+		$base_path = wp_parse_url( (string) $uploads['baseurl'], PHP_URL_PATH );
+		$base_path = is_string( $base_path ) ? untrailingslashit( $base_path ) : '';
+		if ( '' === $base_path || ! str_contains( $path, $base_path . '/' ) ) {
+			return 0;
+		}
+		$rel = substr( $path, strpos( $path, $base_path . '/' ) + strlen( $base_path ) + 1 );
+		$rel = rawurldecode( $rel );
+		if ( '' === $rel || str_contains( $rel, '..' ) ) {
+			return 0;
+		}
+		$dir  = dirname( $rel );
+		$dir  = ( '.' === $dir ) ? '' : $dir;
+		$want = $this->normalize_basename( wp_basename( $rel ) );
+
+		if ( ! isset( $this->related_file_index[ $dir ] ) ) {
+			$prefix = '' === $dir ? '' : $dir . '/';
+			$like   = $wpdb->esc_like( $prefix ) . '%';
+			// Load the directory and related file names in bulk, once per request.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk lookup; result is cached in related_file_index for the request.
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT a.post_id, a.meta_value, b.meta_value AS backups FROM {$wpdb->postmeta} a LEFT JOIN {$wpdb->postmeta} b ON b.post_id = a.post_id AND b.meta_key = '_wp_attachment_backup_sizes' WHERE a.meta_key = '_wp_attached_file' AND a.meta_value LIKE %s",
+					$like
+				)
+			);
+			if ( ! is_array( $rows ) ) {
+				$rows = array();
+			}
+
+			$index = array();
+			$files = array();
+			foreach ( $rows as $row ) {
+				$file = (string) $row->meta_value;
+				$fdir = dirname( $file );
+				$fdir = ( '.' === $fdir ) ? '' : $fdir;
+				if ( $fdir !== $dir ) {
+					continue;
+				}
+				$id            = (int) $row->post_id;
+				$files[ $id ]  = true;
+				$names         = array( $file );
+				$backups       = maybe_unserialize( $row->backups );
+				if ( is_array( $backups ) ) {
+					foreach ( $backups as $backup ) {
+						if ( is_array( $backup ) && ! empty( $backup['file'] ) && is_string( $backup['file'] ) ) {
+							$names[] = $backup['file'];
+						}
+					}
+				}
+				foreach ( $names as $name ) {
+					$index[ $this->normalize_basename( wp_basename( $name ) ) ][ $id ] = true;
+				}
+			}
+
+			if ( $files ) {
+				$marker    = 's:14:"original_image";s:';
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk lookup; result is cached in related_file_index for the request.
+				$originals = $wpdb->get_results(
+					$wpdb->prepare(
+						"SELECT m.post_id, SUBSTRING(m.meta_value, LOCATE(%s, m.meta_value), 4096) AS original FROM {$wpdb->postmeta} a INNER JOIN {$wpdb->postmeta} m ON m.post_id = a.post_id AND m.meta_key = '_wp_attachment_metadata' WHERE a.meta_key = '_wp_attached_file' AND a.meta_value LIKE %s AND m.meta_value LIKE %s",
+						$marker,
+						$like,
+						'%' . $wpdb->esc_like( $marker ) . '%'
+					)
+				);
+				foreach ( is_array( $originals ) ? $originals : array() as $row ) {
+					$id = (int) $row->post_id;
+					if ( ! isset( $files[ $id ] ) ) {
+						continue;
+					}
+					$original = null;
+					$part     = (string) $row->original;
+					if ( str_starts_with( $part, $marker ) ) {
+						$rest = substr( $part, strlen( $marker ) );
+						$sep  = strpos( $rest, ':"' );
+						if ( false !== $sep && ctype_digit( substr( $rest, 0, $sep ) ) ) {
+							$len       = (int) substr( $rest, 0, $sep );
+							$value     = substr( $rest, $sep + 2, $len );
+							if ( strlen( $value ) === $len && '";' === substr( $rest, $sep + 2 + $len, 2 ) ) {
+								$original = $value;
+							}
+						}
+					}
+					if ( null === $original ) {
+						$meta     = wp_get_attachment_metadata( $id );
+						$original = is_array( $meta ) && ! empty( $meta['original_image'] ) && is_string( $meta['original_image'] ) ? $meta['original_image'] : '';
+					}
+					if ( '' !== $original && '0' !== $original ) {
+						$index[ $this->normalize_basename( wp_basename( $original ) ) ][ $id ] = true;
+					}
+				}
+			}
+			$this->related_file_index[ $dir ] = $index;
+		}
+
+		$matches = $this->related_file_index[ $dir ][ $want ] ?? array();
+
+		$ids = array_keys( $matches );
+		if ( 1 === count( $ids ) ) {
+			return (int) $ids[0];
+		}
+		if ( count( $ids ) > 1 ) {
+			// Ambiguous: prefer the newest attachment only if exactly one is an image; otherwise give up.
+			$images = array_values( array_filter( $ids, 'wp_attachment_is_image' ) );
+			if ( 1 === count( $images ) ) {
+				return (int) $images[0];
+			}
+		}
+
+		return 0;
+	}
+
+	/**
+	 * If $path is an older version of the attachment (pre-edit backup, unscaled
+	 * original or an intermediate generated before the edit), return the current
+	 * attached file so the visible crop stays the edited one. '' otherwise.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $path          Resolved local path.
+	 */
+	private function current_file_for_legacy_path( int $attachment_id, string $path ): string {
+		$attached = get_attached_file( $attachment_id );
+		if ( ! is_string( $attached ) || '' === $attached || ! is_readable( $attached ) ) {
+			return '';
+		}
+		$attached = wp_normalize_path( $attached );
+		$path     = wp_normalize_path( $path );
+		if ( dirname( $attached ) !== dirname( $path ) ) {
+			return '';
+		}
+		if ( $this->normalize_basename( wp_basename( $attached ) ) !== $this->normalize_basename( wp_basename( $path ) ) ) {
+			// Allow backups whose name differs from the attached file.
+			$backups = get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true );
+			$found   = false;
+			if ( is_array( $backups ) ) {
+				foreach ( $backups as $backup ) {
+					if ( is_array( $backup ) && ! empty( $backup['file'] ) && is_string( $backup['file'] ) && $this->normalize_basename( wp_basename( $backup['file'] ) ) === $this->normalize_basename( wp_basename( $path ) ) ) {
+						$found = true;
+						break;
+					}
+				}
+			}
+			if ( ! $found ) {
+				return '';
+			}
+		}
+
+		return $attached;
+	}
+
+	/**
 	 * Strip size suffixes and prefer the attachment original.
 	 *
 	 * @param string $url Image URL.
@@ -774,9 +1035,10 @@ class BlockForge_Image_Optimizer {
 	private function original_url( string $url ): string {
 		$id = $this->attachment_id_from_url( $url );
 		if ( $id > 0 ) {
-			$full = wp_get_original_image_url( $id );
+			// Current attached file (edited crop / -scaled), not the pre-edit original.
+			$full = wp_get_attachment_url( $id );
 			if ( ! is_string( $full ) || '' === $full ) {
-				$full = wp_get_attachment_url( $id );
+				$full = wp_get_original_image_url( $id );
 			}
 			if ( is_string( $full ) && '' !== $full ) {
 				return $full;
@@ -864,6 +1126,10 @@ class BlockForge_Image_Optimizer {
 			if ( is_string( $stripped ) && $stripped !== $lookup ) {
 				$id = attachment_url_to_postid( $stripped );
 			}
+		}
+
+		if ( $id < 1 ) {
+			$id = $this->attachment_id_from_related_file( $key );
 		}
 
 		$this->ids[ $key ] = (int) $id;

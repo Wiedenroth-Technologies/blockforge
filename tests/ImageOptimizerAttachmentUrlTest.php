@@ -152,6 +152,52 @@ final class ImageOptimizerAttachmentUrlTest extends TestCase {
 		);
 	}
 
+	public function test_related_edited_and_scaled_files_resolve_with_cached_bulk_lookup(): void {
+		$wpdb          = new BlockForge_Test_Wpdb();
+		$wpdb->files   = array(
+			(object) array(
+				'post_id'    => '101',
+				'meta_value' => '2026/11/Kanada-e1796391019438.jpg',
+				'backups'    => serialize( array( 'full-orig' => array( 'file' => 'Kanada-original.jpg' ) ) ),
+			),
+			(object) array(
+				'post_id'    => '102',
+				'meta_value' => '2026/11/Wertungstabelle-scaled.jpg',
+				'backups'    => null,
+			),
+			(object) array(
+				'post_id'    => '103',
+				'meta_value' => '2026/11/Converted.webp',
+				'backups'    => null,
+			),
+		);
+		$wpdb->originals = array(
+			(object) array(
+				'post_id'  => '103',
+				'original' => 's:14:"original_image";s:13:"Different.jpg";}',
+			),
+		);
+		$GLOBALS['wpdb'] = $wpdb;
+		try {
+			$base = '/wp-content/uploads/2026/11/';
+			$this->assertSame( 101, $this->invoke( $this->optimizer, 'attachment_id_from_url', $base . 'Kanada-300x200.jpg' ) );
+			$this->assertSame( 101, $this->invoke( $this->optimizer, 'attachment_id_from_url', $base . 'Kanada-original-300x200.jpg' ) );
+			$this->assertSame( 102, $this->invoke( $this->optimizer, 'attachment_id_from_url', $base . 'Wertungstabelle-300x200.jpg' ) );
+			$this->assertSame( 103, $this->invoke( $this->optimizer, 'attachment_id_from_url', $base . 'Different-300x200.jpg' ) );
+			$this->assertSame( 0, $this->invoke( $this->optimizer, 'attachment_id_from_url', $base . 'unknown.jpg' ) );
+			$this->assertSame( 2, $wpdb->queries );
+		} finally {
+			$GLOBALS['wpdb'] = new BlockForge_Test_Wpdb();
+		}
+	}
+
+	public function test_normalized_names_remove_size_edit_and_scaled_suffixes(): void {
+		$this->assertSame( 'canada.jpg', $this->invoke( $this->optimizer, 'normalize_basename', 'Canada-e1796391019438-300x200.jpg' ) );
+		$this->assertSame( 'canada.jpg', $this->invoke( $this->optimizer, 'normalize_basename', 'Canada-scaled-e1796391019438.jpg' ) );
+		$this->assertSame( 'canada.jpg', $this->invoke( $this->optimizer, 'normalize_basename', 'Canada-scaled.jpg' ) );
+		$this->assertSame( 'canada.jpg', $this->invoke( $this->optimizer, 'normalize_basename', 'Canada-e1796391019438-scaled.jpg' ) );
+	}
+
 	/**
 	 * @param int    $id   Attachment ID.
 	 * @param string $path Absolute filesystem path.

@@ -895,6 +895,7 @@ class BlockForge_Image_Optimizer {
 			$prefix = '' === $dir ? '' : $dir . '/';
 			$like   = $wpdb->esc_like( $prefix ) . '%';
 			// Load the directory and related file names in bulk, once per request.
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk lookup; result is cached in related_file_index for the request.
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT a.post_id, a.meta_value, b.meta_value AS backups FROM {$wpdb->postmeta} a LEFT JOIN {$wpdb->postmeta} b ON b.post_id = a.post_id AND b.meta_key = '_wp_attachment_backup_sizes' WHERE a.meta_key = '_wp_attached_file' AND a.meta_value LIKE %s",
@@ -932,6 +933,7 @@ class BlockForge_Image_Optimizer {
 
 			if ( $files ) {
 				$marker    = 's:14:"original_image";s:';
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk lookup; result is cached in related_file_index for the request.
 				$originals = $wpdb->get_results(
 					$wpdb->prepare(
 						"SELECT m.post_id, SUBSTRING(m.meta_value, LOCATE(%s, m.meta_value), 4096) AS original FROM {$wpdb->postmeta} a INNER JOIN {$wpdb->postmeta} m ON m.post_id = a.post_id AND m.meta_key = '_wp_attachment_metadata' WHERE a.meta_key = '_wp_attached_file' AND a.meta_value LIKE %s AND m.meta_value LIKE %s",

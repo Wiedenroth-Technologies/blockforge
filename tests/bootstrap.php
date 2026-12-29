@@ -301,7 +301,7 @@ final class BlockForge_Test_Wpdb {
 	}
 }
 
-$wpdb = new BlockForge_Test_Wpdb();
+$GLOBALS['wpdb'] = new BlockForge_Test_Wpdb();
 
 if ( ! function_exists( 'maybe_unserialize' ) ) {
 	/**

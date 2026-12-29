@@ -19,6 +19,7 @@ final class ImageOptimizerAttachmentUrlTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		BlockForge_Test_Wp_State::reset();
+		$GLOBALS['wpdb'] = new BlockForge_Test_Wpdb();
 		$this->optimizer = new BlockForge_Image_Optimizer();
 	}
 
